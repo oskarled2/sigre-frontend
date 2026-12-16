@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { Eye, CheckCircle2, UserPlus } from "lucide-react";
+import { Eye, CheckCircle2, UserPlus, QrCode } from "lucide-react";
+import { MiQRDialog } from "./MiQRDialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
 import { EventPreviewDialog } from "./EventPreviewDialog";
 import {
@@ -26,6 +27,7 @@ interface EventsTableProps {
 export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onCancelarInscripcion }: EventsTableProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [enviando, setEnviando] = useState<number | null>(null);
+  const [qrDe, setQrDe] = useState<Inscripcion | null>(null);
   const selected = cursos.find((c) => c.id === selectedId) ?? null;
   const puedeInscribirse = can.inscribirse(role);
 
@@ -43,10 +45,18 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
 
   const AccionInscripcion = ({ curso }: { curso: CursoEvento }) => {
     if (!puedeInscribirse) return null;
-    if (inscripcionDe(curso.id)) {
+    const mia = inscripcionDe(curso.id);
+    if (mia) {
       return (
-        <span className="inline-flex items-center gap-1 text-sm font-medium text-green-800">
-          <CheckCircle2 className="w-4 h-4" /> Inscrito
+        <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-green-800">
+            <CheckCircle2 className="w-4 h-4" /> Inscrito
+          </span>
+          {curso.estado !== "FINALIZADO" && curso.estado !== "CANCELADO" && (
+            <Button size="sm" variant="outline" onClick={() => setQrDe(mia)}>
+              <QrCode className="w-4 h-4" /> Mi QR
+            </Button>
+          )}
         </span>
       );
     }
@@ -145,6 +155,8 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
           </li>
         ))}
       </ul>
+
+      {qrDe && <MiQRDialog inscripcion={qrDe} open onOpenChange={(o) => !o && setQrDe(null)} />}
 
       {selected && (
         <EventPreviewDialog

@@ -6,7 +6,7 @@ Proyecto formativo SENA · Tecnología en Análisis y Desarrollo de Software · 
 | Capa | Tecnología | Repositorio |
 |------|------------|-------------|
 | Frontend | React 18 + TypeScript + Vite + Tailwind CSS 4 | este repositorio (`sigre-frontend`) |
-| Backend | Spring Boot 3.2 + Java 17 + MySQL 8 | [`sigre-modulo-cursos`](https://github.com/oskarled/sigre-modulo-cursos) |
+| Backend | Spring Boot 3.2 + Java 17 + MySQL 8 | [`sigre-modulo-cursos`](https://github.com/oskarled2/sigre-modulo-cursos) |
 
 ## Requisitos
 
@@ -105,7 +105,9 @@ a la API real sin tocar la interfaz.
 | Mis participantes (instructor) | Conectado (inscritos de sus cursos) |
 | Inicio de sesión | Simulado: falta el módulo de autenticación (JWT) |
 | Directorio de participantes e instructores | Datos de ejemplo: falta módulo de usuarios |
-| Certificados y reportes | Datos de ejemplo: faltan endpoints |
+| ARL, asistencia con QR, notas y certificados | Conectado (backend v1.1.0) |
+| Verificación pública de certificados | Conectado (backend v1.1.0) |
+| Diseñador de certificados y reportes del administrador | Datos de ejemplo: faltan endpoints |
 
 ## Flujo de trabajo con Git
 
@@ -117,3 +119,8 @@ revisión con GitHub Actions.
 - **Netlify o Vercel** (modo demostración): conecta el repositorio; comando `npm run build`, carpeta `dist`.
 - Para publicar el modo conectado, define `VITE_API_URL` con la URL pública del backend en la configuración
   del sitio y agrega ese dominio a `SIGRE_CORS_ORIGENES` en el backend.
+
+## Probar con el backend
+
+1. En `sigre-modulo-cursos`: `mvn spring-boot:run -Dspring-boot.run.profiles=dev` (H2 en memoria con datos de demostración).
+2. Aquí: `npm run dev -- --mode conectado --port 5174` (lee `VITE_API_URL` de `.env.conectado`).

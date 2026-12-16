@@ -1,5 +1,24 @@
 # Historial de cambios
 
+## v1.3.0 · Reglas de trabajo seguro en alturas
+
+Cambios que salen de los requisitos, el script de base de datos y el plan de pruebas del proyecto.
+
+- **RF-01 · ARL**: para inscribirse en un curso de alturas, la ARL debe ser nivel V y cubrir todas las fechas
+  del curso. El mensaje explica el motivo del rechazo (nivel IV, cobertura vencida o sin ARL).
+- **RF-02 · Aforo**: una pista admite como máximo 15 personas; el formulario y el servicio lo validan.
+- **RF-03 · Asistencia con QR**: el participante ve y descarga su código QR ("Mi QR" en Cursos). El instructor
+  registra la asistencia leyendo el código con un lector, escribiéndolo o, en Chrome y Edge, con la cámara.
+- **Evaluación**: el instructor registra las notas teórica y práctica (0 a 10). Nota definitiva =
+  (teórica + práctica) / 2; aprueba con 7,0 o más. No se califica sin asistencia.
+- **Certificados**: al aprobar se emite un certificado con número consecutivo, vigencia (18 meses; 12 el
+  reentrenamiento) y hash SHA-256. El participante los ve en "Mis certificados".
+- **Verificación pública**: desde la pantalla de inicio, cualquier empresa comprueba si un certificado existe,
+  si fue alterado y si está vigente.
+- Los datos de demostración usan fechas relativas a hoy: siempre hay cursos en curso, por iniciar y finalizados.
+  Antes, 4 pruebas fallaban porque las fechas fijas ya habían pasado.
+- Pruebas: 35 (14 nuevas con los casos CP-01 a CP-08).
+
 ## v1.2.0 · Base oficial conectada al backend
 
 - **Modelo alineado con `sigre-modulo-cursos`**: `CursoEvento`, `Inscripcion`, estados `PROGRAMADO`,

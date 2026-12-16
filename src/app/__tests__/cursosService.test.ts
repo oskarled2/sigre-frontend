@@ -17,7 +17,8 @@ describe("servicio de cursos (modo demostración)", () => {
   });
 
   it("no permite inscribirse dos veces al mismo curso", async () => {
-    await expect(servicio.inscribir(1, 3)).rejects.toThrow(/ya está inscrito/);
+    await servicio.inscribir(2, 4);
+    await expect(servicio.inscribir(2, 4)).rejects.toThrow(/ya está inscrito/);
   });
 
   it("no permite inscribirse si no hay cupo", async () => {

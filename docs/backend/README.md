@@ -23,3 +23,17 @@ Sin esto el navegador bloquea las peticiones del frontend (error de CORS en la c
 | Media | `GET/POST /api/usuarios` | Directorio de participantes del administrador |
 | Media | `GET /api/certificados` y `GET /api/usuarios/{id}/certificados` | Módulo de certificados |
 | Baja | Campos `tipo`, `modalidad`, `costo`, `descripcion` en `CursoEvento` | Hoy solo existen en el modo demostración del frontend |
+
+## 3. Endpoints de la versión 1.3 del frontend
+
+El frontend ya llama estas rutas cuando hay backend (`httpCursosService`). Mientras no existan, las reglas
+funcionan en el modo demostración. Las tablas ya están en el script `script_db_sigre_mysql.sql`.
+
+| Método y ruta | Cuerpo | Respuesta | Regla |
+|---|---|---|---|
+| `GET /api/usuarios/{id}/arl` | | `AfiliacionARL` o 404 | Tabla `afiliaciones_arl` |
+| `POST /api/cursos/{id}/inscripciones` | `{ idUsuario }` | 422 si la ARL no es nivel V o no cubre las fechas | RF-01 |
+| `POST /api/cursos` | `cupoMaximo` entre 1 y 15 | 400 si supera 15 | RF-02 |
+| `POST /api/asistencias` | `{ codigoQr: "SIGRE-INS-{idInscripcion}-{idUsuario}" }` | `Inscripcion` con `asistencia`; 409 si ya estaba o el curso no está en curso | RF-03 |
+| `POST /api/inscripciones/{id}/evaluacion` | `{ notaTeorica, notaPractica }` (0 a 10) | `Inscripcion` con notas y `certificado` si la definitiva es 7 o más; 422 sin asistencia | `evaluaciones_certificados` |
+| `GET /api/certificados/{numero}/verificacion` | | `{ certificado, integro, vigente }`; 404 si no existe | Hash SHA-256 de `contenidoFirmado` en `models/reglas.ts` |

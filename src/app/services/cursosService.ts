@@ -7,7 +7,29 @@
 
 import { apiFetch, ApiError, usaBackend } from "./http";
 import { inscripcionActiva, type CursoEvento, type CursoEventoRequest, type Inscripcion } from "../models/curso";
-import { asistentesDemo, cursosDemo, inscripcionesDemo, instructoresDemo } from "../mocks/cursos";
+import {
+  AFORO_MAXIMO_PISTA,
+  NOTA_MINIMA_APROBACION,
+  firmarCertificado,
+  leerCodigoQR,
+  motivoRechazoARL,
+  notaDefinitiva,
+  sumarMeses,
+  validarNota,
+  verificarIntegridad,
+  vigenciaMeses,
+  type AfiliacionARL,
+  type ResultadoVerificacion,
+} from "../models/reglas";
+import { todayISO } from "../lib/dates";
+import {
+  afiliacionesDemo,
+  asistentesDemo,
+  cursosDemo,
+  evaluacionesDemo,
+  inscripcionesDemo,
+  instructoresDemo,
+} from "../mocks/cursos";
 
 export interface InstructorOpcion {
   id: number;
@@ -22,6 +44,15 @@ export interface CursosService {
   inscripcionesDeUsuario(idUsuario: number): Promise<Inscripcion[]>;
   inscripcionesDeCurso(idCurso: number): Promise<Inscripcion[]>;
   listarInstructores(): Promise<InstructorOpcion[]>;
+
+  /** RF-01: afiliación a ARL del usuario (null si no tiene). */
+  afiliacionARL(idUsuario: number): Promise<AfiliacionARL | null>;
+  /** RF-03: el instructor lee el QR del participante y queda registrada la asistencia. */
+  registrarAsistenciaQR(codigo: string): Promise<Inscripcion>;
+  /** Registra las notas; si aprueba, se emite el certificado con hash SHA-256. */
+  calificar(idInscripcion: number, notaTeorica: number, notaPractica: number): Promise<Inscripcion>;
+  /** Consulta pública: cualquier empresa puede comprobar un certificado con su número. */
+  verificarCertificado(numero: string): Promise<ResultadoVerificacion>;
 }
 
 // ---------------------------------------------------------------- API real
@@ -53,6 +84,28 @@ export const httpCursosService: CursosService = {
     if (mapa.size === 0) mapa.set(1, "Carlos Ortega");
     return [...mapa].map(([id, nombre]) => ({ id, nombre }));
   },
+
+  // Rutas propuestas para el backend (ver docs/backend/README.md).
+  afiliacionARL: async (idUsuario) => {
+    try {
+      return await apiFetch<AfiliacionARL>(`/api/usuarios/${idUsuario}/arl`);
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) return null;
+      throw e;
+    }
+  },
+
+  registrarAsistenciaQR: (codigo) =>
+    apiFetch<Inscripcion>("/api/asistencias", { method: "POST", body: JSON.stringify({ codigoQr: codigo }) }),
+
+  calificar: (idInscripcion, notaTeorica, notaPractica) =>
+    apiFetch<Inscripcion>(`/api/inscripciones/${idInscripcion}/evaluacion`, {
+      method: "POST",
+      body: JSON.stringify({ notaTeorica, notaPractica }),
+    }),
+
+  verificarCertificado: (numero) =>
+    apiFetch<ResultadoVerificacion>(`/api/certificados/${encodeURIComponent(numero.trim())}/verificacion`),
 };
 
 // ---------------------------------------------------------- Modo demostración
@@ -62,6 +115,39 @@ export function crearServicioDemo(): CursosService {
   let inscripciones = inscripcionesDemo();
   let siguienteCurso = Math.max(...cursos.map((c) => c.id)) + 1;
   let siguienteInscripcion = inscripciones.length + 1;
+  let siguienteCertificado = 891; // el script SQL de ejemplo llega hasta el 000892
+  const afiliaciones = afiliacionesDemo.map((a) => ({ ...a }));
+  const arlDe = (idUsuario: number) => afiliaciones.find((a) => a.idUsuario === idUsuario) ?? null;
+
+  // Certificado firmado para una inscripción aprobada.
+  const emitirCertificado = (ins: Inscripcion, nota: number, fechaExpedicion: string) => {
+    const curso = cursos.find((c) => c.id === ins.idCurso)!;
+    const numero = `CERT-TSA-${fechaExpedicion.slice(0, 4)}-${String(++siguienteCertificado).padStart(6, "0")}`;
+    return firmarCertificado({
+      numero,
+      fechaExpedicion,
+      fechaVencimiento: sumarMeses(fechaExpedicion, vigenciaMeses(curso)),
+      idInscripcion: ins.id,
+      idUsuario: ins.idUsuario,
+      nombreUsuario: ins.nombreUsuario,
+      nombreCurso: ins.nombreCurso,
+      duracionHoras: curso.duracionHoras,
+      notaDefinitiva: nota,
+    });
+  };
+
+  // Las evaluaciones de ejemplo se cargan al iniciar; los certificados se firman con SHA-256 (asíncrono).
+  const listo = (async () => {
+    for (const [id, asistencia, teorica, practica] of evaluacionesDemo) {
+      const ins = inscripciones.find((i) => i.id === id);
+      if (!ins) continue;
+      const nota = notaDefinitiva(teorica, practica);
+      const curso = cursos.find((c) => c.id === ins.idCurso)!;
+      const certificado =
+        nota >= NOTA_MINIMA_APROBACION ? await emitirCertificado(ins, nota, curso.fechaFin.slice(0, 10)) : null;
+      Object.assign(ins, { asistencia, notaTeorica: teorica, notaPractica: practica, notaDefinitiva: nota, certificado });
+    }
+  })();
 
   const ocupados = (idCurso: number) =>
     inscripciones.filter((i) => i.idCurso === idCurso && inscripcionActiva(i)).length;
@@ -85,6 +171,9 @@ export function crearServicioDemo(): CursosService {
       }
       if (datos.fechaFin <= datos.fechaInicio) {
         throw new ApiError("La fecha de fin debe ser posterior a la fecha de inicio", 400);
+      }
+      if (datos.cupoMaximo < 1 || datos.cupoMaximo > AFORO_MAXIMO_PISTA) {
+        throw new ApiError(`El cupo debe estar entre 1 y ${AFORO_MAXIMO_PISTA} personas por pista`, 400);
       }
       const instructor = instructoresDemo.find((i) => i.id === datos.idInstructor);
       if (!instructor) throw new ApiError("No existe el instructor indicado", 404);
@@ -110,6 +199,8 @@ export function crearServicioDemo(): CursosService {
       if (ocupados(idCurso) >= curso.cupoMaximo) {
         throw new ApiError("El curso no tiene cupos disponibles", 409);
       }
+      const rechazoARL = motivoRechazoARL(arlDe(idUsuario), conAforo(curso));
+      if (rechazoARL) throw new ApiError(rechazoARL, 422);
       const usuario = asistentesDemo.find((u) => u.id === idUsuario) ?? {
         id: idUsuario,
         nombre: `Usuario ${idUsuario}`,
@@ -145,15 +236,67 @@ export function crearServicioDemo(): CursosService {
     },
 
     async inscripcionesDeUsuario(idUsuario) {
+      await listo;
       return copia(inscripciones.filter((i) => i.idUsuario === idUsuario));
     },
 
     async inscripcionesDeCurso(idCurso) {
+      await listo;
       return copia(inscripciones.filter((i) => i.idCurso === idCurso));
     },
 
     async listarInstructores() {
       return copia(instructoresDemo);
+    },
+
+    async afiliacionARL(idUsuario) {
+      return copia(arlDe(idUsuario));
+    },
+
+    async registrarAsistenciaQR(codigo) {
+      await listo;
+      const leido = leerCodigoQR(codigo);
+      if (!leido) throw new ApiError("El código no es un QR de SIGRE", 400);
+      const ins = inscripciones.find((i) => i.id === leido.idInscripcion);
+      if (!ins || ins.idUsuario !== leido.idUsuario) throw new ApiError("No existe la inscripción del código", 404);
+      if (ins.estado === "CANCELADO") throw new ApiError("La inscripción está cancelada", 409);
+      const curso = cursos.find((c) => c.id === ins.idCurso)!;
+      if (curso.estado !== "EN_CURSO") throw new ApiError("Solo se registra asistencia mientras el curso está en curso", 409);
+      if (ins.asistencia) throw new ApiError(`La asistencia de ${ins.nombreUsuario} ya estaba registrada`, 409);
+      ins.asistencia = new Date().toISOString().slice(0, 19);
+      return copia(ins);
+    },
+
+    async calificar(idInscripcion, teorica, practica) {
+      await listo;
+      const ins = inscripciones.find((i) => i.id === idInscripcion);
+      if (!ins) throw new ApiError("No existe la inscripción indicada", 404);
+      const error = validarNota("teórica", teorica) ?? validarNota("práctica", practica);
+      if (error) throw new ApiError(error, 400);
+      if (!ins.asistencia) throw new ApiError("No se puede calificar a quien no tiene asistencia registrada", 422);
+      if (ins.notaDefinitiva != null) throw new ApiError("Esta inscripción ya fue calificada", 409);
+      const nota = notaDefinitiva(teorica, practica);
+      const aprobado = nota >= NOTA_MINIMA_APROBACION;
+      Object.assign(ins, {
+        notaTeorica: teorica,
+        notaPractica: practica,
+        notaDefinitiva: nota,
+        estado: aprobado ? "APROBADO" : "NO_APROBADO",
+        certificado: aprobado ? await emitirCertificado(ins, nota, todayISO()) : null,
+      });
+      return copia(ins);
+    },
+
+    async verificarCertificado(numero) {
+      await listo;
+      const buscado = numero.trim().toUpperCase();
+      const certificado = inscripciones.find((i) => i.certificado?.numero === buscado)?.certificado;
+      if (!certificado) throw new ApiError("No existe un certificado con ese número", 404);
+      return {
+        certificado: copia(certificado),
+        integro: await verificarIntegridad(certificado),
+        vigente: certificado.fechaVencimiento >= todayISO(),
+      };
     },
   };
 }

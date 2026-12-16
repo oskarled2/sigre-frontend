@@ -2,6 +2,8 @@
 // Los nombres y estados coinciden con la API de sigre-modulo-cursos (Spring Boot):
 // CursoEventoResponse, CursoEventoRequest, InscripcionResponse, EstadoCurso y EstadoInscripcion.
 
+import type { Certificado } from "./reglas";
+
 export type EstadoCurso = "PROGRAMADO" | "EN_CURSO" | "FINALIZADO" | "CANCELADO";
 
 export type EstadoInscripcion = "PENDIENTE" | "PAGADO" | "APROBADO" | "NO_APROBADO" | "CANCELADO";
@@ -55,6 +57,14 @@ export interface Inscripcion {
   fechaInicioCurso: string;
   fechaInscripcion: string;
   estado: EstadoInscripcion;
+
+  // Asistencia y evaluación (matriculas_inscripcion y evaluaciones_certificados).
+  /** Fecha y hora en que el instructor leyó el código QR; null si no ha asistido. */
+  asistencia?: string | null;
+  notaTeorica?: number | null;
+  notaPractica?: number | null;
+  notaDefinitiva?: number | null;
+  certificado?: Certificado | null;
 }
 
 export const ESTADO_CURSO_LABEL: Record<EstadoCurso, string> = {

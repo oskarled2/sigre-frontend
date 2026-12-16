@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AFORO_MAXIMO_PISTA } from "../models/reglas";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -159,11 +160,13 @@ export function NewEventDialog({ open, onOpenChange, onCrear }: NewEventDialogPr
                 id="cupoMaximo"
                 type="number"
                 min={1}
-                placeholder="Ej: 25"
+                max={AFORO_MAXIMO_PISTA}
+                placeholder={`Máximo ${AFORO_MAXIMO_PISTA} por pista`}
                 aria-invalid={!!errors.cupoMaximo}
                 {...register("cupoMaximo", {
                   required: requerido,
                   min: { value: 1, message: "Debe ser mayor que cero" },
+                  max: { value: AFORO_MAXIMO_PISTA, message: `Máximo ${AFORO_MAXIMO_PISTA} personas por pista (RF-02)` },
                 })}
               />
             </Campo>

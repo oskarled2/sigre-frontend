@@ -8,6 +8,8 @@ import { Mail, Lock, User, GraduationCap, Award, Eye, EyeOff, ShieldCheck, Setti
 import { toast } from "sonner@2.0.3";
 import logoECM from "figma:asset/7c493e705c8937b276f08841602854180eaa99e0.png";
 import { DEMO_USERS, ROLE_LABEL, type SessionUser, type UserRole } from "../lib/roles";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
+import { VerificarCertificado } from "./VerificarCertificado";
 
 interface LoginScreenProps {
   onLogin: (user: SessionUser) => void;
@@ -17,6 +19,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginScreen({ onLogin }: LoginScreenProps) {
   const [showPassword, setShowPassword] = useState(false);
+  const [verificarAbierto, setVerificarAbierto] = useState(false);
   const [role, setRole] = useState<UserRole>("participante");
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
@@ -266,10 +269,34 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               </CardContent>
             </Card>
 
+            <div className="text-center mt-6">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setVerificarAbierto(true)}
+                className="bg-white/95 text-orange-800 hover:bg-white"
+              >
+                <ShieldCheck className="w-4 h-4" /> Verificar un certificado
+              </Button>
+            </div>
+
+            <Dialog open={verificarAbierto} onOpenChange={setVerificarAbierto}>
+              <DialogContent className="sm:max-w-lg">
+                <DialogHeader>
+                  <DialogTitle>Verificar un certificado</DialogTitle>
+                  <DialogDescription>
+                    Para empresas y contratistas: confirma que el certificado de trabajo en alturas existe, no fue
+                    alterado y está vigente.
+                  </DialogDescription>
+                </DialogHeader>
+                <VerificarCertificado />
+              </DialogContent>
+            </Dialog>
+
             {/* Footer */}
             <div className="text-center mt-6 text-sm text-white/90">
               <p>© {new Date().getFullYear()} ECM Training Center. Todos los derechos reservados.</p>
-              <p className="mt-1">Sistema SIGRE v1.1</p>
+              <p className="mt-1">Sistema SIGRE v1.3</p>
             </div>
           </div>
         </div>

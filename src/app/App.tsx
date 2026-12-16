@@ -3,6 +3,7 @@ import { Header } from "./components/Header";
 import { Navigation } from "./components/Navigation";
 import { EventManagement } from "./components/EventManagement";
 import { CertificateManagementNew } from "./components/CertificateManagementNew";
+import { MisCertificados } from "./components/MisCertificados";
 import { ParticipantManagement } from "./components/ParticipantManagement";
 import { InstructorManagement } from "./components/InstructorManagement";
 import { ReportsManagement } from "./components/ReportsManagement";
@@ -136,7 +137,7 @@ export default function App() {
       case "instructores":
         return <InstructorManagement />;
       case "certificados":
-        return <CertificateManagementNew user={user} />;
+        return user.role === "participante" ? <MisCertificados user={user} /> : <CertificateManagementNew user={user} />;
       case "reportes":
         return <ReportsManagement />;
       case "inicio":

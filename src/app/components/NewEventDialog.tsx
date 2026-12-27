@@ -16,6 +16,8 @@ interface NewEventDialogProps {
   onOpenChange: (open: boolean) => void;
   /** Devuelve true si el curso se creó (para cerrar y limpiar el formulario). */
   onCrear: (datos: CursoEventoRequest) => Promise<boolean>;
+  /** Fecha AAAA-MM-DD con la que se abre el formulario (inicio y fin). */
+  fechaInicial?: string;
 }
 
 // Mismos campos y reglas que CursoEventoRequest en el backend.
@@ -43,7 +45,7 @@ function Campo({ id, label, error, children }: { id: string; label: string; erro
   );
 }
 
-export function NewEventDialog({ open, onOpenChange, onCrear }: NewEventDialogProps) {
+export function NewEventDialog({ open, onOpenChange, onCrear, fechaInicial = "" }: NewEventDialogProps) {
   const [instructores, setInstructores] = useState<InstructorOpcion[]>([]);
   const [guardando, setGuardando] = useState(false);
   const {
@@ -53,7 +55,9 @@ export function NewEventDialog({ open, onOpenChange, onCrear }: NewEventDialogPr
     reset,
     setValue,
     watch,
-  } = useForm<CursoFormData>({ defaultValues: { horaInicio: "08:00", horaFin: "17:00" } });
+  } = useForm<CursoFormData>({
+    defaultValues: { fechaInicio: fechaInicial, horaInicio: "08:00", fechaFin: fechaInicial, horaFin: "17:00" },
+  });
 
   useEffect(() => {
     if (open) cursosService.listarInstructores().then(setInstructores).catch(() => setInstructores([]));

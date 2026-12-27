@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { cn } from "./ui/utils";
+import { Calendario } from "./Calendario";
 import { LocationSection } from "./LocationSection";
 import { NewsSection } from "./NewsSection";
 import {
@@ -10,10 +11,11 @@ import {
   horario,
   inscripcionActiva,
   type CursoEvento,
+  type CursoEventoRequest,
   type Inscripcion,
 } from "../models/curso";
-import { cuposPorMes, cursoAbierto, cursosDelDia, ocupacion, semanasDelMes } from "../lib/panel";
-import { formatDateLong, formatDateShort, todayISO } from "../lib/dates";
+import { GRADIENTE, cuposPorMes, cursoAbierto, ocupacion } from "../lib/panel";
+import { formatDateShort } from "../lib/dates";
 import type { NavId, SessionUser } from "../lib/roles";
 
 interface HomeViewProps {
@@ -22,9 +24,10 @@ interface HomeViewProps {
   misInscripciones: Inscripcion[];
   onNavigate: (id: NavId) => void;
   onViewAllNews: () => void;
+  onCrearCurso: (datos: CursoEventoRequest) => Promise<boolean>;
+  onInscribirse: (idCurso: number) => Promise<void>;
+  onCancelarInscripcion: (idInscripcion: number) => Promise<void>;
 }
-
-const GRADIENTE = "bg-gradient-to-r from-panel-menta to-panel-cian";
 
 function Tarjeta({ titulo, className, children }: { titulo: string; className?: string; children: ReactNode }) {
   return (
@@ -50,81 +53,6 @@ function BotonPanel({ onClick, children }: { onClick: () => void; children: Reac
       {children}
       <ArrowRight className="w-4 h-4" />
     </button>
-  );
-}
-
-function Calendario({ cursos }: { cursos: CursoEvento[] }) {
-  const hoy = todayISO();
-  const [mes, setMes] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
-  const [dia, setDia] = useState(hoy);
-  const mover = (n: number) => setMes((m) => new Date(m.getFullYear(), m.getMonth() + n, 1));
-  const delDia = cursosDelDia(cursos, dia);
-
-  return (
-    <>
-      <div className="flex items-center justify-center gap-4 mb-4">
-        <button type="button" aria-label="Mes anterior" onClick={() => mover(-1)} className="p-1 hover:text-panel-menta">
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-        <p className="w-40 text-center font-semibold first-letter:uppercase" aria-live="polite">
-          {mes.toLocaleDateString("es-CO", { month: "long", year: "numeric" })}
-        </p>
-        <button type="button" aria-label="Mes siguiente" onClick={() => mover(1)} className="p-1 hover:text-panel-menta">
-          <ChevronRight className="w-5 h-5" />
-        </button>
-      </div>
-      <table className="w-full table-fixed text-center text-sm">
-        <thead>
-          <tr className="text-panel-texto">
-            {["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"].map((d) => (
-              <th key={d} scope="col" abbr={d} className="py-1 font-normal">
-                {d[0]}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {semanasDelMes(mes.getFullYear(), mes.getMonth()).map((semana, i) => (
-            <tr key={i}>
-              {semana.map((d, j) => {
-                if (!d) return <td key={j} />;
-                const cantidad = cursosDelDia(cursos, d).length;
-                return (
-                  <td key={j} className="p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => setDia(d)}
-                      aria-pressed={d === dia}
-                      aria-current={d === hoy ? "date" : undefined}
-                      aria-label={`${formatDateLong(d)}${cantidad ? `, ${cantidad} curso${cantidad > 1 ? "s" : ""}` : ""}`}
-                      className={cn(
-                        "relative w-8 h-8 rounded-full hover:bg-white/15",
-                        d === hoy && "ring-1 ring-panel-menta",
-                        d === dia && cn(GRADIENTE, "text-panel-tinta font-semibold"),
-                      )}
-                    >
-                      {Number(d.slice(8))}
-                      {cantidad > 0 && (
-                        <span
-                          className={cn(
-                            "absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full",
-                            d === dia ? "bg-panel-tinta" : "bg-panel-menta",
-                          )}
-                        />
-                      )}
-                    </button>
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-4 pt-4 border-t border-panel-linea text-sm" aria-live="polite">
-        <p className="text-panel-texto mb-1">{formatDateLong(dia)}</p>
-        {delDia.length === 0 ? <p>Sin cursos</p> : delDia.map((c) => <p key={c.id}>{c.nombreCurso}</p>)}
-      </div>
-    </>
   );
 }
 
@@ -167,7 +95,16 @@ function Dona({ porcentaje }: { porcentaje: number }) {
   );
 }
 
-export function HomeView({ user, cursos, misInscripciones, onNavigate, onViewAllNews }: HomeViewProps) {
+export function HomeView({
+  user,
+  cursos,
+  misInscripciones,
+  onNavigate,
+  onViewAllNews,
+  onCrearCurso,
+  onInscribirse,
+  onCancelarInscripcion,
+}: HomeViewProps) {
   const activas = misInscripciones.filter(inscripcionActiva);
   const esParticipante = user.role === "participante";
 
@@ -179,6 +116,9 @@ export function HomeView({ user, cursos, misInscripciones, onNavigate, onViewAll
       : cursos;
   // El participante ve la ocupación de toda la oferta, para saber dónde hay cupo.
   const oferta = esParticipante ? cursos : propios;
+
+  // En el calendario, el participante ve sus cursos y también los que están abiertos.
+  const delCalendario = esParticipante ? cursos.filter((c) => cursoAbierto(c) || propios.includes(c)) : propios;
 
   const porFecha = (a: CursoEvento, b: CursoEvento) => a.fechaInicio.localeCompare(b.fechaInicio);
   const abiertos = oferta.filter(cursoAbierto).sort(porFecha);
@@ -226,7 +166,14 @@ export function HomeView({ user, cursos, misInscripciones, onNavigate, onViewAll
           ))}
 
           <Tarjeta titulo="Calendario">
-            <Calendario cursos={propios} />
+            <Calendario
+              role={user.role}
+              cursos={delCalendario}
+              inscripciones={activas}
+              onCrearCurso={onCrearCurso}
+              onInscribirse={onInscribirse}
+              onCancelarInscripcion={onCancelarInscripcion}
+            />
           </Tarjeta>
 
           <Tarjeta titulo="Cupos e inscritos" className="md:col-span-2">

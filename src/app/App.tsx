@@ -161,6 +161,9 @@ export default function App() {
             misInscripciones={misInscripciones}
             onNavigate={handleNavigate}
             onViewAllNews={() => setShowAllNews(true)}
+            onCrearCurso={handleCrearCurso}
+            onInscribirse={handleInscribirse}
+            onCancelarInscripcion={handleCancelarInscripcion}
           />
         );
     }

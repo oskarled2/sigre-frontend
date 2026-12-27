@@ -2,6 +2,9 @@
 
 import type { CursoEvento } from "../models/curso";
 
+/** Degradado de marca del panel (botones, líneas y barras). */
+export const GRADIENTE = "bg-gradient-to-r from-panel-menta to-panel-cian";
+
 const dos = (n: number) => String(n).padStart(2, "0");
 
 export interface CuposMes {
@@ -21,6 +24,13 @@ export function semanasDelMes(anio: number, mes: number): (string | null)[][] {
   for (let d = 1; d <= dias; d++) casillas.push(`${anio}-${dos(mes + 1)}-${dos(d)}`);
   while (casillas.length % 7) casillas.push(null);
   return Array.from({ length: casillas.length / 7 }, (_, i) => casillas.slice(i * 7, i * 7 + 7));
+}
+
+/** Día que queda elegido al pasar de mes: hoy si es el mes actual; si no, el día 1. */
+export function diaAlCambiarMes(dia: string, n: number, hoy: string): string {
+  const f = new Date(Number(dia.slice(0, 4)), Number(dia.slice(5, 7)) - 1 + n, 1);
+  const mes = `${f.getFullYear()}-${dos(f.getMonth() + 1)}`;
+  return hoy.startsWith(mes) ? hoy : `${mes}-01`;
 }
 
 /** Cursos no cancelados que se dictan en una fecha AAAA-MM-DD. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cuposPorMes, cursosDelDia, ocupacion, semanasDelMes } from "../lib/panel";
+import { cuposPorMes, cursosDelDia, diaAlCambiarMes, ocupacion, semanasDelMes } from "../lib/panel";
 import type { CursoEvento } from "../models/curso";
 
 const curso = (datos: Partial<CursoEvento>): CursoEvento => ({
@@ -32,6 +32,12 @@ describe("panel de inicio", () => {
     expect(cursosDelDia(cursos, "2026-12-10")).toHaveLength(1);
     expect(cursosDelDia(cursos, "2026-12-12")).toHaveLength(1);
     expect(cursosDelDia(cursos, "2026-12-13")).toHaveLength(0);
+  });
+
+  it("al cambiar de mes elige el día 1, o hoy si vuelve al mes actual", () => {
+    expect(diaAlCambiarMes("2026-12-27", 1, "2026-12-27")).toBe("2027-01-01");
+    expect(diaAlCambiarMes("2027-01-31", 1, "2026-12-27")).toBe("2027-02-01");
+    expect(diaAlCambiarMes("2027-01-15", -1, "2026-12-27")).toBe("2026-12-27");
   });
 
   it("agrupa por mes y cruza el cambio de año", () => {

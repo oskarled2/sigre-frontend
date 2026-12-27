@@ -26,17 +26,17 @@ const eventosData = [
 ];
 
 const cursosPopularesData = [
-  { nombre: "Trabajos en Alturas", participantes: 245, color: "#ea580c" },
-  { nombre: "Seguridad Industrial", participantes: 198, color: "#dc2626" },
-  { nombre: "Primeros Auxilios", participantes: 167, color: "#f59e0b" },
-  { nombre: "Manejo de Sustancias", participantes: 134, color: "#ef4444" },
-  { nombre: "Espacios Confinados", participantes: 112, color: "#fb923c" },
+  { nombre: "Trabajos en Alturas", participantes: 245, color: "#00d9b0" },
+  { nombre: "Seguridad Industrial", participantes: 198, color: "#00d9b0" },
+  { nombre: "Primeros Auxilios", participantes: 167, color: "#00d9b0" },
+  { nombre: "Manejo de Sustancias", participantes: 134, color: "#00d9b0" },
+  { nombre: "Espacios Confinados", participantes: 112, color: "#00d9b0" },
 ];
 
 const tasaAprobacionData = [
-  { categoria: "Aprobados", valor: 89, color: "#10b981" },
-  { categoria: "Reprobados", valor: 8, color: "#ef4444" },
-  { categoria: "En Proceso", valor: 3, color: "#f59e0b" },
+  { categoria: "Aprobados", valor: 89, color: "#00d9b0" },
+  { categoria: "Reprobados", valor: 8, color: "#fca5a5" },
+  { categoria: "En Proceso", valor: 3, color: "#fbbf24" },
 ];
 
 const asistenciaData = [
@@ -92,10 +92,10 @@ export function ReportsManagement() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">
+            <h1 className="text-3xl font-bold text-white">
               Reportes y estadísticas
             </h1>
-            <p className="mt-2 text-gray-600">
+            <p className="mt-2 text-panel-texto">
               Análisis detallado del desempeño del sistema de formación en seguridad
             </p>
           </div>
@@ -117,7 +117,7 @@ export function ReportsManagement() {
             <Button 
               variant="outline"
               onClick={handleExportExcel}
-              className="border-green-600 text-green-600 hover:bg-green-50"
+              className="border-green-400 text-green-300 hover:bg-green-400/10"
             >
               <FileSpreadsheet className="w-4 h-4 mr-2" />
               Excel
@@ -126,7 +126,7 @@ export function ReportsManagement() {
             <Button 
               variant="outline"
               onClick={handleExportPDF}
-              className="border-red-600 text-red-600 hover:bg-red-50"
+              className="border-red-400 text-red-300 hover:bg-red-400/10"
             >
               <FileText className="w-4 h-4 mr-2" />
               PDF
@@ -134,7 +134,7 @@ export function ReportsManagement() {
             
             <Button 
               onClick={handleGenerateReport}
-              className="bg-orange-700 hover:bg-orange-800"
+              className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110"
             >
               <Download className="w-4 h-4 mr-2" />
               Generar Reporte
@@ -144,52 +144,52 @@ export function ReportsManagement() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200 p-6">
+          <Card className="border-panel-menta/50 p-6">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center">
-                <Calendar className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+                <Calendar className="w-6 h-6 text-panel-tinta" />
               </div>
-              <TrendingUp className="w-5 h-5 text-orange-600" />
+              <TrendingUp className="w-5 h-5 text-panel-menta" />
             </div>
-            <p className="text-sm text-orange-800 mb-1">Total Eventos</p>
-            <p className="text-3xl font-bold text-orange-900">124</p>
-            <p className="text-xs text-orange-700 mt-2">+15% vs mes anterior</p>
+            <p className="text-sm text-panel-menta mb-1">Total Eventos</p>
+            <p className="text-3xl font-bold text-panel-menta">124</p>
+            <p className="text-xs text-panel-menta mt-2">+15% vs mes anterior</p>
           </Card>
 
-          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200 p-6">
+          <Card className="border-blue-400/40 p-6">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                <Users className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+                <Users className="w-6 h-6 text-panel-tinta" />
               </div>
-              <TrendingUp className="w-5 h-5 text-blue-600" />
+              <TrendingUp className="w-5 h-5 text-blue-300" />
             </div>
-            <p className="text-sm text-blue-800 mb-1">Participantes Activos</p>
-            <p className="text-3xl font-bold text-blue-900">1,456</p>
-            <p className="text-xs text-blue-700 mt-2">+8% vs mes anterior</p>
+            <p className="text-sm text-blue-200 mb-1">Participantes Activos</p>
+            <p className="text-3xl font-bold text-blue-200">1,456</p>
+            <p className="text-xs text-blue-300 mt-2">+8% vs mes anterior</p>
           </Card>
 
-          <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200 p-6">
+          <Card className="border-green-400/40 p-6">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
-                <Award className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+                <Award className="w-6 h-6 text-panel-tinta" />
               </div>
-              <TrendingUp className="w-5 h-5 text-green-600" />
+              <TrendingUp className="w-5 h-5 text-green-300" />
             </div>
-            <p className="text-sm text-green-800 mb-1">Certificados Emitidos</p>
-            <p className="text-3xl font-bold text-green-900">1,048</p>
-            <p className="text-xs text-green-700 mt-2">+12% vs mes anterior</p>
+            <p className="text-sm text-green-200 mb-1">Certificados Emitidos</p>
+            <p className="text-3xl font-bold text-green-200">1,048</p>
+            <p className="text-xs text-green-300 mt-2">+12% vs mes anterior</p>
           </Card>
 
-          <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200 p-6">
+          <Card className="border-purple-400/40 p-6">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
-                <Target className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+                <Target className="w-6 h-6 text-panel-tinta" />
               </div>
-              <CheckCircle className="w-5 h-5 text-purple-600" />
+              <CheckCircle className="w-5 h-5 text-purple-300" />
             </div>
-            <p className="text-sm text-purple-800 mb-1">Tasa de Aprobación</p>
-            <p className="text-3xl font-bold text-purple-900">89%</p>
-            <p className="text-xs text-purple-700 mt-2">Meta: 85%</p>
+            <p className="text-sm text-purple-200 mb-1">Tasa de Aprobación</p>
+            <p className="text-3xl font-bold text-purple-200">89%</p>
+            <p className="text-xs text-purple-300 mt-2">Meta: 85%</p>
           </Card>
         </div>
 
@@ -209,20 +209,20 @@ export function ReportsManagement() {
             <Card className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="font-semibold text-gray-900">Tendencias Generales</h3>
-                  <p className="text-sm text-gray-600">Evolución de eventos, participantes y certificados</p>
+                  <h3 className="font-semibold text-white">Tendencias Generales</h3>
+                  <p className="text-sm text-panel-texto">Evolución de eventos, participantes y certificados</p>
                 </div>
-                <Activity className="w-5 h-5 text-orange-600" />
+                <Activity className="w-5 h-5 text-panel-menta" />
               </div>
               <ResponsiveContainer width="100%" height={350}>
                 <LineChart data={eventosData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="mes" stroke="#6b7280" />
-                  <YAxis stroke="#6b7280" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#47707e" />
+                  <XAxis dataKey="mes" stroke="#d3e1e7" />
+                  <YAxis stroke="#d3e1e7" />
                   <Tooltip 
                     contentStyle={{ 
-                      backgroundColor: '#ffffff', 
-                      border: '1px solid #e5e7eb',
+                      backgroundColor: '#1d3039', 
+                      border: '1px solid #47707e',
                       borderRadius: '8px'
                     }} 
                   />
@@ -230,26 +230,26 @@ export function ReportsManagement() {
                   <Line 
                     type="monotone" 
                     dataKey="eventos" 
-                    stroke="#ea580c" 
+                    stroke="#00d9b0" 
                     strokeWidth={3}
                     name="Eventos"
-                    dot={{ fill: '#ea580c', r: 4 }}
+                    dot={{ fill: '#00d9b0', r: 4 }}
                   />
                   <Line 
                     type="monotone" 
                     dataKey="participantes" 
-                    stroke="#3b82f6" 
+                    stroke="#5cc8ff" 
                     strokeWidth={3}
                     name="Participantes"
-                    dot={{ fill: '#3b82f6', r: 4 }}
+                    dot={{ fill: '#5cc8ff', r: 4 }}
                   />
                   <Line 
                     type="monotone" 
                     dataKey="certificados" 
-                    stroke="#10b981" 
+                    stroke="#fbbf24" 
                     strokeWidth={3}
                     name="Certificados"
-                    dot={{ fill: '#10b981', r: 4 }}
+                    dot={{ fill: '#fbbf24', r: 4 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -260,20 +260,20 @@ export function ReportsManagement() {
               <Card className="p-6">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h3 className="font-semibold text-gray-900">Cursos Más Populares</h3>
-                    <p className="text-sm text-gray-600">Top 5 por participantes</p>
+                    <h3 className="font-semibold text-white">Cursos Más Populares</h3>
+                    <p className="text-sm text-panel-texto">Top 5 por participantes</p>
                   </div>
-                  <BookOpen className="w-5 h-5 text-orange-600" />
+                  <BookOpen className="w-5 h-5 text-panel-menta" />
                 </div>
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={cursosPopularesData} layout="vertical">
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                    <XAxis type="number" stroke="#6b7280" />
-                    <YAxis dataKey="nombre" type="category" width={150} stroke="#6b7280" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#47707e" />
+                    <XAxis type="number" stroke="#d3e1e7" />
+                    <YAxis dataKey="nombre" type="category" width={150} stroke="#d3e1e7" />
                     <Tooltip 
                       contentStyle={{ 
-                        backgroundColor: '#ffffff', 
-                        border: '1px solid #e5e7eb',
+                        backgroundColor: '#1d3039', 
+                        border: '1px solid #47707e',
                         borderRadius: '8px'
                       }} 
                     />
@@ -290,10 +290,10 @@ export function ReportsManagement() {
               <Card className="p-6">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h3 className="font-semibold text-gray-900">Tasa de Aprobación</h3>
-                    <p className="text-sm text-gray-600">Distribución de resultados</p>
+                    <h3 className="font-semibold text-white">Tasa de Aprobación</h3>
+                    <p className="text-sm text-panel-texto">Distribución de resultados</p>
                   </div>
-                  <Target className="w-5 h-5 text-green-600" />
+                  <Target className="w-5 h-5 text-green-300" />
                 </div>
                 <div className="flex items-center justify-between">
                   <ResponsiveContainer width="50%" height={250}>
@@ -322,9 +322,9 @@ export function ReportsManagement() {
                             className="w-4 h-4 rounded"
                             style={{ backgroundColor: item.color }}
                           ></div>
-                          <span className="text-sm text-gray-700">{item.categoria}</span>
+                          <span className="text-sm text-panel-texto">{item.categoria}</span>
                         </div>
-                        <span className="font-semibold text-gray-900">{item.valor}%</span>
+                        <span className="font-semibold text-white">{item.valor}%</span>
                       </div>
                     ))}
                   </div>
@@ -338,33 +338,33 @@ export function ReportsManagement() {
             <Card className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="font-semibold text-gray-900">Eventos por Mes</h3>
-                  <p className="text-sm text-gray-600">Cantidad de eventos realizados</p>
+                  <h3 className="font-semibold text-white">Eventos por Mes</h3>
+                  <p className="text-sm text-panel-texto">Cantidad de eventos realizados</p>
                 </div>
-                <Calendar className="w-5 h-5 text-orange-600" />
+                <Calendar className="w-5 h-5 text-panel-menta" />
               </div>
               <ResponsiveContainer width="100%" height={350}>
                 <AreaChart data={eventosData}>
                   <defs>
                     <linearGradient id="colorEventos" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#ea580c" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#ea580c" stopOpacity={0.1}/>
+                      <stop offset="5%" stopColor="#00d9b0" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#00d9b0" stopOpacity={0.1}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="mes" stroke="#6b7280" />
-                  <YAxis stroke="#6b7280" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#47707e" />
+                  <XAxis dataKey="mes" stroke="#d3e1e7" />
+                  <YAxis stroke="#d3e1e7" />
                   <Tooltip 
                     contentStyle={{ 
-                      backgroundColor: '#ffffff', 
-                      border: '1px solid #e5e7eb',
+                      backgroundColor: '#1d3039', 
+                      border: '1px solid #47707e',
                       borderRadius: '8px'
                     }} 
                   />
                   <Area 
                     type="monotone" 
                     dataKey="eventos" 
-                    stroke="#ea580c" 
+                    stroke="#00d9b0" 
                     strokeWidth={3}
                     fillOpacity={1} 
                     fill="url(#colorEventos)" 
@@ -377,36 +377,36 @@ export function ReportsManagement() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                    <CheckCircle className="w-6 h-6 text-green-600" />
+                  <div className="w-12 h-12 bg-green-400/20 rounded-lg flex items-center justify-center">
+                    <CheckCircle className="w-6 h-6 text-green-300" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Eventos Completados</p>
-                    <p className="text-2xl font-bold text-gray-900">98</p>
+                    <p className="text-sm text-panel-texto">Eventos Completados</p>
+                    <p className="text-2xl font-bold text-white">98</p>
                   </div>
                 </div>
               </Card>
 
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <Clock className="w-6 h-6 text-blue-600" />
+                  <div className="w-12 h-12 bg-blue-400/20 rounded-lg flex items-center justify-center">
+                    <Clock className="w-6 h-6 text-blue-300" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">En Progreso</p>
-                    <p className="text-2xl font-bold text-gray-900">18</p>
+                    <p className="text-sm text-panel-texto">En Progreso</p>
+                    <p className="text-2xl font-bold text-white">18</p>
                   </div>
                 </div>
               </Card>
 
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                    <Calendar className="w-6 h-6 text-orange-600" />
+                  <div className="w-12 h-12 bg-panel-menta/15 rounded-lg flex items-center justify-center">
+                    <Calendar className="w-6 h-6 text-panel-menta" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Próximos</p>
-                    <p className="text-2xl font-bold text-gray-900">8</p>
+                    <p className="text-sm text-panel-texto">Próximos</p>
+                    <p className="text-2xl font-bold text-white">8</p>
                   </div>
                 </div>
               </Card>
@@ -418,24 +418,24 @@ export function ReportsManagement() {
             <Card className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="font-semibold text-gray-900">Participantes por Mes</h3>
-                  <p className="text-sm text-gray-600">Crecimiento de la base de estudiantes</p>
+                  <h3 className="font-semibold text-white">Participantes por Mes</h3>
+                  <p className="text-sm text-panel-texto">Crecimiento de la base de estudiantes</p>
                 </div>
-                <Users className="w-5 h-5 text-blue-600" />
+                <Users className="w-5 h-5 text-blue-300" />
               </div>
               <ResponsiveContainer width="100%" height={350}>
                 <BarChart data={eventosData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="mes" stroke="#6b7280" />
-                  <YAxis stroke="#6b7280" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#47707e" />
+                  <XAxis dataKey="mes" stroke="#d3e1e7" />
+                  <YAxis stroke="#d3e1e7" />
                   <Tooltip 
                     contentStyle={{ 
-                      backgroundColor: '#ffffff', 
-                      border: '1px solid #e5e7eb',
+                      backgroundColor: '#1d3039', 
+                      border: '1px solid #47707e',
                       borderRadius: '8px'
                     }} 
                   />
-                  <Bar dataKey="participantes" fill="#3b82f6" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="participantes" fill="#5cc8ff" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </Card>
@@ -444,26 +444,26 @@ export function ReportsManagement() {
             <Card className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="font-semibold text-gray-900">Asistencia Promedio</h3>
-                  <p className="text-sm text-gray-600">Porcentaje de asistencia semanal</p>
+                  <h3 className="font-semibold text-white">Asistencia Promedio</h3>
+                  <p className="text-sm text-panel-texto">Porcentaje de asistencia semanal</p>
                 </div>
-                <CheckCircle className="w-5 h-5 text-green-600" />
+                <CheckCircle className="w-5 h-5 text-green-300" />
               </div>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={asistenciaData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="semana" stroke="#6b7280" />
-                  <YAxis stroke="#6b7280" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#47707e" />
+                  <XAxis dataKey="semana" stroke="#d3e1e7" />
+                  <YAxis stroke="#d3e1e7" />
                   <Tooltip 
                     contentStyle={{ 
-                      backgroundColor: '#ffffff', 
-                      border: '1px solid #e5e7eb',
+                      backgroundColor: '#1d3039', 
+                      border: '1px solid #47707e',
                       borderRadius: '8px'
                     }} 
                   />
                   <Legend />
-                  <Bar dataKey="asistencia" fill="#10b981" radius={[8, 8, 0, 0]} name="Asistencia %" />
-                  <Bar dataKey="inasistencia" fill="#ef4444" radius={[8, 8, 0, 0]} name="Inasistencia %" />
+                  <Bar dataKey="asistencia" fill="#fbbf24" radius={[8, 8, 0, 0]} name="Asistencia %" />
+                  <Bar dataKey="inasistencia" fill="#fca5a5" radius={[8, 8, 0, 0]} name="Inasistencia %" />
                 </BarChart>
               </ResponsiveContainer>
             </Card>
@@ -474,33 +474,33 @@ export function ReportsManagement() {
             <Card className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="font-semibold text-gray-900">Certificaciones Mensuales</h3>
-                  <p className="text-sm text-gray-600">Certificados emitidos por mes</p>
+                  <h3 className="font-semibold text-white">Certificaciones Mensuales</h3>
+                  <p className="text-sm text-panel-texto">Certificados emitidos por mes</p>
                 </div>
-                <Award className="w-5 h-5 text-green-600" />
+                <Award className="w-5 h-5 text-green-300" />
               </div>
               <ResponsiveContainer width="100%" height={350}>
                 <AreaChart data={certificacionesMensuales}>
                   <defs>
                     <linearGradient id="colorCertificados" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0.1}/>
+                      <stop offset="5%" stopColor="#fbbf24" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#fbbf24" stopOpacity={0.1}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="mes" stroke="#6b7280" />
-                  <YAxis stroke="#6b7280" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#47707e" />
+                  <XAxis dataKey="mes" stroke="#d3e1e7" />
+                  <YAxis stroke="#d3e1e7" />
                   <Tooltip 
                     contentStyle={{ 
-                      backgroundColor: '#ffffff', 
-                      border: '1px solid #e5e7eb',
+                      backgroundColor: '#1d3039', 
+                      border: '1px solid #47707e',
                       borderRadius: '8px'
                     }} 
                   />
                   <Area 
                     type="monotone" 
                     dataKey="cantidad" 
-                    stroke="#10b981" 
+                    stroke="#fbbf24" 
                     strokeWidth={3}
                     fillOpacity={1} 
                     fill="url(#colorCertificados)" 
@@ -513,36 +513,36 @@ export function ReportsManagement() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                    <Award className="w-6 h-6 text-green-600" />
+                  <div className="w-12 h-12 bg-green-400/20 rounded-lg flex items-center justify-center">
+                    <Award className="w-6 h-6 text-green-300" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Total Emitidos</p>
-                    <p className="text-2xl font-bold text-gray-900">1,048</p>
+                    <p className="text-sm text-panel-texto">Total Emitidos</p>
+                    <p className="text-2xl font-bold text-white">1,048</p>
                   </div>
                 </div>
               </Card>
 
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
-                    <Clock className="w-6 h-6 text-yellow-600" />
+                  <div className="w-12 h-12 bg-yellow-400/20 rounded-lg flex items-center justify-center">
+                    <Clock className="w-6 h-6 text-yellow-300" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Pendientes</p>
-                    <p className="text-2xl font-bold text-gray-900">42</p>
+                    <p className="text-sm text-panel-texto">Pendientes</p>
+                    <p className="text-2xl font-bold text-white">42</p>
                   </div>
                 </div>
               </Card>
 
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                    <TrendingUp className="w-6 h-6 text-purple-600" />
+                  <div className="w-12 h-12 bg-purple-400/20 rounded-lg flex items-center justify-center">
+                    <TrendingUp className="w-6 h-6 text-purple-300" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Este Mes</p>
-                    <p className="text-2xl font-bold text-gray-900">228</p>
+                    <p className="text-sm text-panel-texto">Este Mes</p>
+                    <p className="text-2xl font-bold text-white">228</p>
                   </div>
                 </div>
               </Card>
@@ -554,56 +554,56 @@ export function ReportsManagement() {
             <Card className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="font-semibold text-gray-900">Rendimiento de Instructores</h3>
-                  <p className="text-sm text-gray-600">Top 5 instructores por participantes</p>
+                  <h3 className="font-semibold text-white">Rendimiento de Instructores</h3>
+                  <p className="text-sm text-panel-texto">Top 5 instructores por participantes</p>
                 </div>
-                <Users className="w-5 h-5 text-blue-600" />
+                <Users className="w-5 h-5 text-blue-300" />
               </div>
               
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-gray-200">
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">#</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Instructor</th>
-                      <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700">Cursos</th>
-                      <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700">Participantes</th>
-                      <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700">Calificación</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Progreso</th>
+                    <tr className="border-b border-panel-linea">
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-panel-texto">#</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-panel-texto">Instructor</th>
+                      <th className="text-center py-3 px-4 text-sm font-semibold text-panel-texto">Cursos</th>
+                      <th className="text-center py-3 px-4 text-sm font-semibold text-panel-texto">Participantes</th>
+                      <th className="text-center py-3 px-4 text-sm font-semibold text-panel-texto">Calificación</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-panel-texto">Progreso</th>
                     </tr>
                   </thead>
                   <tbody>
                     {instructoresData.map((instructor, index) => (
-                      <tr key={index} className="border-b border-gray-100 hover:bg-gray-50">
+                      <tr key={index} className="border-b border-panel-linea hover:bg-white/5">
                         <td className="py-4 px-4">
                           <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
-                            index === 0 ? 'bg-yellow-100 text-yellow-800' :
-                            index === 1 ? 'bg-gray-100 text-gray-700' :
-                            index === 2 ? 'bg-orange-100 text-orange-700' :
-                            'bg-blue-100 text-blue-700'
+                            index === 0 ? 'bg-yellow-400/20 text-yellow-200' :
+                            index === 1 ? 'bg-white/10 text-panel-texto' :
+                            index === 2 ? 'bg-panel-menta/15 text-panel-menta' :
+                            'bg-blue-400/20 text-blue-200'
                           }`}>
                             {index + 1}
                           </div>
                         </td>
                         <td className="py-4 px-4">
-                          <p className="font-medium text-gray-900">{instructor.nombre}</p>
+                          <p className="font-medium text-white">{instructor.nombre}</p>
                         </td>
                         <td className="py-4 px-4 text-center">
-                          <span className="font-semibold text-orange-600">{instructor.cursos}</span>
+                          <span className="font-semibold text-panel-menta">{instructor.cursos}</span>
                         </td>
                         <td className="py-4 px-4 text-center">
-                          <span className="font-semibold text-blue-600">{instructor.participantes}</span>
+                          <span className="font-semibold text-blue-300">{instructor.participantes}</span>
                         </td>
                         <td className="py-4 px-4 text-center">
                           <div className="flex items-center justify-center gap-1">
-                            <span className="font-semibold text-green-600">{instructor.calificacion}</span>
-                            <span className="text-gray-400 text-sm">/5.0</span>
+                            <span className="font-semibold text-green-300">{instructor.calificacion}</span>
+                            <span className="text-panel-texto text-sm">/5.0</span>
                           </div>
                         </td>
                         <td className="py-4 px-4">
-                          <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="w-full bg-white/15 rounded-full h-2">
                             <div 
-                              className="bg-gradient-to-r from-orange-500 to-red-600 h-2 rounded-full"
+                              className="bg-gradient-to-r from-panel-menta to-panel-cian h-2 rounded-full"
                               style={{ width: `${(instructor.participantes / 312) * 100}%` }}
                             ></div>
                           </div>
@@ -619,36 +619,36 @@ export function ReportsManagement() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <Users className="w-6 h-6 text-blue-600" />
+                  <div className="w-12 h-12 bg-blue-400/20 rounded-lg flex items-center justify-center">
+                    <Users className="w-6 h-6 text-blue-300" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Total Instructores</p>
-                    <p className="text-2xl font-bold text-gray-900">12</p>
+                    <p className="text-sm text-panel-texto">Total Instructores</p>
+                    <p className="text-2xl font-bold text-white">12</p>
                   </div>
                 </div>
               </Card>
 
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                    <CheckCircle className="w-6 h-6 text-green-600" />
+                  <div className="w-12 h-12 bg-green-400/20 rounded-lg flex items-center justify-center">
+                    <CheckCircle className="w-6 h-6 text-green-300" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Calificación Promedio</p>
-                    <p className="text-2xl font-bold text-gray-900">4.76</p>
+                    <p className="text-sm text-panel-texto">Calificación Promedio</p>
+                    <p className="text-2xl font-bold text-white">4.76</p>
                   </div>
                 </div>
               </Card>
 
               <Card className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                    <BookOpen className="w-6 h-6 text-orange-600" />
+                  <div className="w-12 h-12 bg-panel-menta/15 rounded-lg flex items-center justify-center">
+                    <BookOpen className="w-6 h-6 text-panel-menta" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Cursos Activos</p>
-                    <p className="text-2xl font-bold text-gray-900">18</p>
+                    <p className="text-sm text-panel-texto">Cursos Activos</p>
+                    <p className="text-2xl font-bold text-white">18</p>
                   </div>
                 </div>
               </Card>
@@ -657,26 +657,26 @@ export function ReportsManagement() {
         </Tabs>
 
         {/* Información adicional */}
-        <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200 p-6">
+        <Card className="border-blue-400/40 p-6">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-              <FileText className="w-6 h-6 text-white" />
+            <div className="w-12 h-12 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center flex-shrink-0">
+              <FileText className="w-6 h-6 text-panel-tinta" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-gray-900 mb-2">
+              <h3 className="font-semibold text-white mb-2">
                 Exportación de reportes
               </h3>
-              <p className="text-sm text-gray-700 mb-3">
+              <p className="text-sm text-panel-texto mb-3">
                 Los reportes se pueden exportar en formato PDF o Excel para análisis offline y presentaciones.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                <div className="bg-white rounded-lg p-3 border border-blue-200">
-                  <p className="font-semibold text-blue-900 mb-1">Gráficos interactivos</p>
-                  <p className="text-gray-600">Visualizaciones dinámicas con datos en tiempo real</p>
+                <div className="bg-panel-tarjeta rounded-lg p-3 border border-blue-400/40">
+                  <p className="font-semibold text-blue-200 mb-1">Gráficos interactivos</p>
+                  <p className="text-panel-texto">Visualizaciones dinámicas con datos en tiempo real</p>
                 </div>
-                <div className="bg-white rounded-lg p-3 border border-blue-200">
-                  <p className="font-semibold text-blue-900 mb-1">Filtros de período</p>
-                  <p className="text-gray-600">Analiza datos por mes, trimestre o año completo</p>
+                <div className="bg-panel-tarjeta rounded-lg p-3 border border-blue-400/40">
+                  <p className="font-semibold text-blue-200 mb-1">Filtros de período</p>
+                  <p className="text-panel-texto">Analiza datos por mes, trimestre o año completo</p>
                 </div>
               </div>
             </div>

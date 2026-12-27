@@ -125,8 +125,6 @@ export default function App() {
   // Si por algún motivo la pestaña activa no corresponde al rol, se vuelve a Inicio.
   const current: NavId = canAccess(user.role, activeNavItem) ? activeNavItem : "inicio";
 
-  const enPanel = current === "inicio" && !showAllNews;
-
   const renderContent = () => {
     if (showAllNews) {
       return <AllNewsView onBack={() => setShowAllNews(false)} />;
@@ -185,14 +183,14 @@ export default function App() {
           onItemClick={handleNavigate}
           onCerrar={() => setMenuAbierto(false)}
         />
-        <main className={`flex-1 min-w-0 ${enPanel ? "bg-panel-fondo" : "bg-gray-50"}`}>
+        <main className="flex-1 min-w-0 bg-panel-fondo">
           {!usaBackend && (
-            <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-900">
+            <div className="bg-amber-400/10 border-b border-amber-400/40 px-4 py-2 text-center text-sm text-amber-200">
               Modo demostración: los datos son de prueba y se reinician al recargar la página.
             </div>
           )}
           {errorCarga && (
-            <div role="alert" className="bg-red-50 border-b border-red-200 px-4 py-3 text-center text-sm text-red-800">
+            <div role="alert" className="bg-red-400/10 border-b border-red-400/40 px-4 py-3 text-center text-sm text-red-200">
               {errorCarga}{" "}
               <button className="font-semibold underline" onClick={() => cargarDatos(user)}>
                 Reintentar
@@ -200,7 +198,7 @@ export default function App() {
             </div>
           )}
           {cargando && cursos.length === 0 ? (
-            <p className={`p-10 text-center ${enPanel ? "text-white" : "text-gray-700"}`}>Cargando información…</p>
+            <p className="p-10 text-center">Cargando información…</p>
           ) : (
             renderContent()
           )}

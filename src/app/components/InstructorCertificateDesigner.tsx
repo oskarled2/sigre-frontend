@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Download, Award, GraduationCap } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas";
+import html2canvas from "html2canvas-pro";
 import { VentanaCertificado } from "./VentanaCertificado";
 import { parseISODate, todayISO } from "../lib/dates";
 
@@ -146,31 +146,31 @@ export function InstructorCertificateDesigner({ open, onOpenChange, instructor }
     <VentanaCertificado
       titulo="Certificado de Instructor"
       descripcion="Complete los datos y vea la vista previa en tiempo real"
-      colorBarra="from-blue-600 to-blue-700"
+      colorBarra="from-panel-tinta to-panel-linea"
       onClose={() => onOpenChange(false)}
     >
       {/* Content */}
       <div className="flex-1 min-h-0 overflow-y-auto md:overflow-hidden flex flex-col md:flex-row">
         {/* Form Section - Left Side */}
-        <div className="w-full md:w-80 lg:w-96 shrink-0 border-r md:overflow-y-auto p-6 bg-gray-50">
+        <div className="w-full md:w-80 lg:w-96 shrink-0 border-r md:overflow-y-auto p-6 bg-white/5">
           <div className="space-y-6">
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h3 className="font-semibold text-blue-900 mb-1">Certificación de Instructor</h3>
-              <p className="text-sm text-blue-700">
+            <div className="bg-blue-400/10 border border-blue-400/40 rounded-lg p-4">
+              <h3 className="font-semibold text-blue-200 mb-1">Certificación de Instructor</h3>
+              <p className="text-sm text-blue-200">
                 Complete la información para emitir el certificado
               </p>
             </div>
 
             {/* Información del Instructor */}
             <div className="space-y-4">
-              <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+              <h4 className="font-semibold text-white flex items-center gap-2">
                 <GraduationCap className="w-4 h-4" />
                 Datos del Instructor
               </h4>
               
               <div>
                 <Label htmlFor="nombreInstructor">
-                  Nombre Completo <span className="text-red-500">*</span>
+                  Nombre Completo <span className="text-red-300">*</span>
                 </Label>
                 <Input
                   id="nombreInstructor"
@@ -193,14 +193,14 @@ export function InstructorCertificateDesigner({ open, onOpenChange, instructor }
 
             {/* Información de la Certificación */}
             <div className="space-y-4">
-              <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+              <h4 className="font-semibold text-white flex items-center gap-2">
                 <Award className="w-4 h-4" />
                 Datos de la Certificación
               </h4>
 
               <div>
                 <Label htmlFor="tipoCertificacion">
-                  Tipo de Certificación <span className="text-red-500">*</span>
+                  Tipo de Certificación <span className="text-red-300">*</span>
                 </Label>
                 <Select
                   value={formData.tipoCertificacion}
@@ -330,12 +330,12 @@ export function InstructorCertificateDesigner({ open, onOpenChange, instructor }
         </div>
 
         {/* Preview Section - Right Side - Tamaño Carta Horizontal */}
-        <div className="md:flex-1 min-w-0 md:overflow-y-auto p-6 bg-gray-100">
+        <div className="md:flex-1 min-w-0 md:overflow-y-auto p-6 bg-white/10">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-semibold text-gray-900">Vista Previa - Tamaño Carta (Horizontal)</h3>
+            <h3 className="font-semibold text-white">Vista Previa - Tamaño Carta (Horizontal)</h3>
             <Button
               onClick={handleDownloadPDF}
-              className="bg-green-600 hover:bg-green-700"
+              className="bg-panel-linea text-white hover:bg-panel-linea/80"
               disabled={!formData.nombreInstructor || !formData.tipoCertificacion}
             >
               <Download className="w-4 h-4 mr-2" />
@@ -347,7 +347,7 @@ export function InstructorCertificateDesigner({ open, onOpenChange, instructor }
           <div className="bg-white shadow-2xl rounded-lg overflow-hidden mx-auto" style={{ maxWidth: '1000px' }}>
             <div 
               id="instructor-certificate-preview"
-              className="relative bg-white p-12"
+              className="relative bg-white text-gray-900 p-12"
               style={{
                 aspectRatio: '11/8.5',
                 backgroundImage: `
@@ -484,7 +484,7 @@ export function InstructorCertificateDesigner({ open, onOpenChange, instructor }
       </div>
 
       {/* Footer Actions */}
-      <div className="flex flex-wrap gap-3 justify-between items-center px-6 py-4 border-t bg-gray-50">
+      <div className="flex flex-wrap gap-3 justify-between items-center px-6 py-4 border-t bg-white/5">
         <Button variant="outline" onClick={() => onOpenChange(false)}>
           Cancelar
         </Button>
@@ -494,7 +494,7 @@ export function InstructorCertificateDesigner({ open, onOpenChange, instructor }
           </Button>
           <Button
             onClick={handleDownloadPDF}
-            className="bg-orange-700 hover:bg-orange-800"
+            className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110"
             disabled={!formData.nombreInstructor || !formData.tipoCertificacion}
           >
             <Download className="w-4 h-4 mr-2" />

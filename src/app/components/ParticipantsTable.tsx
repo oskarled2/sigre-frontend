@@ -176,15 +176,15 @@ export const mockParticipants: Participant[] = [
 function getEstadoColor(estado: string) {
   switch (estado) {
     case 'Activo':
-      return 'bg-green-100 text-green-800';
+      return 'bg-green-400/20 text-green-200';
     case 'Inactivo':
-      return 'bg-gray-100 text-gray-800';
+      return 'bg-white/10 text-white';
     case 'Egresado':
-      return 'bg-blue-100 text-blue-800';
+      return 'bg-blue-400/20 text-blue-200';
     case 'Suspendido':
-      return 'bg-red-100 text-red-800';
+      return 'bg-red-400/20 text-red-200';
     default:
-      return 'bg-yellow-100 text-yellow-800';
+      return 'bg-yellow-400/20 text-yellow-200';
   }
 }
 
@@ -208,7 +208,7 @@ export function ParticipantsTable({ participants }: ParticipantsTableProps) {
       <div className="hidden md:block">
         <Table>
           <TableHeader>
-            <TableRow className="bg-gray-50">
+            <TableRow className="bg-white/5">
               <TableHead className="w-16">#</TableHead>
               <TableHead>Nombre Completo</TableHead>
               <TableHead>Documento</TableHead>
@@ -221,18 +221,18 @@ export function ParticipantsTable({ participants }: ParticipantsTableProps) {
           <TableBody>
             {filteredParticipants.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-8 text-gray-500">
+                <TableCell colSpan={7} className="text-center py-8 text-panel-texto">
                   No se encontraron participantes
                 </TableCell>
               </TableRow>
             ) : (
               filteredParticipants.map((participant) => (
-                <TableRow key={participant.id} className="hover:bg-gray-50">
+                <TableRow key={participant.id} className="hover:bg-white/5">
                   <TableCell>{participant.id}</TableCell>
                   <TableCell className="font-medium">{participant.nombre}</TableCell>
                   <TableCell>{participant.documento}</TableCell>
                   <TableCell>{participant.curso}</TableCell>
-                  <TableCell className="text-gray-600">{participant.empresa}</TableCell>
+                  <TableCell className="text-panel-texto">{participant.empresa}</TableCell>
                   <TableCell>
                     <Badge
                       variant="secondary"
@@ -246,7 +246,7 @@ export function ParticipantsTable({ participants }: ParticipantsTableProps) {
                       size="sm"
                       variant="ghost"
                       onClick={() => handleViewParticipant(participant)}
-                      className="text-orange-700 hover:text-orange-800 hover:bg-orange-50"
+                      className="text-panel-menta hover:text-white hover:bg-panel-menta/15"
                     >
                       <Eye className="w-4 h-4 mr-1" />
                       Ver
@@ -260,19 +260,19 @@ export function ParticipantsTable({ participants }: ParticipantsTableProps) {
       </div>
 
       {/* Móvil: tarjetas */}
-      <ul className="md:hidden divide-y divide-gray-100">
+      <ul className="md:hidden divide-y divide-panel-linea">
         {filteredParticipants.length === 0 && (
-          <li className="p-6 text-center text-gray-700">No se encontraron participantes</li>
+          <li className="p-6 text-center text-panel-texto">No se encontraron participantes</li>
         )}
         {filteredParticipants.map((participant) => (
           <li key={participant.id} className="p-4 space-y-1">
             <div className="flex items-start justify-between gap-3">
-              <p className="font-medium text-gray-900">{participant.nombre}</p>
+              <p className="font-medium text-white">{participant.nombre}</p>
               <Badge variant="secondary" className={getEstadoColor(participant.estado)}>
                 {participant.estado}
               </Badge>
             </div>
-            <p className="text-sm text-gray-700">{participant.curso} · {participant.empresa}</p>
+            <p className="text-sm text-panel-texto">{participant.curso} · {participant.empresa}</p>
             <Button size="sm" variant="outline" onClick={() => handleViewParticipant(participant)}>
               <Eye className="w-4 h-4" /> Ver detalle
             </Button>

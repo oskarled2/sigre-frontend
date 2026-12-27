@@ -116,8 +116,8 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
       <DialogContent className="sm:max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg flex items-center justify-center">
-              <GraduationCap className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+              <GraduationCap className="w-5 h-5 text-panel-tinta" />
             </div>
             Nuevo Instructor
           </DialogTitle>
@@ -134,10 +134,10 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
                     currentSection === section.number
-                      ? "bg-orange-700 text-white scale-110 shadow-lg"
+                      ? "bg-panel-menta text-panel-tinta scale-110 shadow-lg"
                       : currentSection > section.number
-                      ? "bg-green-500 text-white"
-                      : "bg-gray-200 text-gray-600"
+                      ? "bg-panel-linea text-white"
+                      : "bg-white/15 text-panel-texto"
                   }`}
                 >
                   {currentSection > section.number ? (
@@ -147,7 +147,7 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                   )}
                 </div>
                 <span className={`text-xs mt-1 font-medium ${
-                  currentSection === section.number ? "text-orange-600" : "text-gray-500"
+                  currentSection === section.number ? "text-panel-menta" : "text-panel-texto"
                 }`}>
                   {section.title}
                 </span>
@@ -155,7 +155,7 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
               {index < sections.length - 1 && (
                 <div
                   className={`h-1 flex-1 mx-2 rounded transition-all ${
-                    currentSection > section.number ? "bg-green-500" : "bg-gray-200"
+                    currentSection > section.number ? "bg-panel-menta" : "bg-white/15"
                   }`}
                 />
               )}
@@ -168,9 +168,9 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
             {/* Sección 1: Información Personal */}
             {currentSection === 1 && (
               <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
-                  <h3 className="font-semibold text-orange-900 mb-1">Información Personal</h3>
-                  <p className="text-sm text-orange-700">
+                <div className="bg-panel-menta/15 border border-panel-menta/50 rounded-lg p-4 mb-6">
+                  <h3 className="font-semibold text-panel-menta mb-1">Información Personal</h3>
+                  <p className="text-sm text-panel-menta">
                     Datos de identificación del instructor
                   </p>
                 </div>
@@ -178,40 +178,40 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="nombres">
-                      Nombres <span className="text-red-500">*</span>
+                      Nombres <span className="text-red-300">*</span>
                     </Label>
                     <Input
                       id="nombres"
                       {...register("nombres", { required: "Campo requerido" })}
                       placeholder="Ej: María Fernanda"
-                      className={errors.nombres ? "border-red-500" : ""}
+                      className={errors.nombres ? "border-red-400" : ""}
                     />
                     {errors.nombres && (
-                      <p className="text-xs text-red-500 mt-1">{errors.nombres.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.nombres.message}</p>
                     )}
                   </div>
 
                   <div>
                     <Label htmlFor="apellidos">
-                      Apellidos <span className="text-red-500">*</span>
+                      Apellidos <span className="text-red-300">*</span>
                     </Label>
                     <Input
                       id="apellidos"
                       {...register("apellidos", { required: "Campo requerido" })}
                       placeholder="Ej: González Pérez"
-                      className={errors.apellidos ? "border-red-500" : ""}
+                      className={errors.apellidos ? "border-red-400" : ""}
                     />
                     {errors.apellidos && (
-                      <p className="text-xs text-red-500 mt-1">{errors.apellidos.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.apellidos.message}</p>
                     )}
                   </div>
 
                   <div>
                     <Label htmlFor="tipoDocumento">
-                      Tipo de Documento <span className="text-red-500">*</span>
+                      Tipo de Documento <span className="text-red-300">*</span>
                     </Label>
                     <Select onValueChange={(value) => setValue("tipoDocumento", value)}>
-                      <SelectTrigger className={errors.tipoDocumento ? "border-red-500" : ""}>
+                      <SelectTrigger className={errors.tipoDocumento ? "border-red-400" : ""}>
                         <SelectValue placeholder="Seleccione" />
                       </SelectTrigger>
                       <SelectContent>
@@ -222,22 +222,22 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                     </Select>
                     <input type="hidden" {...register("tipoDocumento", { required: "Campo requerido" })} />
                     {errors.tipoDocumento && (
-                      <p className="text-xs text-red-500 mt-1">{errors.tipoDocumento.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.tipoDocumento.message}</p>
                     )}
                   </div>
 
                   <div>
                     <Label htmlFor="numeroDocumento">
-                      Número de Documento <span className="text-red-500">*</span>
+                      Número de Documento <span className="text-red-300">*</span>
                     </Label>
                     <Input
                       id="numeroDocumento"
                       {...register("numeroDocumento", { required: "Campo requerido" })}
                       placeholder="Ej: 1234567890"
-                      className={errors.numeroDocumento ? "border-red-500" : ""}
+                      className={errors.numeroDocumento ? "border-red-400" : ""}
                     />
                     {errors.numeroDocumento && (
-                      <p className="text-xs text-red-500 mt-1">{errors.numeroDocumento.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.numeroDocumento.message}</p>
                     )}
                   </div>
 
@@ -271,9 +271,9 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
             {/* Sección 2: Información de Contacto */}
             {currentSection === 2 && (
               <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-                  <h3 className="font-semibold text-blue-900 mb-1">Información de Contacto</h3>
-                  <p className="text-sm text-blue-700">
+                <div className="bg-blue-400/10 border border-blue-400/40 rounded-lg p-4 mb-6">
+                  <h3 className="font-semibold text-blue-200 mb-1">Información de Contacto</h3>
+                  <p className="text-sm text-blue-300">
                     Datos de comunicación y ubicación
                   </p>
                 </div>
@@ -281,22 +281,22 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="telefono">
-                      Teléfono <span className="text-red-500">*</span>
+                      Teléfono <span className="text-red-300">*</span>
                     </Label>
                     <Input
                       id="telefono"
                       {...register("telefono", { required: "Campo requerido" })}
                       placeholder="Ej: +57 312 456 7890"
-                      className={errors.telefono ? "border-red-500" : ""}
+                      className={errors.telefono ? "border-red-400" : ""}
                     />
                     {errors.telefono && (
-                      <p className="text-xs text-red-500 mt-1">{errors.telefono.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.telefono.message}</p>
                     )}
                   </div>
 
                   <div>
                     <Label htmlFor="email">
-                      Email <span className="text-red-500">*</span>
+                      Email <span className="text-red-300">*</span>
                     </Label>
                     <Input
                       id="email"
@@ -309,10 +309,10 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                         }
                       })}
                       placeholder="Ej: instructor@email.com"
-                      className={errors.email ? "border-red-500" : ""}
+                      className={errors.email ? "border-red-400" : ""}
                     />
                     {errors.email && (
-                      <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.email.message}</p>
                     )}
                   </div>
 
@@ -349,9 +349,9 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
             {/* Sección 3: Información Profesional */}
             {currentSection === 3 && (
               <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
-                  <h3 className="font-semibold text-green-900 mb-1">Información Profesional</h3>
-                  <p className="text-sm text-green-700">
+                <div className="bg-green-400/10 border border-green-400/40 rounded-lg p-4 mb-6">
+                  <h3 className="font-semibold text-green-200 mb-1">Información Profesional</h3>
+                  <p className="text-sm text-green-300">
                     Formación académica y títulos profesionales
                   </p>
                 </div>
@@ -359,25 +359,25 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="md:col-span-2">
                     <Label htmlFor="titulo">
-                      Título Profesional <span className="text-red-500">*</span>
+                      Título Profesional <span className="text-red-300">*</span>
                     </Label>
                     <Input
                       id="titulo"
                       {...register("titulo", { required: "Campo requerido" })}
                       placeholder="Ej: Ingeniero en Seguridad Industrial"
-                      className={errors.titulo ? "border-red-500" : ""}
+                      className={errors.titulo ? "border-red-400" : ""}
                     />
                     {errors.titulo && (
-                      <p className="text-xs text-red-500 mt-1">{errors.titulo.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.titulo.message}</p>
                     )}
                   </div>
 
                   <div>
                     <Label htmlFor="especialidad">
-                      Especialidad Principal <span className="text-red-500">*</span>
+                      Especialidad Principal <span className="text-red-300">*</span>
                     </Label>
                     <Select onValueChange={(value) => setValue("especialidad", value)}>
-                      <SelectTrigger className={errors.especialidad ? "border-red-500" : ""}>
+                      <SelectTrigger className={errors.especialidad ? "border-red-400" : ""}>
                         <SelectValue placeholder="Seleccione especialidad" />
                       </SelectTrigger>
                       <SelectContent>
@@ -390,7 +390,7 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                     </Select>
                     <input type="hidden" {...register("especialidad", { required: "Campo requerido" })} />
                     {errors.especialidad && (
-                      <p className="text-xs text-red-500 mt-1">{errors.especialidad.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.especialidad.message}</p>
                     )}
                   </div>
 
@@ -446,9 +446,9 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
             {/* Sección 4: Experiencia y Certificaciones */}
             {currentSection === 4 && (
               <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-6">
-                  <h3 className="font-semibold text-purple-900 mb-1">Experiencia y Certificaciones</h3>
-                  <p className="text-sm text-purple-700">
+                <div className="bg-purple-400/10 border border-purple-400/40 rounded-lg p-4 mb-6">
+                  <h3 className="font-semibold text-purple-200 mb-1">Experiencia y Certificaciones</h3>
+                  <p className="text-sm text-purple-300">
                     Experiencia docente y certificaciones especializadas
                   </p>
                 </div>
@@ -456,17 +456,17 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="aniosExperiencia">
-                      Años de Experiencia <span className="text-red-500">*</span>
+                      Años de Experiencia <span className="text-red-300">*</span>
                     </Label>
                     <Input
                       id="aniosExperiencia"
                       type="number"
                       {...register("aniosExperiencia", { required: "Campo requerido", min: 0 })}
                       placeholder="Ej: 10"
-                      className={errors.aniosExperiencia ? "border-red-500" : ""}
+                      className={errors.aniosExperiencia ? "border-red-400" : ""}
                     />
                     {errors.aniosExperiencia && (
-                      <p className="text-xs text-red-500 mt-1">{errors.aniosExperiencia.message}</p>
+                      <p className="text-xs text-red-300 mt-1">{errors.aniosExperiencia.message}</p>
                     )}
                   </div>
 
@@ -520,19 +520,19 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
                   </div>
                 </div>
 
-                <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-6">
-                  <h4 className="font-medium text-amber-900 mb-2">Resumen del Instructor</h4>
+                <div className="bg-amber-400/10 border border-amber-400/40 rounded-lg p-4 mt-6">
+                  <h4 className="font-medium text-amber-200 mb-2">Resumen del Instructor</h4>
                   <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div className="text-amber-700">
+                    <div className="text-amber-300">
                       <span className="font-medium">Nombre:</span> {watch("nombres") || "---"} {watch("apellidos") || ""}
                     </div>
-                    <div className="text-amber-700">
+                    <div className="text-amber-300">
                       <span className="font-medium">Especialidad:</span> {watch("especialidad") || "---"}
                     </div>
-                    <div className="text-amber-700">
+                    <div className="text-amber-300">
                       <span className="font-medium">Título:</span> {watch("titulo") || "---"}
                     </div>
-                    <div className="text-amber-700">
+                    <div className="text-amber-300">
                       <span className="font-medium">Experiencia:</span> {watch("aniosExperiencia") ? `${watch("aniosExperiencia")} años` : "---"}
                     </div>
                   </div>
@@ -542,7 +542,7 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
           </div>
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between items-center px-6 py-4 border-t bg-gray-50">
+          <div className="flex justify-between items-center px-6 py-4 border-t bg-white/5">
             <Button
               type="button"
               variant="outline"
@@ -552,7 +552,7 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
               Anterior
             </Button>
 
-            <div className="text-sm text-gray-600">
+            <div className="text-sm text-panel-texto">
               Paso {currentSection} de {sections.length}
             </div>
 
@@ -560,14 +560,14 @@ export function NewInstructorDialog({ open, onOpenChange, onInstructorAdded }: N
               <Button
                 type="button"
                 onClick={nextSection}
-                className="bg-orange-700 hover:bg-orange-800"
+                className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110"
               >
                 Siguiente
               </Button>
             ) : (
               <Button
                 type="submit"
-                className="bg-green-600 hover:bg-green-700"
+                className="bg-panel-linea text-white hover:bg-panel-linea/80"
               >
                 Crear Instructor
               </Button>

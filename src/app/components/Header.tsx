@@ -100,7 +100,7 @@ export function Header({ onLogout, user, menuAbierto, onAlternarMenu, onBuscar }
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem 
-                className="text-red-600 focus:text-red-600"
+                className="text-red-300 focus:text-red-300"
                 onClick={handleLogout}
               >
                 <LogOut className="w-4 h-4 mr-2" />

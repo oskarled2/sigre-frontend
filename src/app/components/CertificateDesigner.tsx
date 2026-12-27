@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Download, Award, User, Calendar, GraduationCap } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas";
+import html2canvas from "html2canvas-pro";
 import { VentanaCertificado } from "./VentanaCertificado";
 import { parseISODate, todayISO } from "../lib/dates";
 
@@ -157,31 +157,31 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
     <VentanaCertificado
       titulo={certificate ? "Editar Certificado" : "Diseñar Nuevo Certificado"}
       descripcion="Complete los datos y vea la vista previa en tiempo real"
-      colorBarra="from-orange-500 to-red-600"
+      colorBarra="from-panel-tinta to-panel-linea"
       onClose={() => onOpenChange(false)}
     >
       {/* Content */}
       <div className="flex-1 min-h-0 overflow-y-auto md:overflow-hidden flex flex-col md:flex-row">
         {/* Form Section - Left Side */}
-        <div className="w-full md:w-80 lg:w-96 shrink-0 border-r md:overflow-y-auto p-6 bg-gray-50">
+        <div className="w-full md:w-80 lg:w-96 shrink-0 border-r md:overflow-y-auto p-6 bg-white/5">
           <div className="space-y-6">
-            <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
-              <h3 className="font-semibold text-orange-900 mb-1">Información del Certificado</h3>
-              <p className="text-sm text-orange-700">
+            <div className="bg-panel-menta/15 border border-panel-menta/50 rounded-lg p-4">
+              <h3 className="font-semibold text-panel-menta mb-1">Información del Certificado</h3>
+              <p className="text-sm text-panel-menta">
                 Complete los datos para generar el certificado
               </p>
             </div>
 
             {/* Información del Participante */}
             <div className="space-y-4">
-              <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+              <h4 className="font-semibold text-white flex items-center gap-2">
                 <User className="w-4 h-4" />
                 Datos del Participante
               </h4>
               
               <div>
                 <Label htmlFor="participante">
-                  Nombre Completo <span className="text-red-500">*</span>
+                  Nombre Completo <span className="text-red-300">*</span>
                 </Label>
                 <Input
                   id="participante"
@@ -204,14 +204,14 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
 
             {/* Información del Curso */}
             <div className="space-y-4">
-              <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+              <h4 className="font-semibold text-white flex items-center gap-2">
                 <GraduationCap className="w-4 h-4" />
                 Datos del Curso
               </h4>
 
               <div>
                 <Label htmlFor="curso">
-                  Nombre del Curso <span className="text-red-500">*</span>
+                  Nombre del Curso <span className="text-red-300">*</span>
                 </Label>
                 <Select
                   value={formData.curso}
@@ -281,7 +281,7 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
 
             {/* Información Adicional */}
             <div className="space-y-4">
-              <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+              <h4 className="font-semibold text-white flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
                 Información Adicional
               </h4>
@@ -340,12 +340,12 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
         </div>
 
         {/* Preview Section - Right Side */}
-        <div className="md:flex-1 min-w-0 md:overflow-y-auto p-6 bg-gray-100">
+        <div className="md:flex-1 min-w-0 md:overflow-y-auto p-6 bg-white/10">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-semibold text-gray-900">Vista Previa del Certificado</h3>
+            <h3 className="font-semibold text-white">Vista Previa del Certificado</h3>
             <Button
               onClick={handleDownloadPDF}
-              className="bg-green-600 hover:bg-green-700"
+              className="bg-panel-linea text-white hover:bg-panel-linea/80"
               disabled={!formData.participante || !formData.curso}
             >
               <Download className="w-4 h-4 mr-2" />
@@ -357,7 +357,7 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
           <div className="bg-white shadow-2xl rounded-lg overflow-hidden mx-auto" style={{ maxWidth: '1000px' }}>
             <div 
               id="certificate-preview"
-              className="relative bg-white p-12"
+              className="relative bg-white text-gray-900 p-12"
               style={{
                 aspectRatio: '11/8.5',
                 backgroundImage: `
@@ -481,7 +481,7 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
       </div>
 
       {/* Footer Actions */}
-      <div className="flex flex-wrap gap-3 justify-between items-center px-6 py-4 border-t bg-gray-50">
+      <div className="flex flex-wrap gap-3 justify-between items-center px-6 py-4 border-t bg-white/5">
         <Button variant="outline" onClick={() => onOpenChange(false)}>
           Cancelar
         </Button>
@@ -491,7 +491,7 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
           </Button>
           <Button
             onClick={handleDownloadPDF}
-            className="bg-orange-700 hover:bg-orange-800"
+            className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110"
             disabled={!formData.participante || !formData.curso}
           >
             <Download className="w-4 h-4 mr-2" />

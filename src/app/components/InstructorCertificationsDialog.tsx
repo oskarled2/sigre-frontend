@@ -106,11 +106,11 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
   const getEstadoBadge = (estado: Certification["estado"]) => {
     switch (estado) {
       case "vigente":
-        return <Badge className="bg-green-100 text-green-800">Vigente</Badge>;
+        return <Badge className="bg-green-400/20 text-green-200">Vigente</Badge>;
       case "por_vencer":
-        return <Badge className="bg-yellow-100 text-yellow-800">Por Vencer</Badge>;
+        return <Badge className="bg-yellow-400/20 text-yellow-200">Por Vencer</Badge>;
       case "vencida":
-        return <Badge className="bg-red-100 text-red-800">Vencida</Badge>;
+        return <Badge className="bg-red-400/20 text-red-200">Vencida</Badge>;
     }
   };
 
@@ -131,8 +131,8 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg flex items-center justify-center">
-              <Award className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+              <Award className="w-5 h-5 text-panel-tinta" />
             </div>
             Certificaciones del Instructor
           </DialogTitle>
@@ -143,15 +143,15 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
 
         <div className="flex-1 overflow-y-auto px-6 pb-6">
           {/* Instructor Info */}
-          <div className="bg-gradient-to-r from-orange-50 to-red-50 border border-orange-200 rounded-lg p-4 mb-6">
+          <div className="bg-white/5 border border-panel-menta/50 rounded-lg p-4 mb-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-gray-900">{instructor.nombre}</h3>
-                <p className="text-sm text-gray-600">{instructor.especialidad || instructor.titulo}</p>
+                <h3 className="font-semibold text-white">{instructor.nombre}</h3>
+                <p className="text-sm text-panel-texto">{instructor.especialidad || instructor.titulo}</p>
               </div>
               <div className="text-right">
-                <p className="text-sm text-gray-600">Total Certificaciones</p>
-                <p className="text-2xl font-bold text-orange-600">{certifications.length}</p>
+                <p className="text-sm text-panel-texto">Total Certificaciones</p>
+                <p className="text-2xl font-bold text-panel-menta">{certifications.length}</p>
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
             <div className="mb-6">
               <Button
                 onClick={() => setIsAddingNew(true)}
-                className="bg-orange-700 hover:bg-orange-800"
+                className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Agregar Certificación
@@ -171,12 +171,12 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
 
           {/* Add New Certification Form */}
           {isAddingNew && (
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Nueva Certificación</h3>
+            <div className="bg-white/5 border border-panel-linea rounded-lg p-6 mb-6">
+              <h3 className="font-semibold text-white mb-4">Nueva Certificación</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2">
                   <Label htmlFor="nombreCert">
-                    Nombre de la Certificación <span className="text-red-500">*</span>
+                    Nombre de la Certificación <span className="text-red-300">*</span>
                   </Label>
                   <Input
                     id="nombreCert"
@@ -188,7 +188,7 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
 
                 <div>
                   <Label htmlFor="entidad">
-                    Entidad Emisora <span className="text-red-500">*</span>
+                    Entidad Emisora <span className="text-red-300">*</span>
                   </Label>
                   <Input
                     id="entidad"
@@ -210,7 +210,7 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
 
                 <div>
                   <Label htmlFor="fechaEmision">
-                    Fecha de Emisión <span className="text-red-500">*</span>
+                    Fecha de Emisión <span className="text-red-300">*</span>
                   </Label>
                   <Input
                     id="fechaEmision"
@@ -232,7 +232,7 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
               </div>
 
               <div className="flex gap-3 mt-4">
-                <Button onClick={handleAddCertification} className="bg-green-600 hover:bg-green-700">
+                <Button onClick={handleAddCertification} className="bg-panel-linea text-white hover:bg-panel-linea/80">
                   Guardar Certificación
                 </Button>
                 <Button variant="outline" onClick={() => setIsAddingNew(false)}>
@@ -244,27 +244,27 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
 
           {/* Certifications List */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-gray-900">Certificaciones Registradas</h3>
+            <h3 className="font-semibold text-white">Certificaciones Registradas</h3>
             
             {certifications.length === 0 ? (
-              <div className="bg-white border border-gray-200 rounded-lg p-8 text-center">
-                <Award className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-                <p className="text-gray-500">No hay certificaciones registradas</p>
+              <div className="bg-panel-tarjeta border border-panel-linea rounded-lg p-8 text-center">
+                <Award className="w-12 h-12 text-panel-texto mx-auto mb-3" />
+                <p className="text-panel-texto">No hay certificaciones registradas</p>
               </div>
             ) : (
               certifications.map((cert) => (
-                <div key={cert.id} className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition-shadow">
+                <div key={cert.id} className="bg-panel-tarjeta border border-panel-linea rounded-lg p-5 hover:shadow-md transition-shadow">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <h4 className="font-semibold text-gray-900">{cert.nombre}</h4>
+                        <h4 className="font-semibold text-white">{cert.nombre}</h4>
                         {getEstadoBadge(calcularEstado(cert))}
                       </div>
-                      <p className="text-sm text-gray-600 mb-1">
+                      <p className="text-sm text-panel-texto mb-1">
                         <span className="font-medium">Entidad:</span> {cert.entidad}
                       </p>
                       {cert.numeroCertificado && (
-                        <p className="text-sm text-gray-600 mb-1">
+                        <p className="text-sm text-panel-texto mb-1">
                           <span className="font-medium">N° Certificado:</span> {cert.numeroCertificado}
                         </p>
                       )}
@@ -273,21 +273,21 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
                       size="sm"
                       variant="ghost"
                       onClick={() => handleDeleteCertification(cert.id)}
-                      className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      className="text-red-300 hover:text-red-300 hover:bg-red-400/10"
                     >
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 text-sm">
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-panel-texto">
                       <Calendar className="w-4 h-4" />
                       <div>
                         <span className="font-medium">Emisión:</span> {formatDate(cert.fechaEmision)}
                       </div>
                     </div>
                     {cert.fechaVencimiento && (
-                      <div className="flex items-center gap-2 text-gray-600">
+                      <div className="flex items-center gap-2 text-panel-texto">
                         <Calendar className="w-4 h-4" />
                         <div>
                           <span className="font-medium">Vencimiento:</span> {formatDate(cert.fechaVencimiento)}
@@ -302,11 +302,11 @@ export function InstructorCertificationsDialog({ instructor, open, onOpenChange 
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end gap-3 px-6 py-4 border-t bg-gray-50">
+        <div className="flex justify-end gap-3 px-6 py-4 border-t bg-white/5">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cerrar
           </Button>
-          <Button className="bg-orange-700 hover:bg-orange-800">
+          <Button className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110">
             Exportar Certificaciones
           </Button>
         </div>

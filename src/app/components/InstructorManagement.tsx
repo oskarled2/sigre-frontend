@@ -28,8 +28,8 @@ export function InstructorManagement() {
     <div className="p-4 sm:p-8">
       <div className="max-w-7xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Gestión de instructores</h1>
-          <p className="mt-2 text-gray-700">
+          <h1 className="text-3xl font-bold text-white">Gestión de instructores</h1>
+          <p className="mt-2 text-panel-texto">
             Administre especialistas y formadores certificados en seguridad industrial
           </p>
         </div>
@@ -37,7 +37,7 @@ export function InstructorManagement() {
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3">
           <Button 
-            className="bg-orange-700 hover:bg-orange-800 shadow-md"
+            className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110 shadow-md"
             onClick={() => setIsNewInstructorOpen(true)}
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -45,7 +45,7 @@ export function InstructorManagement() {
           </Button>
           <Button 
             variant="outline" 
-            className="shadow-md border-blue-700 text-blue-700 hover:bg-blue-50"
+            className="shadow-md border-blue-400 text-blue-300 hover:bg-blue-400/10"
             onClick={() => setIsCertificateDesignerOpen(true)}
           >
             <Award className="w-4 h-4 mr-2" />
@@ -54,17 +54,17 @@ export function InstructorManagement() {
         </div>
 
         {/* Search Bar */}
-        <div className="bg-white rounded-xl p-4 sm:p-6 shadow-md border border-gray-100">
+        <div className="bg-panel-tarjeta rounded-xl p-4 sm:p-6 shadow-md border border-panel-linea">
           <label htmlFor="buscar-instructores" className="sr-only">Buscar instructores</label>
           <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-panel-texto" />
             <Input
               id="buscar-instructores"
               type="search"
               placeholder="Buscar por nombre, documento o especialidad…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 border-gray-200 focus:border-orange-300 focus:ring-orange-200"
+              className="pl-10 border-panel-linea focus:border-panel-menta/50 focus:ring-panel-menta/50"
             />
           </div>
         </div>
@@ -77,11 +77,11 @@ export function InstructorManagement() {
 
         {/* Instructors Table Section */}
         <div className="space-y-6">
-          <h2 className="text-xl font-semibold text-gray-900">
+          <h2 className="text-xl font-semibold text-white">
             Listado de instructores
           </h2>
           
-          <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+          <div className="bg-panel-tarjeta rounded-xl shadow-md border border-panel-linea overflow-hidden">
             <InstructorsTable searchQuery={searchQuery} instructors={instructors} />
           </div>
         </div>

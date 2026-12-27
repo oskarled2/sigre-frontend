@@ -13,7 +13,7 @@ El Sistema SIGRE cuenta con una funcionalidad completa para generar y descargar 
 - **Tamaño:** Carta (8.5 x 11 pulgadas / 215.9 x 279.4 mm)
 - **Orientación:** Horizontal (Landscape)
 - **Calidad:** Alta resolución (scale 3x-8x)
-- **Tecnologías:** jsPDF + html2canvas
+- **Tecnologías:** jsPDF + html2canvas-pro
 
 ### Elementos del Certificado:
 1. ✅ Logo ECM Training Center
@@ -176,7 +176,7 @@ Certificado_[NombreParticipante]_[NombreCurso].pdf
 **Soluciones:**
 1. El sistema ya usa escala alta (3x-8x) automáticamente
 2. Si persiste, contacta al administrador del sistema
-3. Verifica la versión de html2canvas (debe ser 1.4.1)
+3. Verifica la versión de html2canvas-pro (debe ser 2.7.0)
 
 ---
 
@@ -225,7 +225,7 @@ Certificado_[NombreParticipante]_[NombreCurso].pdf
 - Los certificados se generan localmente en el navegador
 - No se envían datos a servidores externos
 - Los archivos PDF se guardan únicamente en tu equipo
-- La generación usa tecnologías client-side (jsPDF + html2canvas)
+- La generación usa tecnologías client-side (jsPDF + html2canvas-pro)
 
 ---
 

@@ -90,11 +90,11 @@ export function EventManagement({
       <div className="max-w-7xl mx-auto space-y-8">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">{copy.title}</h1>
-            <p className="mt-2 text-gray-700">{copy.desc}</p>
+            <h1 className="text-3xl font-bold text-white">{copy.title}</h1>
+            <p className="mt-2 text-panel-texto">{copy.desc}</p>
           </div>
           {puedeGestionar && (
-            <Button className="bg-orange-700 hover:bg-orange-800 shadow-md" onClick={() => setIsNewEventOpen(true)}>
+            <Button className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110 shadow-md" onClick={() => setIsNewEventOpen(true)}>
               <Plus className="w-4 h-4 mr-2" />
               Nuevo curso
             </Button>
@@ -102,10 +102,10 @@ export function EventManagement({
         </div>
 
         {/* Búsqueda */}
-        <div className="bg-white rounded-xl p-4 sm:p-6 shadow-md border border-gray-100">
+        <div className="bg-panel-tarjeta rounded-xl p-4 sm:p-6 shadow-md border border-panel-linea">
           <label htmlFor="buscar-eventos" className="sr-only">Buscar eventos</label>
           <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-panel-texto" />
             <Input
               id="buscar-eventos"
               type="search"
@@ -115,18 +115,18 @@ export function EventManagement({
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="pl-10 border-gray-200 focus:border-orange-300 focus:ring-orange-200"
+              className="pl-10 border-panel-linea focus:border-panel-menta/50 focus:ring-panel-menta/50"
             />
           </div>
         </div>
 
         <div className="space-y-6">
-          <h2 className="text-xl font-semibold text-gray-900">
+          <h2 className="text-xl font-semibold text-white">
             Listado de cursos{" "}
-            <span className="text-gray-600 font-normal text-base">({filtrados.length})</span>
+            <span className="text-panel-texto font-normal text-base">({filtrados.length})</span>
           </h2>
 
-          <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
+          <div className="bg-panel-tarjeta rounded-xl shadow-md border border-panel-linea overflow-hidden">
             <EventsTable
               cursos={pagina}
               role={user.role}

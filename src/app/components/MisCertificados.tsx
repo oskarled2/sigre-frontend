@@ -32,16 +32,16 @@ export function MisCertificados({ user }: { user: SessionUser }) {
     <div className="p-4 sm:p-8">
       <div className="max-w-5xl mx-auto space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Mis certificados</h1>
-          <p className="mt-2 text-gray-700">
+          <h1 className="text-3xl font-bold text-white">Mis certificados</h1>
+          <p className="mt-2 text-panel-texto">
             Se emiten al aprobar un curso. Cada uno lleva un código SHA-256 que permite comprobar que no fue alterado.
           </p>
         </div>
 
-        {error && <p className="text-red-700">{error}</p>}
-        {!error && certificados === null && <p className="text-gray-700">Cargando certificados…</p>}
+        {error && <p className="text-red-300">{error}</p>}
+        {!error && certificados === null && <p className="text-panel-texto">Cargando certificados…</p>}
         {certificados?.length === 0 && (
-          <p className="bg-white rounded-xl p-6 shadow-md border border-gray-100 text-gray-700">
+          <p className="bg-panel-tarjeta rounded-xl p-6 shadow-md border border-panel-linea text-panel-texto">
             Aún no tienes certificados. Aparecerán aquí cuando apruebes un curso.
           </p>
         )}
@@ -50,23 +50,23 @@ export function MisCertificados({ user }: { user: SessionUser }) {
           {certificados?.map((c) => {
             const vigente = c.fechaVencimiento >= hoy;
             return (
-              <li key={c.numero} className="bg-white rounded-xl p-5 shadow-md border border-gray-100 space-y-3">
+              <li key={c.numero} className="bg-panel-tarjeta rounded-xl p-5 shadow-md border border-panel-linea space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <Award className="w-5 h-5 text-orange-700 shrink-0" />
-                    <p className="font-semibold text-gray-900">{c.nombreCurso}</p>
+                    <Award className="w-5 h-5 text-panel-menta shrink-0" />
+                    <p className="font-semibold text-white">{c.nombreCurso}</p>
                   </div>
-                  <Badge className={vigente ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}>
+                  <Badge className={vigente ? "bg-green-400/20 text-green-200" : "bg-red-400/20 text-red-200"}>
                     {vigente ? "Vigente" : "Vencido"}
                   </Badge>
                 </div>
-                <p className="font-mono text-sm text-gray-800">{c.numero}</p>
-                <p className="text-sm text-gray-700">
+                <p className="font-mono text-sm text-white">{c.numero}</p>
+                <p className="text-sm text-panel-texto">
                   Nota {c.notaDefinitiva.toFixed(2)} · {c.duracionHoras} horas
                   <br />
                   Expedido el {formatDateLong(c.fechaExpedicion)} · vence el {formatDateLong(c.fechaVencimiento)}
                 </p>
-                <p className="font-mono text-xs text-gray-600 break-all" title="Hash SHA-256">
+                <p className="font-mono text-xs text-panel-texto break-all" title="Hash SHA-256">
                   {c.hash}
                 </p>
                 <Button size="sm" variant="outline" onClick={() => setVerificando(c.numero)}>

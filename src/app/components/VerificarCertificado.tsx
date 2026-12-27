@@ -46,13 +46,13 @@ export function VerificarCertificado({ numeroInicial = "" }: { numeroInicial?: s
           className="font-mono"
           required
         />
-        <Button type="submit" disabled={consultando} className="bg-orange-700 hover:bg-orange-800">
+        <Button type="submit" disabled={consultando} className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110">
           Verificar
         </Button>
       </form>
 
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-red-300">
           {error}
         </p>
       )}
@@ -60,9 +60,9 @@ export function VerificarCertificado({ numeroInicial = "" }: { numeroInicial?: s
       {resultado && (
         <div
           role="status"
-          className={`rounded-lg border p-4 space-y-2 ${valido ? "border-green-200 bg-green-50" : "border-red-200 bg-red-50"}`}
+          className={`rounded-lg border p-4 space-y-2 ${valido ? "border-green-400/40 bg-green-400/10" : "border-red-400/40 bg-red-400/10"}`}
         >
-          <p className={`flex items-center gap-2 font-semibold ${valido ? "text-green-900" : "text-red-800"}`}>
+          <p className={`flex items-center gap-2 font-semibold ${valido ? "text-green-200" : "text-red-200"}`}>
             {valido ? <ShieldCheck className="w-5 h-5" /> : <ShieldAlert className="w-5 h-5" />}
             {!resultado.integro
               ? "Certificado alterado: los datos no coinciden con la firma"
@@ -70,7 +70,7 @@ export function VerificarCertificado({ numeroInicial = "" }: { numeroInicial?: s
                 ? "Certificado auténtico y vigente"
                 : "Certificado auténtico, pero vencido"}
           </p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm text-gray-800">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm text-white">
             <dt className="font-medium">Titular</dt>
             <dd>{resultado.certificado.nombreUsuario}</dd>
             <dt className="font-medium">Curso</dt>

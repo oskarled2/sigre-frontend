@@ -18,7 +18,7 @@ import { Award, Clock, TrendingUp } from "lucide-react";
 import { can, mismoInstructor, type SessionUser } from "../lib/roles";
 import { toast } from "sonner@2.0.3";
 import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas";
+import html2canvas from "html2canvas-pro";
 
 export interface Certificate {
   id: number;
@@ -81,11 +81,11 @@ export const mockCertificates: Certificate[] = [
 function getEstadoBadge(estado: Certificate["estado"]) {
   switch (estado) {
     case "emitido":
-      return <Badge className="bg-green-100 text-green-800">Emitido</Badge>;
+      return <Badge className="bg-green-400/20 text-green-200">Emitido</Badge>;
     case "pendiente":
-      return <Badge className="bg-yellow-100 text-yellow-800">Pendiente</Badge>;
+      return <Badge className="bg-yellow-400/20 text-yellow-200">Pendiente</Badge>;
     case "anulado":
-      return <Badge className="bg-red-100 text-red-800">Anulado</Badge>;
+      return <Badge className="bg-red-400/20 text-red-200">Anulado</Badge>;
   }
 }
 
@@ -307,10 +307,10 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Page Header */}
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-white">
             {esParticipante ? "Mis certificados" : "Gestión de certificados"}
           </h1>
-          <p className="mt-2 text-gray-700">
+          <p className="mt-2 text-panel-texto">
             {esParticipante
               ? "Descarga en PDF los certificados de los cursos que aprobaste"
               : "Diseñe, genere y administre certificados de formación en seguridad industrial"}
@@ -321,7 +321,7 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
         {puedeEmitir && (
         <div className="flex flex-wrap gap-3">
           <Button 
-            className="bg-orange-700 hover:bg-orange-800 shadow-md"
+            className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110 shadow-md"
             onClick={handleNewCertificate}
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -340,30 +340,30 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
 
         {/* Help Card */}
         {puedeEmitir && (
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+        <div className="bg-white/5 rounded-xl p-6 border border-blue-400/40">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-              <Download className="w-6 h-6 text-white" />
+            <div className="w-12 h-12 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center flex-shrink-0">
+              <Download className="w-6 h-6 text-panel-tinta" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-gray-900 mb-2">
+              <h3 className="font-semibold text-white mb-2">
                 Descarga de certificados en PDF
               </h3>
-              <p className="text-sm text-gray-700 mb-3">
+              <p className="text-sm text-panel-texto mb-3">
                 Los certificados se descargan automáticamente en tu equipo local en formato PDF profesional tamaño carta horizontal.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-                <div className="bg-white rounded-lg p-3 border border-blue-200">
-                  <p className="font-semibold text-blue-900 mb-1">Descarga rápida</p>
-                  <p className="text-gray-600">Haz clic en el botón <strong className="text-green-600">PDF</strong> en la tabla para descarga instantánea</p>
+                <div className="bg-panel-tarjeta rounded-lg p-3 border border-blue-400/40">
+                  <p className="font-semibold text-blue-200 mb-1">Descarga rápida</p>
+                  <p className="text-panel-texto">Haz clic en el botón <strong className="text-green-300">PDF</strong> en la tabla para descarga instantánea</p>
                 </div>
-                <div className="bg-white rounded-lg p-3 border border-blue-200">
-                  <p className="font-semibold text-blue-900 mb-1">Diseñador</p>
-                  <p className="text-gray-600">Usa <strong className="text-orange-600">Ver</strong> para editar y personalizar antes de descargar</p>
+                <div className="bg-panel-tarjeta rounded-lg p-3 border border-blue-400/40">
+                  <p className="font-semibold text-blue-200 mb-1">Diseñador</p>
+                  <p className="text-panel-texto">Usa <strong className="text-panel-menta">Ver</strong> para editar y personalizar antes de descargar</p>
                 </div>
-                <div className="bg-white rounded-lg p-3 border border-blue-200">
-                  <p className="font-semibold text-blue-900 mb-1">Ubicación</p>
-                  <p className="text-gray-600">Los archivos se guardan en tu carpeta de <strong>Descargas</strong></p>
+                <div className="bg-panel-tarjeta rounded-lg p-3 border border-blue-400/40">
+                  <p className="font-semibold text-blue-200 mb-1">Ubicación</p>
+                  <p className="text-panel-texto">Los archivos se guardan en tu carpeta de <strong>Descargas</strong></p>
                 </div>
               </div>
             </div>
@@ -372,10 +372,10 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
         )}
 
         {/* Search Bar */}
-        <div className="bg-white rounded-xl p-4 sm:p-6 shadow-md border border-gray-100">
+        <div className="bg-panel-tarjeta rounded-xl p-4 sm:p-6 shadow-md border border-panel-linea">
           <label htmlFor="buscar-certificados" className="sr-only">Buscar certificados</label>
           <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-panel-texto" />
             <Input
               id="buscar-certificados"
               type="search"
@@ -385,7 +385,7 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="pl-10 border-gray-200 focus:border-orange-300 focus:ring-orange-200"
+              className="pl-10 border-panel-linea focus:border-panel-menta/50 focus:ring-panel-menta/50"
             />
           </div>
         </div>
@@ -399,15 +399,15 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
 
         {/* Certificates Table */}
         <div className="space-y-6">
-          <h2 className="text-xl font-semibold text-gray-900">
-            Listado de certificados <span className="text-gray-600 font-normal text-base">({filteredCertificatesAll.length})</span>
+          <h2 className="text-xl font-semibold text-white">
+            Listado de certificados <span className="text-panel-texto font-normal text-base">({filteredCertificatesAll.length})</span>
           </h2>
           
-          <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
-            <div className="border border-gray-200 rounded-lg">
+          <div className="bg-panel-tarjeta rounded-xl shadow-md border border-panel-linea overflow-hidden">
+            <div className="border border-panel-linea rounded-lg">
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-gray-50">
+                  <TableRow className="bg-white/5">
                     <TableHead className="w-16">#</TableHead>
                     <TableHead>Participante</TableHead>
                     <TableHead>Curso</TableHead>
@@ -421,19 +421,19 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
                 <TableBody>
                   {filteredCertificates.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={8} className="text-center py-8 text-gray-700">
+                      <TableCell colSpan={8} className="text-center py-8 text-panel-texto">
                         {esParticipante ? "Aún no tienes certificados emitidos" : "No se encontraron certificados"}
                       </TableCell>
                     </TableRow>
                   ) : (
                     filteredCertificates.map((cert) => (
-                      <TableRow key={cert.id} className="hover:bg-gray-50">
+                      <TableRow key={cert.id} className="hover:bg-white/5">
                         <TableCell>{cert.id}</TableCell>
                         <TableCell className="font-medium">{cert.participante}</TableCell>
                         <TableCell>{cert.curso}</TableCell>
-                        {!esParticipante && <TableCell className="text-gray-700">{cert.instructor}</TableCell>}
+                        {!esParticipante && <TableCell className="text-panel-texto">{cert.instructor}</TableCell>}
                         <TableCell>
-                          <span className="font-medium text-gray-900">{cert.calificacion}%</span>
+                          <span className="font-medium text-white">{cert.calificacion}%</span>
                         </TableCell>
                         <TableCell>{cert.fechaEmision}</TableCell>
                         <TableCell>{getEstadoBadge(cert.estado)}</TableCell>
@@ -444,7 +444,7 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
                               size="sm"
                               variant="ghost"
                               onClick={() => handleEditCertificate(cert)}
-                              className="text-orange-700 hover:text-orange-800 hover:bg-orange-50"
+                              className="text-panel-menta hover:text-white hover:bg-panel-menta/15"
                               title="Ver y editar certificado"
                             >
                               <FileText className="w-4 h-4 mr-1" />
@@ -456,7 +456,7 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
                               size="sm"
                               variant="ghost"
                               onClick={() => handleDownloadCertificate(cert)}
-                              className="text-green-800 hover:text-green-900 hover:bg-green-50"
+                              className="text-green-200 hover:text-green-200 hover:bg-green-400/10"
                               title="Descargar certificado en PDF"
                             >
                               <Download className="w-4 h-4 mr-1" />

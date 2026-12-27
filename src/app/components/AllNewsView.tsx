@@ -157,15 +157,15 @@ function getCategoryIcon(category: string) {
 function getCategoryColorClass(color: string) {
   switch (color) {
     case "orange":
-      return "bg-orange-100 text-orange-600 border-orange-200";
+      return "bg-panel-tinta text-panel-menta border-panel-menta/50";
     case "green":
-      return "bg-green-100 text-green-600 border-green-200";
+      return "bg-panel-tinta text-green-300 border-green-400/40";
     case "blue":
-      return "bg-blue-100 text-blue-600 border-blue-200";
+      return "bg-panel-tinta text-blue-300 border-blue-400/40";
     case "purple":
-      return "bg-purple-100 text-purple-600 border-purple-200";
+      return "bg-panel-tinta text-purple-300 border-purple-400/40";
     default:
-      return "bg-gray-100 text-gray-600 border-gray-200";
+      return "bg-panel-tinta text-panel-texto border-panel-linea";
   }
 }
 
@@ -195,16 +195,16 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
           <Button
             variant="ghost"
             onClick={() => setSelectedNews(null)}
-            className="mb-6 text-orange-700 hover:text-orange-800 hover:bg-orange-50"
+            className="mb-6 text-panel-menta hover:text-white hover:bg-panel-menta/15"
           >
             <ChevronLeft className="w-4 h-4 mr-2" />
             Volver a noticias
           </Button>
 
           {/* Article */}
-          <article className="bg-white rounded-xl shadow-lg overflow-hidden">
+          <article className="bg-panel-tarjeta rounded-xl shadow-lg overflow-hidden">
             {/* Image */}
-            <div className="relative h-96 bg-gray-200">
+            <div className="relative h-96 bg-white/15">
               <ImageWithFallback
                 src={selectedNews.imageUrl}
                 alt={selectedNews.title}
@@ -220,28 +220,28 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
 
             {/* Content */}
             <div className="p-8">
-              <div className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+              <div className="flex items-center gap-2 text-sm text-panel-texto mb-4">
                 <Calendar className="w-4 h-4" />
                 <span>{selectedNews.date}</span>
               </div>
 
-              <h1 className="text-4xl font-bold text-gray-900 mb-6">
+              <h1 className="text-4xl font-bold text-white mb-6">
                 {selectedNews.title}
               </h1>
 
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              <p className="text-xl text-panel-texto mb-8 leading-relaxed">
                 {selectedNews.summary}
               </p>
 
               <div className="prose prose-lg max-w-none">
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-panel-texto leading-relaxed">
                   {selectedNews.content}
                 </p>
               </div>
 
               {/* Share buttons */}
-              <div className="mt-8 pt-8 border-t border-gray-200">
-                <p className="text-sm font-semibold text-gray-700 mb-4">
+              <div className="mt-8 pt-8 border-t border-panel-linea">
+                <p className="text-sm font-semibold text-panel-texto mb-4">
                   Compartir esta noticia:
                 </p>
                 <div className="flex gap-3">
@@ -275,22 +275,22 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
             <Button
               variant="ghost"
               onClick={onBack}
-              className="mb-4 text-orange-700 hover:text-orange-800 hover:bg-orange-50"
+              className="mb-4 text-panel-menta hover:text-white hover:bg-panel-menta/15"
             >
               <ChevronLeft className="w-4 h-4 mr-2" />
               Volver al inicio
             </Button>
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">
+            <h1 className="text-4xl font-bold text-white mb-2">
               Todas las noticias
             </h1>
-            <p className="text-gray-600">
+            <p className="text-panel-texto">
               Mantente informado sobre las últimas novedades en seguridad industrial
             </p>
           </div>
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white rounded-xl p-6 shadow-md border border-gray-100">
+        <div className="bg-panel-tarjeta rounded-xl p-6 shadow-md border border-panel-linea">
           <div className="flex flex-col md:flex-row gap-4">
             {/* Search */}
             <div className="flex-1 relative">
@@ -299,15 +299,15 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
                 placeholder="Buscar noticias..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pr-12 border-gray-200 focus:border-orange-300 focus:ring-orange-200"
+                className="pr-12 border-panel-linea focus:border-panel-menta/50 focus:ring-panel-menta/50"
               />
-              <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-panel-texto" />
             </div>
 
             {/* Category Filter */}
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-gray-600" />
-              <span className="font-semibold text-gray-700 text-sm">Categoría:</span>
+              <Filter className="w-4 h-4 text-panel-texto" />
+              <span className="font-semibold text-panel-texto text-sm">Categoría:</span>
               <div className="flex gap-2 flex-wrap">
                 {categories.map((category) => (
                   <Button
@@ -315,7 +315,7 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
                     variant={selectedCategory === category ? "default" : "outline"}
                     size="sm"
                     onClick={() => setSelectedCategory(category)}
-                    className={selectedCategory === category ? "bg-orange-700 hover:bg-orange-800" : ""}
+                    className={selectedCategory === category ? "bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110" : ""}
                   >
                     {category}
                   </Button>
@@ -327,7 +327,7 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
 
         {/* Results Count */}
         <div className="flex items-center justify-between">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-panel-texto">
             Mostrando <span className="font-semibold">{filteredNews.length}</span> resultados
           </p>
         </div>
@@ -337,11 +337,11 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
           {filteredNews.map((news) => (
             <div
               key={news.id}
-              className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer"
+              className="bg-panel-tarjeta rounded-xl shadow-md border border-panel-linea overflow-hidden hover:shadow-lg transition-all duration-300 group cursor-pointer"
               onClick={() => setSelectedNews(news)}
             >
               {/* Image */}
-              <div className="relative h-48 overflow-hidden bg-gray-200">
+              <div className="relative h-48 overflow-hidden bg-white/15">
                 <ImageWithFallback
                   src={news.imageUrl}
                   alt={news.title}
@@ -357,21 +357,21 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
 
               {/* Content */}
               <div className="p-5">
-                <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                <div className="flex items-center gap-2 text-xs text-panel-texto mb-3">
                   <Calendar className="w-3 h-3" />
                   <span>{news.date}</span>
                 </div>
 
-                <h3 className="font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-orange-600 transition-colors">
+                <h3 className="font-bold text-white mb-3 line-clamp-2 group-hover:text-panel-menta transition-colors">
                   {news.title}
                 </h3>
 
-                <p className="text-sm text-gray-600 line-clamp-3">
+                <p className="text-sm text-panel-texto line-clamp-3">
                   {news.summary}
                 </p>
 
-                <div className="mt-4 pt-4 border-t border-gray-100">
-                  <span className="text-sm font-semibold text-orange-700 group-hover:text-orange-800">
+                <div className="mt-4 pt-4 border-t border-panel-linea">
+                  <span className="text-sm font-semibold text-panel-menta group-hover:text-white">
                     Leer más →
                   </span>
                 </div>
@@ -383,13 +383,13 @@ export function AllNewsView({ onBack }: AllNewsViewProps) {
         {/* No Results */}
         {filteredNews.length === 0 && (
           <div className="text-center py-12">
-            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Search className="w-8 h-8 text-gray-400" />
+            <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-8 h-8 text-panel-texto" />
             </div>
-            <h3 className="font-semibold text-gray-900 mb-2">
+            <h3 className="font-semibold text-white mb-2">
               No se encontraron noticias
             </h3>
-            <p className="text-gray-600">
+            <p className="text-panel-texto">
               Intenta con otros términos de búsqueda o cambia el filtro de categoría
             </p>
           </div>

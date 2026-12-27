@@ -97,8 +97,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
-              <Settings className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+              <Settings className="w-5 h-5 text-panel-tinta" />
             </div>
             Configuración
           </DialogTitle>
@@ -130,9 +130,9 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
           {/* TAB CUENTA */}
           <TabsContent value="cuenta" className="space-y-6 mt-6">
             {/* Cambiar Contraseña */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Lock className="w-5 h-5 text-blue-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Lock className="w-5 h-5 text-blue-300" />
                 Cambiar Contraseña
               </h4>
               
@@ -151,7 +151,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                     <button
                       type="button"
                       onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-panel-texto hover:text-panel-texto"
                     >
                       {showCurrentPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -172,12 +172,12 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                     <button
                       type="button"
                       onClick={() => setShowNewPassword(!showNewPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-panel-texto hover:text-panel-texto"
                     >
                       {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">Mínimo 8 caracteres</p>
+                  <p className="text-xs text-panel-texto mt-1">Mínimo 8 caracteres</p>
                 </div>
 
                 <div>
@@ -194,7 +194,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-panel-texto hover:text-panel-texto"
                     >
                       {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -203,7 +203,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
 
                 <Button 
                   onClick={handlePasswordChange}
-                  className="w-full bg-blue-600 hover:bg-blue-700"
+                  className="w-full bg-panel-linea text-white hover:bg-panel-linea/80"
                 >
                   Actualizar Contraseña
                 </Button>
@@ -211,36 +211,36 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             </div>
 
             {/* Sesiones Activas */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Monitor className="w-5 h-5 text-blue-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Monitor className="w-5 h-5 text-blue-300" />
                 Sesiones Activas
               </h4>
               
               <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                <div className="flex items-center justify-between p-3 bg-green-400/10 rounded-lg border border-green-400/40">
                   <div className="flex items-center gap-3">
-                    <Monitor className="w-5 h-5 text-green-600" />
+                    <Monitor className="w-5 h-5 text-green-300" />
                     <div>
-                      <p className="font-semibold text-gray-900">Navegador Actual</p>
-                      <p className="text-sm text-gray-600">Windows • Chrome • Cartagena, Colombia</p>
+                      <p className="font-semibold text-white">Navegador Actual</p>
+                      <p className="text-sm text-panel-texto">Windows • Chrome • Cartagena, Colombia</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-green-600">
+                  <div className="flex items-center gap-2 text-green-300">
                     <Check className="w-4 h-4" />
                     <span className="text-sm font-semibold">Activo</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-panel-linea">
                   <div className="flex items-center gap-3">
-                    <Monitor className="w-5 h-5 text-gray-600" />
+                    <Monitor className="w-5 h-5 text-panel-texto" />
                     <div>
-                      <p className="font-semibold text-gray-900">Dispositivo Móvil</p>
-                      <p className="text-sm text-gray-600">Android • Chrome • Hace 2 días</p>
+                      <p className="font-semibold text-white">Dispositivo Móvil</p>
+                      <p className="text-sm text-panel-texto">Android • Chrome • Hace 2 días</p>
                     </div>
                   </div>
-                  <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700 hover:bg-red-50">
+                  <Button variant="outline" size="sm" className="text-red-300 hover:text-red-300 hover:bg-red-400/10">
                     Cerrar Sesión
                   </Button>
                 </div>
@@ -248,22 +248,22 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             </div>
 
             {/* Autenticación de Dos Factores */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h4 className="font-semibold text-gray-900 flex items-center gap-2">
-                    <Shield className="w-5 h-5 text-blue-600" />
+                  <h4 className="font-semibold text-white flex items-center gap-2">
+                    <Shield className="w-5 h-5 text-blue-300" />
                     Autenticación de Dos Factores
                   </h4>
-                  <p className="text-sm text-gray-600 mt-1">
+                  <p className="text-sm text-panel-texto mt-1">
                     Agrega una capa extra de seguridad a tu cuenta
                   </p>
                 </div>
                 <Switch defaultChecked={false} />
               </div>
               
-              <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
-                <p className="text-sm text-blue-900">
+              <div className="bg-blue-400/10 p-3 rounded-lg border border-blue-400/40">
+                <p className="text-sm text-blue-200">
                   <strong>Recomendado:</strong> Activa 2FA para proteger mejor tu cuenta
                 </p>
               </div>
@@ -273,9 +273,9 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
           {/* TAB GENERAL */}
           <TabsContent value="general" className="space-y-6 mt-6">
             {/* Apariencia */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Palette className="w-5 h-5 text-purple-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Palette className="w-5 h-5 text-purple-300" />
                 Apariencia
               </h4>
               
@@ -312,7 +312,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 <div className="grid grid-cols-3 gap-3">
                   <div 
                     className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
-                      theme === "light" ? "border-blue-600 bg-blue-50" : "border-gray-200 hover:border-gray-300"
+                      theme === "light" ? "border-panel-menta bg-panel-menta/10" : "border-panel-linea hover:border-panel-linea"
                     }`}
                     onClick={() => setTheme("light")}
                   >
@@ -321,7 +321,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                   </div>
                   <div 
                     className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
-                      theme === "dark" ? "border-blue-600 bg-blue-50" : "border-gray-200 hover:border-gray-300"
+                      theme === "dark" ? "border-panel-menta bg-panel-menta/10" : "border-panel-linea hover:border-panel-linea"
                     }`}
                     onClick={() => setTheme("dark")}
                   >
@@ -330,7 +330,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                   </div>
                   <div 
                     className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
-                      theme === "system" ? "border-blue-600 bg-blue-50" : "border-gray-200 hover:border-gray-300"
+                      theme === "system" ? "border-panel-menta bg-panel-menta/10" : "border-panel-linea hover:border-panel-linea"
                     }`}
                     onClick={() => setTheme("system")}
                   >
@@ -342,9 +342,9 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             </div>
 
             {/* Idioma y Región */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Globe className="w-5 h-5 text-purple-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Globe className="w-5 h-5 text-purple-300" />
                 Idioma y Región
               </h4>
               
@@ -408,17 +408,17 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             </div>
 
             {/* Accesibilidad */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Eye className="w-5 h-5 text-purple-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Eye className="w-5 h-5 text-purple-300" />
                 Accesibilidad
               </h4>
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Texto Grande</p>
-                    <p className="text-sm text-gray-600">Aumentar el tamaño del texto en el sistema</p>
+                    <p className="font-semibold text-white">Texto Grande</p>
+                    <p className="text-sm text-panel-texto">Aumentar el tamaño del texto en el sistema</p>
                   </div>
                   <Switch defaultChecked={false} />
                 </div>
@@ -427,8 +427,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Alto Contraste</p>
-                    <p className="text-sm text-gray-600">Mejorar la visibilidad de elementos</p>
+                    <p className="font-semibold text-white">Alto Contraste</p>
+                    <p className="text-sm text-panel-texto">Mejorar la visibilidad de elementos</p>
                   </div>
                   <Switch defaultChecked={false} />
                 </div>
@@ -437,8 +437,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Animaciones Reducidas</p>
-                    <p className="text-sm text-gray-600">Minimizar movimientos en la interfaz</p>
+                    <p className="font-semibold text-white">Animaciones Reducidas</p>
+                    <p className="text-sm text-panel-texto">Minimizar movimientos en la interfaz</p>
                   </div>
                   <Switch defaultChecked={false} />
                 </div>
@@ -449,17 +449,17 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
           {/* TAB NOTIFICACIONES */}
           <TabsContent value="notificaciones" className="space-y-6 mt-6">
             {/* Notificaciones por Email */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Mail className="w-5 h-5 text-orange-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Mail className="w-5 h-5 text-panel-menta" />
                 Notificaciones por Correo
               </h4>
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Correos Electrónicos</p>
-                    <p className="text-sm text-gray-600">Recibir notificaciones por email</p>
+                    <p className="font-semibold text-white">Correos Electrónicos</p>
+                    <p className="text-sm text-panel-texto">Recibir notificaciones por email</p>
                   </div>
                   <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} />
                 </div>
@@ -468,8 +468,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Recordatorios de Eventos</p>
-                    <p className="text-sm text-gray-600">Avisos sobre cursos próximos</p>
+                    <p className="font-semibold text-white">Recordatorios de Eventos</p>
+                    <p className="text-sm text-panel-texto">Avisos sobre cursos próximos</p>
                   </div>
                   <Switch checked={eventReminders} onCheckedChange={setEventReminders} />
                 </div>
@@ -478,8 +478,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Certificados Disponibles</p>
-                    <p className="text-sm text-gray-600">Notificación cuando un certificado está listo</p>
+                    <p className="font-semibold text-white">Certificados Disponibles</p>
+                    <p className="text-sm text-panel-texto">Notificación cuando un certificado está listo</p>
                   </div>
                   <Switch checked={certificateAlerts} onCheckedChange={setCertificateAlerts} />
                 </div>
@@ -487,17 +487,17 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             </div>
 
             {/* Notificaciones Push */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Bell className="w-5 h-5 text-orange-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Bell className="w-5 h-5 text-panel-menta" />
                 Notificaciones Push
               </h4>
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Notificaciones del Navegador</p>
-                    <p className="text-sm text-gray-600">Mostrar alertas en el navegador</p>
+                    <p className="font-semibold text-white">Notificaciones del Navegador</p>
+                    <p className="text-sm text-panel-texto">Mostrar alertas en el navegador</p>
                   </div>
                   <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} />
                 </div>
@@ -506,8 +506,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Actualizaciones del Sistema</p>
-                    <p className="text-sm text-gray-600">Novedades y mejoras en SIGRE</p>
+                    <p className="font-semibold text-white">Actualizaciones del Sistema</p>
+                    <p className="text-sm text-panel-texto">Novedades y mejoras en SIGRE</p>
                   </div>
                   <Switch checked={systemUpdates} onCheckedChange={setSystemUpdates} />
                 </div>
@@ -515,17 +515,17 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             </div>
 
             {/* Marketing */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-orange-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <MessageSquare className="w-5 h-5 text-panel-menta" />
                 Marketing y Comunicaciones
               </h4>
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Correos Promocionales</p>
-                    <p className="text-sm text-gray-600">Ofertas y nuevos cursos disponibles</p>
+                    <p className="font-semibold text-white">Correos Promocionales</p>
+                    <p className="text-sm text-panel-texto">Ofertas y nuevos cursos disponibles</p>
                   </div>
                   <Switch checked={marketingEmails} onCheckedChange={setMarketingEmails} />
                 </div>
@@ -536,9 +536,9 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
           {/* TAB PRIVACIDAD */}
           <TabsContent value="privacidad" className="space-y-6 mt-6">
             {/* Visibilidad del Perfil */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Shield className="w-5 h-5 text-red-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Shield className="w-5 h-5 text-red-300" />
                 Visibilidad del Perfil
               </h4>
               
@@ -561,8 +561,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Mostrar Email</p>
-                    <p className="text-sm text-gray-600">Visible en tu perfil público</p>
+                    <p className="font-semibold text-white">Mostrar Email</p>
+                    <p className="text-sm text-panel-texto">Visible en tu perfil público</p>
                   </div>
                   <Switch checked={showEmail} onCheckedChange={setShowEmail} />
                 </div>
@@ -571,8 +571,8 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Mostrar Teléfono</p>
-                    <p className="text-sm text-gray-600">Visible en tu perfil público</p>
+                    <p className="font-semibold text-white">Mostrar Teléfono</p>
+                    <p className="text-sm text-panel-texto">Visible en tu perfil público</p>
                   </div>
                   <Switch checked={showPhone} onCheckedChange={setShowPhone} />
                 </div>
@@ -580,17 +580,17 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             </div>
 
             {/* Datos y Privacidad */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Database className="w-5 h-5 text-red-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Database className="w-5 h-5 text-red-300" />
                 Datos y Privacidad
               </h4>
               
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900">Recopilación de Datos</p>
-                    <p className="text-sm text-gray-600">Permitir análisis para mejorar el servicio</p>
+                    <p className="font-semibold text-white">Recopilación de Datos</p>
+                    <p className="text-sm text-panel-texto">Permitir análisis para mejorar el servicio</p>
                   </div>
                   <Switch checked={allowDataCollection} onCheckedChange={setAllowDataCollection} />
                 </div>
@@ -602,7 +602,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                     <Database className="w-4 h-4 mr-2" />
                     Descargar Mis Datos
                   </Button>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-panel-texto">
                     Solicita una copia de toda tu información almacenada
                   </p>
                 </div>
@@ -610,17 +610,17 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             </div>
 
             {/* Zona de Peligro */}
-            <div className="bg-red-50 rounded-xl border border-red-200 p-6">
-              <h4 className="font-semibold text-red-900 mb-4 flex items-center gap-2">
-                <Shield className="w-5 h-5 text-red-600" />
+            <div className="bg-red-400/10 rounded-xl border border-red-400/40 p-6">
+              <h4 className="font-semibold text-red-200 mb-4 flex items-center gap-2">
+                <Shield className="w-5 h-5 text-red-300" />
                 Zona de Peligro
               </h4>
               
               <div className="space-y-3">
-                <Button variant="outline" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-100 border-red-300">
+                <Button variant="outline" className="w-full justify-start text-red-300 hover:text-red-300 hover:bg-red-400/20 border-red-400/40">
                   Eliminar Mi Cuenta
                 </Button>
-                <p className="text-xs text-red-700">
+                <p className="text-xs text-red-300">
                   ⚠️ Esta acción es permanente e irreversible. Todos tus datos serán eliminados.
                 </p>
               </div>
@@ -629,12 +629,12 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
         </Tabs>
 
         {/* Footer con Información del Sistema */}
-        <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+        <div className="bg-white/5 rounded-lg p-4 border border-panel-linea">
           <div className="flex items-start gap-3">
-            <Info className="w-5 h-5 text-gray-500 mt-0.5" />
+            <Info className="w-5 h-5 text-panel-texto mt-0.5" />
             <div className="flex-1">
-              <p className="font-semibold text-gray-900">Sistema SIGRE v1.1</p>
-              <p className="text-sm text-gray-600">
+              <p className="font-semibold text-white">Sistema SIGRE v1.1</p>
+              <p className="text-sm text-panel-texto">
                 ECM Training Center • Última actualización: 19 Oct 2026
               </p>
             </div>
@@ -647,7 +647,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
             Cancelar
           </Button>
           <Button 
-            className="bg-blue-600 hover:bg-blue-700"
+            className="bg-panel-linea text-white hover:bg-panel-linea/80"
             onClick={handleSaveSettings}
           >
             Guardar Cambios

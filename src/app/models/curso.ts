@@ -75,10 +75,10 @@ export const ESTADO_CURSO_LABEL: Record<EstadoCurso, string> = {
 };
 
 export const ESTADO_CURSO_COLOR: Record<EstadoCurso, string> = {
-  PROGRAMADO: "bg-green-100 text-green-800",
-  EN_CURSO: "bg-blue-100 text-blue-800",
-  FINALIZADO: "bg-gray-100 text-gray-800",
-  CANCELADO: "bg-red-100 text-red-800",
+  PROGRAMADO: "bg-green-400/20 text-green-200",
+  EN_CURSO: "bg-blue-400/20 text-blue-200",
+  FINALIZADO: "bg-white/10 text-white",
+  CANCELADO: "bg-red-400/20 text-red-200",
 };
 
 export const ESTADO_INSCRIPCION_LABEL: Record<EstadoInscripcion, string> = {
@@ -90,9 +90,9 @@ export const ESTADO_INSCRIPCION_LABEL: Record<EstadoInscripcion, string> = {
 };
 
 export const MODALIDAD_COLOR: Record<Modalidad, string> = {
-  presencial: "bg-blue-100 text-blue-800",
-  virtual: "bg-green-100 text-green-800",
-  hibrido: "bg-purple-100 text-purple-800",
+  presencial: "bg-blue-400/20 text-blue-200",
+  virtual: "bg-green-400/20 text-green-200",
+  hibrido: "bg-purple-400/20 text-purple-200",
 };
 
 export const MODALIDAD_LABEL: Record<Modalidad, string> = {

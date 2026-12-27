@@ -117,20 +117,20 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
                     currentSection === section.number
-                      ? "bg-orange-700 text-white"
+                      ? "bg-panel-menta text-panel-tinta"
                       : currentSection > section.number
-                      ? "bg-green-500 text-white"
-                      : "bg-gray-200 text-gray-600"
+                      ? "bg-panel-linea text-white"
+                      : "bg-white/15 text-panel-texto"
                   }`}
                 >
                   {section.number}
                 </div>
-                <span className="mt-2 text-xs text-gray-600">{section.title}</span>
+                <span className="mt-2 text-xs text-panel-texto">{section.title}</span>
               </div>
               {index < sections.length - 1 && (
                 <div
                   className={`h-1 flex-1 mx-2 transition-all ${
-                    currentSection > section.number ? "bg-green-500" : "bg-gray-200"
+                    currentSection > section.number ? "bg-panel-menta" : "bg-white/15"
                   }`}
                 />
               )}
@@ -142,7 +142,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
           {/* Sección 1: Información Personal */}
           {currentSection === 1 && (
             <div className="space-y-4">
-              <h3 className="font-semibold text-orange-600 border-b pb-2">Información Personal</h3>
+              <h3 className="font-semibold text-panel-menta border-b pb-2">Información Personal</h3>
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -153,7 +153,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="Juan Carlos"
                   />
                   {errors.nombres && (
-                    <p className="text-sm text-red-600 mt-1">{errors.nombres.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.nombres.message}</p>
                   )}
                 </div>
 
@@ -165,7 +165,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="Pérez López"
                   />
                   {errors.apellidos && (
-                    <p className="text-sm text-red-600 mt-1">{errors.apellidos.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.apellidos.message}</p>
                   )}
                 </div>
               </div>
@@ -194,7 +194,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="1234567890"
                   />
                   {errors.numeroDocumento && (
-                    <p className="text-sm text-red-600 mt-1">{errors.numeroDocumento.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.numeroDocumento.message}</p>
                   )}
                 </div>
               </div>
@@ -208,7 +208,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     {...register("fechaNacimiento", { required: "Este campo es requerido" })}
                   />
                   {errors.fechaNacimiento && (
-                    <p className="text-sm text-red-600 mt-1">{errors.fechaNacimiento.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.fechaNacimiento.message}</p>
                   )}
                 </div>
 
@@ -232,7 +232,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
           {/* Sección 2: Información de Contacto */}
           {currentSection === 2 && (
             <div className="space-y-4">
-              <h3 className="font-semibold text-orange-600 border-b pb-2">Información de Contacto</h3>
+              <h3 className="font-semibold text-panel-menta border-b pb-2">Información de Contacto</h3>
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -243,7 +243,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="3001234567"
                   />
                   {errors.telefono && (
-                    <p className="text-sm text-red-600 mt-1">{errors.telefono.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.telefono.message}</p>
                   )}
                 </div>
 
@@ -262,7 +262,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="correo@ejemplo.com"
                   />
                   {errors.email && (
-                    <p className="text-sm text-red-600 mt-1">{errors.email.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.email.message}</p>
                   )}
                 </div>
               </div>
@@ -275,7 +275,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                   placeholder="Calle 123 #45-67"
                 />
                 {errors.direccion && (
-                  <p className="text-sm text-red-600 mt-1">{errors.direccion.message}</p>
+                  <p className="text-sm text-red-300 mt-1">{errors.direccion.message}</p>
                 )}
               </div>
 
@@ -288,7 +288,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="Bogotá"
                   />
                   {errors.ciudad && (
-                    <p className="text-sm text-red-600 mt-1">{errors.ciudad.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.ciudad.message}</p>
                   )}
                 </div>
 
@@ -300,7 +300,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="Cundinamarca"
                   />
                   {errors.departamento && (
-                    <p className="text-sm text-red-600 mt-1">{errors.departamento.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.departamento.message}</p>
                   )}
                 </div>
               </div>
@@ -310,7 +310,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
           {/* Sección 3: Información Laboral */}
           {currentSection === 3 && (
             <div className="space-y-4">
-              <h3 className="font-semibold text-orange-600 border-b pb-2">Información Laboral</h3>
+              <h3 className="font-semibold text-panel-menta border-b pb-2">Información Laboral</h3>
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -321,7 +321,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="Nombre de la empresa"
                   />
                   {errors.empresa && (
-                    <p className="text-sm text-red-600 mt-1">{errors.empresa.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.empresa.message}</p>
                   )}
                 </div>
 
@@ -333,7 +333,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                     placeholder="Supervisor de seguridad"
                   />
                   {errors.cargo && (
-                    <p className="text-sm text-red-600 mt-1">{errors.cargo.message}</p>
+                    <p className="text-sm text-red-300 mt-1">{errors.cargo.message}</p>
                   )}
                 </div>
               </div>
@@ -373,7 +373,7 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
           {/* Sección 4: Información del Curso */}
           {currentSection === 4 && (
             <div className="space-y-4">
-              <h3 className="font-semibold text-orange-600 border-b pb-2">Información del Curso</h3>
+              <h3 className="font-semibold text-panel-menta border-b pb-2">Información del Curso</h3>
               
               <div>
                 <Label htmlFor="cursoSeleccionado">Curso a Inscribir *</Label>
@@ -421,11 +421,11 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                 </div>
               </div>
 
-              <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mt-4">
-                <p className="text-sm text-gray-700">
+              <div className="bg-panel-menta/15 border border-panel-menta/50 rounded-lg p-4 mt-4">
+                <p className="text-sm text-panel-texto">
                   <strong>Resumen del Registro:</strong>
                 </p>
-                <ul className="text-sm text-gray-600 mt-2 space-y-1">
+                <ul className="text-sm text-panel-texto mt-2 space-y-1">
                   <li>• Nombre: {watch("nombres")} {watch("apellidos")}</li>
                   <li>• Documento: {watch("numeroDocumento")}</li>
                   <li>• Email: {watch("email")}</li>
@@ -464,14 +464,14 @@ export function NewParticipantDialog({ open, onOpenChange, onParticipantAdded }:
                 <Button
                   type="button"
                   onClick={nextSection}
-                  className="bg-orange-700 hover:bg-orange-800"
+                  className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110"
                 >
                   Siguiente
                 </Button>
               ) : (
                 <Button
                   type="submit"
-                  className="bg-green-600 hover:bg-green-700"
+                  className="bg-panel-linea text-white hover:bg-panel-linea/80"
                 >
                   Registrar Participante
                 </Button>

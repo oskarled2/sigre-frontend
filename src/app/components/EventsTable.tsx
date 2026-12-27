@@ -49,7 +49,7 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
     if (mia) {
       return (
         <span className="inline-flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-green-800">
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-green-200">
             <CheckCircle2 className="w-4 h-4" /> Inscrito
           </span>
           {curso.estado !== "FINALIZADO" && curso.estado !== "CANCELADO" && (
@@ -62,7 +62,7 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
     }
     if (!admiteInscripcion(curso)) {
       return (
-        <span className="text-sm text-gray-600">
+        <span className="text-sm text-panel-texto">
           {curso.estado === "PROGRAMADO" && curso.aforoDisponible === 0 ? "Sin cupos" : "Cerrado"}
         </span>
       );
@@ -70,7 +70,7 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
     return (
       <Button
         size="sm"
-        className="bg-orange-700 hover:bg-orange-800"
+        className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110"
         disabled={enviando === curso.id}
         onClick={() => inscribir(curso.id)}
       >
@@ -80,7 +80,7 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
   };
 
   if (cursos.length === 0) {
-    return <p className="text-center py-10 text-gray-700">No se encontraron cursos con esos criterios.</p>;
+    return <p className="text-center py-10 text-panel-texto">No se encontraron cursos con esos criterios.</p>;
   }
 
   return (
@@ -89,7 +89,7 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
       <div className="hidden md:block">
         <Table>
           <TableHeader>
-            <TableRow className="bg-gray-50">
+            <TableRow className="bg-white/5">
               <TableHead>Curso</TableHead>
               <TableHead className="w-32">Inicio</TableHead>
               <TableHead className="w-28">Cupos</TableHead>
@@ -99,10 +99,10 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
           </TableHeader>
           <TableBody>
             {cursos.map((curso) => (
-              <TableRow key={curso.id} className="hover:bg-gray-50">
+              <TableRow key={curso.id} className="hover:bg-white/5">
                 <TableCell>
-                  <p className="font-medium text-gray-900">{curso.nombreCurso}</p>
-                  <p className="text-xs text-gray-600">{curso.nombreInstructor}</p>
+                  <p className="font-medium text-white">{curso.nombreCurso}</p>
+                  <p className="text-xs text-panel-texto">{curso.nombreInstructor}</p>
                 </TableCell>
                 <TableCell>{formatDateShort(curso.fechaInicio)}</TableCell>
                 <TableCell>
@@ -119,7 +119,7 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
                       size="sm"
                       variant="ghost"
                       onClick={() => setSelectedId(curso.id)}
-                      className="text-orange-700 hover:text-orange-800 hover:bg-orange-50"
+                      className="text-panel-menta hover:text-white hover:bg-panel-menta/15"
                     >
                       <Eye className="w-4 h-4 mr-1" />
                       Ver
@@ -134,16 +134,16 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
       </div>
 
       {/* Móvil: tarjetas, para no forzar scroll horizontal */}
-      <ul className="md:hidden divide-y divide-gray-100">
+      <ul className="md:hidden divide-y divide-panel-linea">
         {cursos.map((curso) => (
           <li key={curso.id} className="p-4 space-y-2">
             <div className="flex items-start justify-between gap-3">
-              <p className="font-medium text-gray-900">{curso.nombreCurso}</p>
+              <p className="font-medium text-white">{curso.nombreCurso}</p>
               <Badge variant="secondary" className={ESTADO_CURSO_COLOR[curso.estado]}>
                 {ESTADO_CURSO_LABEL[curso.estado]}
               </Badge>
             </div>
-            <p className="text-sm text-gray-700">
+            <p className="text-sm text-panel-texto">
               Inicia {formatDateShort(curso.fechaInicio)} · Cupos {curso.inscritos}/{curso.cupoMaximo}
             </p>
             <div className="flex items-center gap-2">

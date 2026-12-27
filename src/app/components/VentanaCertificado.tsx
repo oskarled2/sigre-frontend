@@ -74,7 +74,7 @@ export function VentanaCertificado({ titulo, descripcion, colorBarra, onClose, c
             maxWidth={anchoPantalla - 40}
             maxHeight={altoPantalla - 40}
             enable={maximizada ? false : undefined}
-            className="bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col"
+            className="bg-panel-tarjeta rounded-lg shadow-2xl overflow-hidden flex flex-col"
           >
             <div
               className={cn(

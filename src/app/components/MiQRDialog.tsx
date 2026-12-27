@@ -31,23 +31,23 @@ export function MiQRDialog({ inscripcion, open, onOpenChange }: MiQRDialogProps)
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <QrCode className="w-5 h-5 text-orange-700" /> Mi código de asistencia
+            <QrCode className="w-5 h-5 text-panel-menta" /> Mi código de asistencia
           </DialogTitle>
           <DialogDescription>
             {inscripcion.nombreCurso} · inicia el {formatDateLong(inscripcion.fechaInicioCurso)}
           </DialogDescription>
         </DialogHeader>
         <div
-          className="mx-auto w-56 h-56 bg-white p-2 rounded-lg border"
+          className="mx-auto w-56 h-56 bg-panel-tarjeta p-2 rounded-lg border"
           role="img"
           aria-label={`Código QR ${codigo}`}
           dangerouslySetInnerHTML={{ __html: svg }}
         />
-        <p className="text-center font-mono text-sm text-gray-800">{codigo}</p>
+        <p className="text-center font-mono text-sm text-white">{codigo}</p>
         {inscripcion.asistencia ? (
-          <p className="text-center text-sm font-medium text-green-800">Asistencia registrada</p>
+          <p className="text-center text-sm font-medium text-green-200">Asistencia registrada</p>
         ) : (
-          <p className="text-center text-sm text-gray-700">Muéstralo al instructor al llegar a la pista.</p>
+          <p className="text-center text-sm text-panel-texto">Muéstralo al instructor al llegar a la pista.</p>
         )}
         <Button variant="outline" onClick={descargar}>
           <Download className="w-4 h-4" /> Descargar QR

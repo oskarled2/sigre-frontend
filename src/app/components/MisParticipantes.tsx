@@ -83,8 +83,8 @@ export function MisParticipantes({ user, cursos }: MisParticipantesProps) {
     <div className="p-4 sm:p-8">
       <div className="max-w-7xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Mis participantes</h1>
-          <p className="mt-2 text-gray-700">
+          <h1 className="text-3xl font-bold text-white">Mis participantes</h1>
+          <p className="mt-2 text-panel-texto">
             Asistencia y notas de los {misCursos.length} cursos que tienes asignados
           </p>
         </div>
@@ -98,12 +98,12 @@ export function MisParticipantes({ user, cursos }: MisParticipantesProps) {
         <div className="grid gap-4 lg:grid-cols-2">
           <form
             onSubmit={onEscanear}
-            className="bg-white rounded-xl p-4 sm:p-6 shadow-md border border-gray-100 space-y-3"
+            className="bg-panel-tarjeta rounded-xl p-4 sm:p-6 shadow-md border border-panel-linea space-y-3"
           >
-            <label htmlFor="codigo-qr" className="flex items-center gap-2 font-semibold text-gray-900">
-              <ScanLine className="w-5 h-5 text-orange-700" /> Registrar asistencia con QR
+            <label htmlFor="codigo-qr" className="flex items-center gap-2 font-semibold text-white">
+              <ScanLine className="w-5 h-5 text-panel-menta" /> Registrar asistencia con QR
             </label>
-            <p className="text-sm text-gray-700">
+            <p className="text-sm text-panel-texto">
               Enfoca el campo y lee el código con el lector (funciona como teclado), o escríbelo y pulsa Enter.
             </p>
             <div className="flex gap-2">
@@ -115,19 +115,19 @@ export function MisParticipantes({ user, cursos }: MisParticipantesProps) {
                 autoComplete="off"
                 className="font-mono"
               />
-              <Button type="submit" className="bg-orange-700 hover:bg-orange-800">
+              <Button type="submit" className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110">
                 Registrar
               </Button>
             </div>
             <LectorCamara onLeido={registrarAsistencia} />
           </form>
 
-          <div className="bg-white rounded-xl p-4 sm:p-6 shadow-md border border-gray-100 space-y-3">
-            <label htmlFor="buscar-inscritos" className="font-semibold text-gray-900 block">
+          <div className="bg-panel-tarjeta rounded-xl p-4 sm:p-6 shadow-md border border-panel-linea space-y-3">
+            <label htmlFor="buscar-inscritos" className="font-semibold text-white block">
               Buscar inscritos
             </label>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-panel-texto" />
               <Input
                 id="buscar-inscritos"
                 type="search"
@@ -137,23 +137,23 @@ export function MisParticipantes({ user, cursos }: MisParticipantesProps) {
                 className="pl-10"
               />
             </div>
-            <p className="text-sm text-gray-700">
+            <p className="text-sm text-panel-texto">
               Nota definitiva = (teórica + práctica) / 2. Aprueba con {NOTA_MINIMA_APROBACION.toFixed(1)} o más sobre{" "}
               {NOTA_MAXIMA}.
             </p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-x-auto">
-          {error && <p className="p-6 text-red-700">{error}</p>}
-          {!error && inscripciones === null && <p className="p-6 text-gray-700">Cargando inscritos…</p>}
+        <div className="bg-panel-tarjeta rounded-xl shadow-md border border-panel-linea overflow-x-auto">
+          {error && <p className="p-6 text-red-300">{error}</p>}
+          {!error && inscripciones === null && <p className="p-6 text-panel-texto">Cargando inscritos…</p>}
           {inscripciones && filtradas.length === 0 && (
-            <p className="p-6 text-gray-700">No hay participantes inscritos en tus cursos.</p>
+            <p className="p-6 text-panel-texto">No hay participantes inscritos en tus cursos.</p>
           )}
           {filtradas.length > 0 && (
             <Table>
               <TableHeader>
-                <TableRow className="bg-gray-50">
+                <TableRow className="bg-white/5">
                   <TableHead>Participante</TableHead>
                   <TableHead>Curso</TableHead>
                   <TableHead>Asistencia</TableHead>
@@ -164,15 +164,15 @@ export function MisParticipantes({ user, cursos }: MisParticipantesProps) {
                 {filtradas.map((i) => (
                   <TableRow key={i.id}>
                     <TableCell>
-                      <p className="font-medium text-gray-900">{i.nombreUsuario}</p>
-                      <p className="text-xs text-gray-600">{ESTADO_INSCRIPCION_LABEL[i.estado]}</p>
+                      <p className="font-medium text-white">{i.nombreUsuario}</p>
+                      <p className="text-xs text-panel-texto">{ESTADO_INSCRIPCION_LABEL[i.estado]}</p>
                     </TableCell>
                     <TableCell>{i.nombreCurso}</TableCell>
                     <TableCell>
                       {i.asistencia ? (
-                        <Badge className="bg-green-100 text-green-800">{formatDateShort(i.asistencia)}</Badge>
+                        <Badge className="bg-green-400/20 text-green-200">{formatDateShort(i.asistencia)}</Badge>
                       ) : (
-                        <span className="text-sm text-gray-600">
+                        <span className="text-sm text-panel-texto">
                           {estadoCurso.get(i.idCurso) === "EN_CURSO" ? "Pendiente" : "—"}
                         </span>
                       )}
@@ -202,14 +202,14 @@ function Evaluacion({ inscripcion: i, onCalificado }: { inscripcion: Inscripcion
       <div className="text-sm">
         <p>
           {i.notaTeorica?.toFixed(1)} / {i.notaPractica?.toFixed(1)} →{" "}
-          <strong className={aprobado ? "text-green-800" : "text-red-700"}>{i.notaDefinitiva.toFixed(2)}</strong>{" "}
+          <strong className={aprobado ? "text-green-200" : "text-red-300"}>{i.notaDefinitiva.toFixed(2)}</strong>{" "}
           {aprobado ? "Aprobado" : "No aprobado"}
         </p>
-        {i.certificado && <p className="font-mono text-xs text-gray-600">{i.certificado.numero}</p>}
+        {i.certificado && <p className="font-mono text-xs text-panel-texto">{i.certificado.numero}</p>}
       </div>
     );
   }
-  if (!i.asistencia) return <span className="text-sm text-gray-600">Requiere asistencia</span>;
+  if (!i.asistencia) return <span className="text-sm text-panel-texto">Requiere asistencia</span>;
 
   const calificar = async (e: FormEvent) => {
     e.preventDefault();
@@ -258,7 +258,7 @@ function Evaluacion({ inscripcion: i, onCalificado }: { inscripcion: Inscripcion
         onChange={(e) => setPractica(e.target.value)}
         className={campo}
       />
-      <Button size="sm" type="submit" disabled={enviando} className="bg-orange-700 hover:bg-orange-800">
+      <Button size="sm" type="submit" disabled={enviando} className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110">
         Calificar
       </Button>
     </form>

@@ -111,8 +111,8 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg flex items-center justify-center">
-              <User className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+              <User className="w-5 h-5 text-panel-tinta" />
             </div>
             Mi Perfil
           </DialogTitle>
@@ -126,38 +126,38 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
           {/* PERFIL PARTICIPANTE */}
           <TabsContent value="participante" className="space-y-6 mt-6">
             {/* Header con foto */}
-            <div className="bg-gradient-to-r from-orange-50 to-red-50 rounded-xl p-6 border border-orange-200">
+            <div className="bg-white/5 rounded-xl p-6 border border-panel-menta/50">
               <div className="flex items-start gap-6">
                 <div className="relative">
                   <Avatar className="w-32 h-32 border-4 border-white shadow-lg">
                     <AvatarImage src={participantImage} alt="Participante" />
-                    <AvatarFallback className="bg-orange-200 text-orange-700">
+                    <AvatarFallback className="bg-panel-tinta text-panel-menta">
                       {participantData.nombres.charAt(0)}{participantData.apellidos.charAt(0)}
                     </AvatarFallback>
                   </Avatar>
                   <Button
                     size="sm"
                     onClick={() => handleImageUpload("participante")}
-                    className="absolute bottom-0 right-0 w-8 h-8 p-0 rounded-full bg-orange-700 hover:bg-orange-800 shadow-md"
+                    className="absolute bottom-0 right-0 w-8 h-8 p-0 rounded-full bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110 shadow-md"
                   >
                     <Camera className="w-4 h-4" />
                   </Button>
                 </div>
                 
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                  <h3 className="text-2xl font-bold text-white mb-1">
                     {participantData.nombres} {participantData.apellidos}
                   </h3>
-                  <p className="text-gray-600 mb-3">{participantData.cargo} - {participantData.empresa}</p>
+                  <p className="text-panel-texto mb-3">{participantData.cargo} - {participantData.empresa}</p>
                   
                   <div className="flex flex-wrap gap-2">
-                    <Badge className="bg-green-100 text-green-700">
+                    <Badge className="bg-green-400/20 text-green-200">
                       {participantData.cursosCompletados} Cursos Completados
                     </Badge>
-                    <Badge className="bg-blue-100 text-blue-700">
+                    <Badge className="bg-blue-400/20 text-blue-200">
                       {participantData.certificaciones} Certificaciones
                     </Badge>
-                    <Badge className="bg-purple-100 text-purple-700">
+                    <Badge className="bg-purple-400/20 text-purple-200">
                       Promedio: {participantData.calificacionPromedio}%
                     </Badge>
                   </div>
@@ -166,33 +166,33 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
             </div>
 
             {/* Información Personal */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <IdCard className="w-5 h-5 text-orange-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <IdCard className="w-5 h-5 text-panel-menta" />
                 Información Personal
               </h4>
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="p-nombres">Nombres</Label>
-                  <Input id="p-nombres" value={participantData.nombres} readOnly className="bg-gray-50" />
+                  <Input id="p-nombres" value={participantData.nombres} readOnly className="bg-white/5" />
                 </div>
                 <div>
                   <Label htmlFor="p-apellidos">Apellidos</Label>
-                  <Input id="p-apellidos" value={participantData.apellidos} readOnly className="bg-gray-50" />
+                  <Input id="p-apellidos" value={participantData.apellidos} readOnly className="bg-white/5" />
                 </div>
                 <div>
                   <Label htmlFor="p-documento">Documento</Label>
-                  <Input id="p-documento" value={participantData.documento} readOnly className="bg-gray-50" />
+                  <Input id="p-documento" value={participantData.documento} readOnly className="bg-white/5" />
                 </div>
                 <div>
                   <Label htmlFor="p-nacimiento">Fecha de Nacimiento</Label>
-                  <Input id="p-nacimiento" value={participantData.fechaNacimiento} readOnly className="bg-gray-50" />
+                  <Input id="p-nacimiento" value={participantData.fechaNacimiento} readOnly className="bg-white/5" />
                 </div>
                 <div>
                   <Label htmlFor="p-email">Correo Electrónico</Label>
                   <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-gray-400" />
+                    <Mail className="w-4 h-4 text-panel-texto" />
                     <Input 
                       id="p-email" 
                       value={participantEditData.email} 
@@ -204,7 +204,7 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
                 <div>
                   <Label htmlFor="p-telefono">Teléfono</Label>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-gray-400" />
+                    <Phone className="w-4 h-4 text-panel-texto" />
                     <Input 
                       id="p-telefono" 
                       value={participantEditData.telefono} 
@@ -216,7 +216,7 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
                 <div>
                   <Label htmlFor="p-direccion">Dirección</Label>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-gray-400" />
+                    <MapPin className="w-4 h-4 text-panel-texto" />
                     <Input 
                       id="p-direccion" 
                       value={participantEditData.direccion} 
@@ -237,9 +237,9 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
             </div>
 
             {/* Información Laboral */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Building className="w-5 h-5 text-orange-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Building className="w-5 h-5 text-panel-menta" />
                 Información Laboral
               </h4>
               
@@ -264,28 +264,28 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
             </div>
 
             {/* Estadísticas de Formación */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-orange-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-panel-menta" />
                 Estadísticas de Formación
               </h4>
               
               <div className="grid grid-cols-4 gap-4">
-                <div className="text-center p-4 bg-blue-50 rounded-lg">
-                  <p className="text-2xl font-bold text-blue-600">{participantData.cursosInscritos}</p>
-                  <p className="text-sm text-gray-600">Cursos Inscritos</p>
+                <div className="text-center p-4 bg-blue-400/10 rounded-lg">
+                  <p className="text-2xl font-bold text-blue-300">{participantData.cursosInscritos}</p>
+                  <p className="text-sm text-panel-texto">Cursos Inscritos</p>
                 </div>
-                <div className="text-center p-4 bg-green-50 rounded-lg">
-                  <p className="text-2xl font-bold text-green-600">{participantData.cursosCompletados}</p>
-                  <p className="text-sm text-gray-600">Completados</p>
+                <div className="text-center p-4 bg-green-400/10 rounded-lg">
+                  <p className="text-2xl font-bold text-green-300">{participantData.cursosCompletados}</p>
+                  <p className="text-sm text-panel-texto">Completados</p>
                 </div>
-                <div className="text-center p-4 bg-purple-50 rounded-lg">
-                  <p className="text-2xl font-bold text-purple-600">{participantData.certificaciones}</p>
-                  <p className="text-sm text-gray-600">Certificaciones</p>
+                <div className="text-center p-4 bg-purple-400/10 rounded-lg">
+                  <p className="text-2xl font-bold text-purple-300">{participantData.certificaciones}</p>
+                  <p className="text-sm text-panel-texto">Certificaciones</p>
                 </div>
-                <div className="text-center p-4 bg-orange-50 rounded-lg">
-                  <p className="text-2xl font-bold text-orange-600">{participantData.calificacionPromedio}%</p>
-                  <p className="text-sm text-gray-600">Promedio</p>
+                <div className="text-center p-4 bg-panel-menta/15 rounded-lg">
+                  <p className="text-2xl font-bold text-panel-menta">{participantData.calificacionPromedio}%</p>
+                  <p className="text-sm text-panel-texto">Promedio</p>
                 </div>
               </div>
             </div>
@@ -294,42 +294,42 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
           {/* PERFIL INSTRUCTOR */}
           <TabsContent value="instructor" className="space-y-6 mt-6">
             {/* Header con foto */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+            <div className="bg-white/5 rounded-xl p-6 border border-blue-400/40">
               <div className="flex items-start gap-6">
                 <div className="relative">
                   <Avatar className="w-32 h-32 border-4 border-white shadow-lg">
                     <AvatarImage src={instructorImage} alt="Instructor" />
-                    <AvatarFallback className="bg-blue-200 text-blue-700">
+                    <AvatarFallback className="bg-blue-400/20 text-blue-200">
                       {instructorData.nombres.charAt(0)}{instructorData.apellidos.charAt(0)}
                     </AvatarFallback>
                   </Avatar>
                   <Button
                     size="sm"
                     onClick={() => handleImageUpload("instructor")}
-                    className="absolute bottom-0 right-0 w-8 h-8 p-0 rounded-full bg-blue-600 hover:bg-blue-700 shadow-md"
+                    className="absolute bottom-0 right-0 w-8 h-8 p-0 rounded-full bg-panel-linea text-white hover:bg-panel-linea/80 shadow-md"
                   >
                     <Camera className="w-4 h-4" />
                   </Button>
                 </div>
                 
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">
+                  <h3 className="text-2xl font-bold text-white mb-1">
                     {instructorData.nombres} {instructorData.apellidos}
                   </h3>
-                  <p className="text-gray-600 mb-1">{instructorData.titulo}</p>
-                  <p className="text-blue-600 mb-3">Especialista en {instructorData.especialidad}</p>
+                  <p className="text-panel-texto mb-1">{instructorData.titulo}</p>
+                  <p className="text-blue-300 mb-3">Especialista en {instructorData.especialidad}</p>
                   
                   <div className="flex flex-wrap gap-2">
-                    <Badge className="bg-blue-100 text-blue-700">
+                    <Badge className="bg-blue-400/20 text-blue-200">
                       {instructorData.cursosImpartidos} Cursos Impartidos
                     </Badge>
-                    <Badge className="bg-green-100 text-green-700">
+                    <Badge className="bg-green-400/20 text-green-200">
                       {instructorData.estudiantesFormados} Estudiantes Formados
                     </Badge>
-                    <Badge className="bg-purple-100 text-purple-700">
+                    <Badge className="bg-purple-400/20 text-purple-200">
                       {instructorData.certificaciones} Certificaciones
                     </Badge>
-                    <Badge className="bg-orange-100 text-orange-700">
+                    <Badge className="bg-panel-tinta text-panel-menta">
                       Calificación: {instructorData.calificacionPromedio}/5
                     </Badge>
                   </div>
@@ -338,33 +338,33 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
             </div>
 
             {/* Información Personal */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <IdCard className="w-5 h-5 text-blue-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <IdCard className="w-5 h-5 text-blue-300" />
                 Información Personal
               </h4>
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="i-nombres">Nombres</Label>
-                  <Input id="i-nombres" value={instructorData.nombres} readOnly className="bg-gray-50" />
+                  <Input id="i-nombres" value={instructorData.nombres} readOnly className="bg-white/5" />
                 </div>
                 <div>
                   <Label htmlFor="i-apellidos">Apellidos</Label>
-                  <Input id="i-apellidos" value={instructorData.apellidos} readOnly className="bg-gray-50" />
+                  <Input id="i-apellidos" value={instructorData.apellidos} readOnly className="bg-white/5" />
                 </div>
                 <div>
                   <Label htmlFor="i-titulo">Título Profesional</Label>
-                  <Input id="i-titulo" value={instructorData.titulo} readOnly className="bg-gray-50" />
+                  <Input id="i-titulo" value={instructorData.titulo} readOnly className="bg-white/5" />
                 </div>
                 <div>
                   <Label htmlFor="i-documento">Documento</Label>
-                  <Input id="i-documento" value={instructorData.documento} readOnly className="bg-gray-50" />
+                  <Input id="i-documento" value={instructorData.documento} readOnly className="bg-white/5" />
                 </div>
                 <div>
                   <Label htmlFor="i-email">Correo Electrónico</Label>
                   <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-gray-400" />
+                    <Mail className="w-4 h-4 text-panel-texto" />
                     <Input 
                       id="i-email" 
                       value={instructorEditData.email} 
@@ -376,7 +376,7 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
                 <div>
                   <Label htmlFor="i-telefono">Teléfono</Label>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-gray-400" />
+                    <Phone className="w-4 h-4 text-panel-texto" />
                     <Input 
                       id="i-telefono" 
                       value={instructorEditData.telefono} 
@@ -388,7 +388,7 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
                 <div>
                   <Label htmlFor="i-direccion">Dirección</Label>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-gray-400" />
+                    <MapPin className="w-4 h-4 text-panel-texto" />
                     <Input 
                       id="i-direccion" 
                       value={instructorEditData.direccion} 
@@ -409,9 +409,9 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
             </div>
 
             {/* Información Profesional */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Award className="w-5 h-5 text-blue-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <Award className="w-5 h-5 text-blue-300" />
                 Información Profesional
               </h4>
               
@@ -436,28 +436,28 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
             </div>
 
             {/* Estadísticas de Instructor */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-blue-600" />
+            <div className="bg-panel-tarjeta rounded-xl border border-panel-linea p-6">
+              <h4 className="font-semibold text-white mb-4 flex items-center gap-2">
+                <GraduationCap className="w-5 h-5 text-blue-300" />
                 Estadísticas de Instructor
               </h4>
               
               <div className="grid grid-cols-4 gap-4">
-                <div className="text-center p-4 bg-blue-50 rounded-lg">
-                  <p className="text-2xl font-bold text-blue-600">{instructorData.cursosImpartidos}</p>
-                  <p className="text-sm text-gray-600">Cursos Dictados</p>
+                <div className="text-center p-4 bg-blue-400/10 rounded-lg">
+                  <p className="text-2xl font-bold text-blue-300">{instructorData.cursosImpartidos}</p>
+                  <p className="text-sm text-panel-texto">Cursos Dictados</p>
                 </div>
-                <div className="text-center p-4 bg-green-50 rounded-lg">
-                  <p className="text-2xl font-bold text-green-600">{instructorData.estudiantesFormados}</p>
-                  <p className="text-sm text-gray-600">Estudiantes</p>
+                <div className="text-center p-4 bg-green-400/10 rounded-lg">
+                  <p className="text-2xl font-bold text-green-300">{instructorData.estudiantesFormados}</p>
+                  <p className="text-sm text-panel-texto">Estudiantes</p>
                 </div>
-                <div className="text-center p-4 bg-purple-50 rounded-lg">
-                  <p className="text-2xl font-bold text-purple-600">{instructorData.certificaciones}</p>
-                  <p className="text-sm text-gray-600">Certificaciones</p>
+                <div className="text-center p-4 bg-purple-400/10 rounded-lg">
+                  <p className="text-2xl font-bold text-purple-300">{instructorData.certificaciones}</p>
+                  <p className="text-sm text-panel-texto">Certificaciones</p>
                 </div>
-                <div className="text-center p-4 bg-orange-50 rounded-lg">
-                  <p className="text-2xl font-bold text-orange-600">{instructorData.calificacionPromedio}</p>
-                  <p className="text-sm text-gray-600">Calificación</p>
+                <div className="text-center p-4 bg-panel-menta/15 rounded-lg">
+                  <p className="text-2xl font-bold text-panel-menta">{instructorData.calificacionPromedio}</p>
+                  <p className="text-sm text-panel-texto">Calificación</p>
                 </div>
               </div>
             </div>
@@ -473,7 +473,7 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
             <Button variant="outline">
               Cambiar Contraseña
             </Button>
-            <Button className="bg-orange-700 hover:bg-orange-800">
+            <Button className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110">
               Guardar Cambios
             </Button>
           </div>

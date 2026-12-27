@@ -44,9 +44,9 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
   };
 
   const buttonClass: Record<UserRole, string> = {
-    participante: "bg-gradient-to-r from-orange-700 to-red-700 hover:from-orange-800 hover:to-red-800",
-    instructor: "bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800",
-    administrador: "bg-gray-800 hover:bg-gray-900",
+    participante: "bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110",
+    instructor: "bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110",
+    administrador: "bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110",
   };
 
   return (
@@ -74,7 +74,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               <img 
                 src={logoECM} 
                 alt="ECM Training Center" 
-                className="w-24 h-24 object-contain bg-white rounded-2xl p-2 shadow-2xl"
+                className="w-24 h-24 object-contain bg-panel-tarjeta rounded-2xl p-2 shadow-2xl"
               />
               <div>
                 <h1 className="text-4xl font-bold">ECM Training Center</h1>
@@ -90,8 +90,8 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               
               <div className="space-y-3 mt-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
-                    <ShieldCheck className="w-5 h-5 text-orange-400" />
+                  <div className="w-10 h-10 bg-panel-menta/20 rounded-lg flex items-center justify-center">
+                    <ShieldCheck className="w-5 h-5 text-panel-menta" />
                   </div>
                   <div>
                     <p className="font-semibold">Formación Certificada</p>
@@ -121,7 +121,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               </div>
             </div>
 
-            <div className="text-sm text-gray-400 bg-white/5 rounded-lg p-4 border border-white/10">
+            <div className="text-sm text-panel-texto bg-white/5 rounded-lg p-4 border border-white/10">
               <p className="flex items-center gap-2"><ShieldCheck className="w-4 h-4" /> Plataforma segura y confiable</p>
               <p className="mt-1 flex items-center gap-2"><Award className="w-4 h-4" /> Gestión integral de cursos y certificados</p>
             </div>
@@ -129,20 +129,20 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
 
           {/* Right Side - Login Form */}
           <div className="w-full">
-            <Card className="border-none shadow-2xl bg-white/95 backdrop-blur-md">
+            <Card className="border-none shadow-2xl bg-panel-tarjeta/95 backdrop-blur-md">
               <CardHeader className="text-center pb-4">
                 {/* Mobile Logo */}
                 <div className="flex justify-center mb-4 lg:hidden">
                   <img
                     src={logoECM}
                     alt="ECM Training Center"
-                    className="w-20 h-20 object-contain bg-white rounded-2xl p-1 shadow-lg"
+                    className="w-20 h-20 object-contain bg-panel-tarjeta rounded-2xl p-1 shadow-lg"
                   />
                 </div>
-                <CardTitle className="text-2xl font-bold text-gray-900">
+                <CardTitle className="text-2xl font-bold text-white">
                   Iniciar Sesión
                 </CardTitle>
-                <CardDescription className="text-gray-600">
+                <CardDescription className="text-panel-texto">
                   Accede al sistema SIGRE con tu cuenta
                 </CardDescription>
               </CardHeader>
@@ -171,7 +171,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                       {role === "participante" ? "Correo Electrónico" : "Correo Electrónico Institucional"}
                     </Label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500" />
+                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-panel-texto" />
                       <Input
                         id="login-email"
                         type="email"
@@ -185,14 +185,14 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                       />
                     </div>
                     {errors.email && (
-                      <p id="login-email-error" className="text-sm text-red-700">{errors.email}</p>
+                      <p id="login-email-error" className="text-sm text-red-300">{errors.email}</p>
                     )}
                   </div>
 
                   <div className="space-y-2">
                     <Label htmlFor="login-password">Contraseña</Label>
                     <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500" />
+                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-panel-texto" />
                       <Input
                         id="login-password"
                         type={showPassword ? "text" : "password"}
@@ -208,25 +208,25 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-panel-texto hover:text-panel-texto"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
                     {errors.password && (
-                      <p id="login-password-error" className="text-sm text-red-700">{errors.password}</p>
+                      <p id="login-password-error" className="text-sm text-red-300">{errors.password}</p>
                     )}
                   </div>
 
                   <div className="flex items-center justify-between text-sm">
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" className="rounded border-gray-300" />
-                      <span className="text-gray-700">Recordarme</span>
+                      <input type="checkbox" className="rounded border-panel-linea accent-panel-menta" />
+                      <span className="text-panel-texto">Recordarme</span>
                     </label>
                     <button
                       type="button"
                       onClick={() => toast.info("Recuperación de contraseña", { description: "Escribe a comercial@ecmtc.com.co para restablecer tu acceso" })}
-                      className="text-sm text-orange-700 hover:text-orange-800 font-semibold"
+                      className="text-sm text-panel-menta hover:text-white font-semibold"
                     >
                       ¿Olvidaste tu contraseña?
                     </button>
@@ -234,34 +234,34 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
 
                   <Button
                     type="submit"
-                    className={`w-full text-white font-semibold py-6 shadow-lg ${buttonClass[role]}`}
+                    className={`w-full font-semibold py-6 shadow-lg ${buttonClass[role]}`}
                   >
                     Ingresar como {ROLE_LABEL[role]}
                   </Button>
 
                   {role === "participante" ? (
-                    <div className="text-center text-sm text-gray-700">
+                    <div className="text-center text-sm text-panel-texto">
                       ¿No tienes cuenta?{" "}
                       <button
                         type="button"
                         onClick={() => toast.info("Registro de participantes", { description: "La inscripción la realiza ECM Training Center. Contáctanos por WhatsApp al (+57) 314-8656932" })}
-                        className="text-sm text-orange-700 hover:text-orange-800 font-semibold"
+                        className="text-sm text-panel-menta hover:text-white font-semibold"
                       >
                         Regístrate aquí
                       </button>
                     </div>
                   ) : (
-                    <div className="text-center text-sm text-gray-700 bg-blue-50 p-3 rounded-lg border border-blue-100">
-                      <p className="font-semibold text-blue-900">Acceso para personal autorizado</p>
+                    <div className="text-center text-sm text-panel-texto bg-blue-400/10 p-3 rounded-lg border border-blue-400/40">
+                      <p className="font-semibold text-blue-200">Acceso para personal autorizado</p>
                       <p className="text-xs mt-1">Si no tienes cuenta, contacta con administración</p>
                     </div>
                   )}
                 </form>
 
                 {/* Aviso de prototipo */}
-                <div className="mt-6 p-4 bg-amber-50 rounded-lg border border-amber-200">
-                  <p className="text-xs font-semibold text-amber-900 mb-1">Modo demostración (prototipo)</p>
-                  <p className="text-xs text-amber-900">
+                <div className="mt-6 p-4 bg-amber-400/10 rounded-lg border border-amber-400/40">
+                  <p className="text-xs font-semibold text-amber-200 mb-1">Modo demostración (prototipo)</p>
+                  <p className="text-xs text-amber-200">
                     Esta versión no tiene servidor de autenticación: con cualquier correo válido y contraseña
                     entras con un usuario de prueba del rol elegido.
                   </p>
@@ -274,7 +274,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                 type="button"
                 variant="outline"
                 onClick={() => setVerificarAbierto(true)}
-                className="bg-white/95 text-orange-800 hover:bg-white"
+                className="bg-panel-tarjeta/95 text-panel-menta hover:bg-panel-tarjeta"
               >
                 <ShieldCheck className="w-4 h-4" /> Verificar un certificado
               </Button>

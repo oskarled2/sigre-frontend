@@ -209,15 +209,15 @@ export const mockInstructors: Instructor[] = [
 function getEstadoColor(estado: string) {
   switch (estado) {
     case 'Activo':
-      return 'bg-green-100 text-green-800';
+      return 'bg-green-400/20 text-green-200';
     case 'Inactivo':
-      return 'bg-gray-100 text-gray-800';
+      return 'bg-white/10 text-white';
     case 'Vacaciones':
-      return 'bg-blue-100 text-blue-800';
+      return 'bg-blue-400/20 text-blue-200';
     case 'Licencia':
-      return 'bg-yellow-100 text-yellow-800';
+      return 'bg-yellow-400/20 text-yellow-200';
     default:
-      return 'bg-gray-100 text-gray-800';
+      return 'bg-white/10 text-white';
   }
 }
 
@@ -267,10 +267,10 @@ export function InstructorsTable({ instructors = mockInstructors, searchQuery = 
 
   return (
     <>
-      <div className="border border-gray-200 rounded-lg">
+      <div className="border border-panel-linea rounded-lg">
         <Table>
           <TableHeader>
-            <TableRow className="bg-gray-50">
+            <TableRow className="bg-white/5">
               <TableHead className="w-16">#</TableHead>
               <TableHead>Nombre Completo</TableHead>
               <TableHead>Especialidad</TableHead>
@@ -283,25 +283,25 @@ export function InstructorsTable({ instructors = mockInstructors, searchQuery = 
           <TableBody>
             {filteredInstructors.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-8 text-gray-500">
+                <TableCell colSpan={7} className="text-center py-8 text-panel-texto">
                   No se encontraron instructores
                 </TableCell>
               </TableRow>
             ) : (
               filteredInstructors.map((instructor) => (
-                <TableRow key={instructor.id} className="hover:bg-gray-50">
+                <TableRow key={instructor.id} className="hover:bg-white/5">
                   <TableCell>{instructor.id}</TableCell>
                   <TableCell className="font-medium">{instructor.nombre}</TableCell>
                   <TableCell>
-                    <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+                    <Badge variant="secondary" className="bg-blue-400/20 text-blue-200">
                       {instructor.especialidad}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-gray-600">
+                  <TableCell className="text-panel-texto">
                     {instructor.aniosExperiencia} años
                   </TableCell>
                   <TableCell>
-                    <span className="text-orange-600 font-medium">
+                    <span className="text-panel-menta font-medium">
                       {instructor.certificaciones}
                     </span>
                   </TableCell>
@@ -319,7 +319,7 @@ export function InstructorsTable({ instructors = mockInstructors, searchQuery = 
                         size="sm"
                         variant="ghost"
                         onClick={() => handleViewInstructor(instructor)}
-                        className="text-orange-700 hover:text-orange-800 hover:bg-orange-50"
+                        className="text-panel-menta hover:text-white hover:bg-panel-menta/15"
                         title="Ver detalles"
                       >
                         <Eye className="w-4 h-4" />
@@ -328,7 +328,7 @@ export function InstructorsTable({ instructors = mockInstructors, searchQuery = 
                         size="sm"
                         variant="ghost"
                         onClick={() => handleViewCertifications(instructor)}
-                        className="text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                        className="text-blue-300 hover:text-blue-300 hover:bg-blue-400/10"
                         title="Ver certificaciones"
                       >
                         <Award className="w-4 h-4" />
@@ -337,7 +337,7 @@ export function InstructorsTable({ instructors = mockInstructors, searchQuery = 
                         size="sm"
                         variant="ghost"
                         onClick={() => handleGenerateCertificate(instructor)}
-                        className="text-green-600 hover:text-green-700 hover:bg-green-50"
+                        className="text-green-300 hover:text-green-300 hover:bg-green-400/10"
                         title="Generar certificado"
                       >
                         <FileText className="w-4 h-4" />

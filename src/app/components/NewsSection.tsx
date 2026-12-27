@@ -68,15 +68,15 @@ function getCategoryIcon(category: string) {
 function getCategoryColorClass(color: string) {
   switch (color) {
     case "orange":
-      return "bg-orange-100 text-orange-600 border-orange-200";
+      return "bg-panel-tinta text-panel-menta border-panel-menta/50";
     case "green":
-      return "bg-green-100 text-green-600 border-green-200";
+      return "bg-panel-tinta text-green-300 border-green-400/40";
     case "blue":
-      return "bg-blue-100 text-blue-600 border-blue-200";
+      return "bg-panel-tinta text-blue-300 border-blue-400/40";
     case "purple":
-      return "bg-purple-100 text-purple-600 border-purple-200";
+      return "bg-panel-tinta text-purple-300 border-purple-400/40";
     default:
-      return "bg-gray-100 text-gray-600 border-gray-200";
+      return "bg-panel-tinta text-panel-texto border-panel-linea";
   }
 }
 
@@ -88,10 +88,10 @@ export function NewsSection({ onViewAll }: NewsSectionProps) {
   return (
     <div className="mt-16 pb-12">
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">
+        <h2 className="text-3xl font-bold text-white mb-2">
           Últimas noticias
         </h2>
-        <p className="text-gray-600">
+        <p className="text-panel-texto">
           Mantente informado sobre actualizaciones, eventos y logros en seguridad industrial
         </p>
       </div>
@@ -100,10 +100,10 @@ export function NewsSection({ onViewAll }: NewsSectionProps) {
         {newsItems.map((news) => (
           <div
             key={news.id}
-            className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow duration-300 group cursor-pointer"
+            className="bg-panel-tarjeta rounded-xl shadow-md border border-panel-linea overflow-hidden hover:shadow-lg transition-shadow duration-300 group cursor-pointer"
           >
             {/* Image */}
-            <div className="relative h-48 overflow-hidden bg-gray-200">
+            <div className="relative h-48 overflow-hidden bg-white/15">
               <ImageWithFallback
                 src={news.imageUrl}
                 alt={news.title}
@@ -119,21 +119,21 @@ export function NewsSection({ onViewAll }: NewsSectionProps) {
 
             {/* Content */}
             <div className="p-5">
-              <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
+              <div className="flex items-center gap-2 text-xs text-panel-texto mb-3">
                 <Calendar className="w-3 h-3" />
                 <span>{news.date}</span>
               </div>
 
-              <h3 className="font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-orange-600 transition-colors">
+              <h3 className="font-bold text-white mb-3 line-clamp-2 group-hover:text-panel-menta transition-colors">
                 {news.title}
               </h3>
 
-              <p className="text-sm text-gray-600 line-clamp-3">
+              <p className="text-sm text-panel-texto line-clamp-3">
                 {news.summary}
               </p>
 
-              <div className="mt-4 pt-4 border-t border-gray-100">
-                <span className="text-sm font-semibold text-orange-700 group-hover:text-orange-800">
+              <div className="mt-4 pt-4 border-t border-panel-linea">
+                <span className="text-sm font-semibold text-panel-menta group-hover:text-white">
                   Leer más →
                 </span>
               </div>
@@ -146,7 +146,7 @@ export function NewsSection({ onViewAll }: NewsSectionProps) {
       <div className="mt-8 text-center">
         <button 
           onClick={onViewAll}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-700 to-red-700 text-white font-semibold rounded-lg hover:from-orange-800 hover:to-red-800 transition-all shadow-md hover:shadow-lg"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta font-semibold rounded-lg hover:brightness-110 transition-all shadow-md hover:shadow-lg"
         >
           Ver todas las noticias
           <TrendingUp className="w-4 h-4" />

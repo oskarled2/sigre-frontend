@@ -35,10 +35,10 @@ function Campo({ id, label, error, children }: { id: string; label: string; erro
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>
-        {label} <span className="text-red-700">*</span>
+        {label} <span className="text-red-300">*</span>
       </Label>
       {children}
-      {error && <p className="text-xs text-red-700">{error}</p>}
+      {error && <p className="text-xs text-red-300">{error}</p>}
     </div>
   );
 }
@@ -85,8 +85,8 @@ export function NewEventDialog({ open, onOpenChange, onCrear }: NewEventDialogPr
       <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-orange-600 to-red-700 rounded-lg flex items-center justify-center">
-              <Calendar className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+              <Calendar className="w-5 h-5 text-panel-tinta" />
             </div>
             Nuevo curso
           </DialogTitle>
@@ -201,7 +201,7 @@ export function NewEventDialog({ open, onOpenChange, onCrear }: NewEventDialogPr
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
-            <Button type="submit" className="bg-orange-700 hover:bg-orange-800" disabled={guardando}>
+            <Button type="submit" className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110" disabled={guardando}>
               {guardando ? "Guardando…" : "Crear curso"}
             </Button>
           </div>

@@ -26,41 +26,41 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
   const getEstadoColor = (estado: string) => {
     switch (estado) {
       case 'Activo':
-        return 'bg-green-100 text-green-800';
+        return 'bg-green-400/20 text-green-200';
       case 'Inactivo':
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/10 text-white';
       case 'Egresado':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-400/20 text-blue-200';
       case 'Suspendido':
-        return 'bg-red-100 text-red-800';
+        return 'bg-red-400/20 text-red-200';
       default:
-        return 'bg-yellow-100 text-yellow-800';
+        return 'bg-yellow-400/20 text-yellow-200';
     }
   };
 
   const getModalidadColor = (modalidad: string) => {
     switch (modalidad) {
       case 'presencial':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-400/20 text-blue-200';
       case 'virtual':
-        return 'bg-green-100 text-green-800';
+        return 'bg-green-400/20 text-green-200';
       case 'hibrido':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-purple-400/20 text-purple-200';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/10 text-white';
     }
   };
 
   const getNivelColor = (nivel: string) => {
     switch (nivel) {
       case 'avanzado':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-purple-400/20 text-purple-200';
       case 'intermedio':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-blue-400/20 text-blue-200';
       case 'basico':
-        return 'bg-green-100 text-green-800';
+        return 'bg-green-400/20 text-green-200';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-white/10 text-white';
     }
   };
 
@@ -69,8 +69,8 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg flex items-center justify-center">
-              <User className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 bg-gradient-to-br from-panel-cian to-panel-menta rounded-lg flex items-center justify-center">
+              <User className="w-5 h-5 text-panel-tinta" />
             </div>
             Vista Previa del Participante
           </DialogTitle>
@@ -81,13 +81,13 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
 
         <div className="flex-1 overflow-y-auto px-6 pb-6">
           {/* Header Section */}
-          <div className="bg-gradient-to-r from-orange-50 to-red-50 border border-orange-200 rounded-lg p-6 mb-6">
+          <div className="bg-white/5 border border-panel-menta/50 rounded-lg p-6 mb-6">
             <div className="flex items-start justify-between mb-4">
               <div className="flex-1">
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                <h2 className="text-2xl font-bold text-white mb-2">
                   {participant.nombre || `${participant.nombres} ${participant.apellidos}` || "Sin nombre"}
                 </h2>
-                <div className="flex items-center gap-2 text-gray-700 mb-2">
+                <div className="flex items-center gap-2 text-panel-texto mb-2">
                   <IdCard className="w-4 h-4" />
                   <span>{participant.tipoDocumento || "CC"} {participant.documento || participant.numeroDocumento || "---"}</span>
                 </div>
@@ -101,38 +101,38 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
           {/* Info Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             {/* Información Personal */}
-            <div className="bg-white border border-gray-200 rounded-lg p-5">
+            <div className="bg-panel-tarjeta border border-panel-linea rounded-lg p-5">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <User className="w-4 h-4 text-blue-600" />
+                <div className="w-8 h-8 bg-blue-400/20 rounded-lg flex items-center justify-center">
+                  <User className="w-4 h-4 text-blue-300" />
                 </div>
-                <h3 className="font-semibold text-gray-900">Información Personal</h3>
+                <h3 className="font-semibold text-white">Información Personal</h3>
               </div>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Nombres:</span>
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm text-panel-texto">Nombres:</span>
+                  <span className="text-sm font-medium text-white">
                     {participant.nombres || "---"}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Apellidos:</span>
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm text-panel-texto">Apellidos:</span>
+                  <span className="text-sm font-medium text-white">
                     {participant.apellidos || "---"}
                   </span>
                 </div>
                 {participant.fechaNacimiento && (
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Fecha de nacimiento:</span>
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm text-panel-texto">Fecha de nacimiento:</span>
+                    <span className="text-sm font-medium text-white">
                       {formatDate(participant.fechaNacimiento)}
                     </span>
                   </div>
                 )}
                 {participant.genero && (
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Género:</span>
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm text-panel-texto">Género:</span>
+                    <span className="text-sm font-medium text-white">
                       {participant.genero}
                     </span>
                   </div>
@@ -141,38 +141,38 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
             </div>
 
             {/* Información de Contacto */}
-            <div className="bg-white border border-gray-200 rounded-lg p-5">
+            <div className="bg-panel-tarjeta border border-panel-linea rounded-lg p-5">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
-                  <Mail className="w-4 h-4 text-green-600" />
+                <div className="w-8 h-8 bg-green-400/20 rounded-lg flex items-center justify-center">
+                  <Mail className="w-4 h-4 text-green-300" />
                 </div>
-                <h3 className="font-semibold text-gray-900">Información de Contacto</h3>
+                <h3 className="font-semibold text-white">Información de Contacto</h3>
               </div>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Email:</span>
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm text-panel-texto">Email:</span>
+                  <span className="text-sm font-medium text-white">
                     {participant.email || "---"}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Teléfono:</span>
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm text-panel-texto">Teléfono:</span>
+                  <span className="text-sm font-medium text-white">
                     {participant.telefono || "---"}
                   </span>
                 </div>
                 {participant.direccion && (
                   <div className="flex justify-between items-start">
-                    <span className="text-sm text-gray-600">Dirección:</span>
-                    <span className="text-sm font-medium text-gray-900 text-right max-w-[60%]">
+                    <span className="text-sm text-panel-texto">Dirección:</span>
+                    <span className="text-sm font-medium text-white text-right max-w-[60%]">
                       {participant.direccion}
                     </span>
                   </div>
                 )}
                 {(participant.ciudad || participant.departamento) && (
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Ubicación:</span>
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm text-panel-texto">Ubicación:</span>
+                    <span className="text-sm font-medium text-white">
                       {participant.ciudad && participant.departamento 
                         ? `${participant.ciudad}, ${participant.departamento}`
                         : participant.ciudad || participant.departamento || "---"}
@@ -183,38 +183,38 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
             </div>
 
             {/* Información Laboral */}
-            <div className="bg-white border border-gray-200 rounded-lg p-5">
+            <div className="bg-panel-tarjeta border border-panel-linea rounded-lg p-5">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <Building2 className="w-4 h-4 text-purple-600" />
+                <div className="w-8 h-8 bg-purple-400/20 rounded-lg flex items-center justify-center">
+                  <Building2 className="w-4 h-4 text-purple-300" />
                 </div>
-                <h3 className="font-semibold text-gray-900">Información Laboral</h3>
+                <h3 className="font-semibold text-white">Información Laboral</h3>
               </div>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Empresa:</span>
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm text-panel-texto">Empresa:</span>
+                  <span className="text-sm font-medium text-white">
                     {participant.empresa || "---"}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Cargo:</span>
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm text-panel-texto">Cargo:</span>
+                  <span className="text-sm font-medium text-white">
                     {participant.cargo || "---"}
                   </span>
                 </div>
                 {participant.areaLaboral && (
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Área laboral:</span>
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm text-panel-texto">Área laboral:</span>
+                    <span className="text-sm font-medium text-white">
                       {participant.areaLaboral}
                     </span>
                   </div>
                 )}
                 {participant.experienciaAnios && (
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Experiencia:</span>
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm text-panel-texto">Experiencia:</span>
+                    <span className="text-sm font-medium text-white">
                       {participant.experienciaAnios} años
                     </span>
                   </div>
@@ -223,23 +223,23 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
             </div>
 
             {/* Información del Curso */}
-            <div className="bg-white border border-gray-200 rounded-lg p-5">
+            <div className="bg-panel-tarjeta border border-panel-linea rounded-lg p-5">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
-                  <Award className="w-4 h-4 text-orange-600" />
+                <div className="w-8 h-8 bg-panel-menta/15 rounded-lg flex items-center justify-center">
+                  <Award className="w-4 h-4 text-panel-menta" />
                 </div>
-                <h3 className="font-semibold text-gray-900">Información del Curso</h3>
+                <h3 className="font-semibold text-white">Información del Curso</h3>
               </div>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Curso inscrito:</span>
-                  <span className="text-sm font-medium text-gray-900">
+                  <span className="text-sm text-panel-texto">Curso inscrito:</span>
+                  <span className="text-sm font-medium text-white">
                     {participant.curso || participant.cursoSeleccionado || "---"}
                   </span>
                 </div>
                 {participant.modalidad && (
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Modalidad:</span>
+                    <span className="text-sm text-panel-texto">Modalidad:</span>
                     <Badge className={getModalidadColor(participant.modalidad)}>
                       {participant.modalidad.charAt(0).toUpperCase() + participant.modalidad.slice(1)}
                     </Badge>
@@ -247,7 +247,7 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
                 )}
                 {participant.nivelConocimiento && (
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Nivel:</span>
+                    <span className="text-sm text-panel-texto">Nivel:</span>
                     <Badge className={getNivelColor(participant.nivelConocimiento)}>
                       {participant.nivelConocimiento.charAt(0).toUpperCase() + participant.nivelConocimiento.slice(1)}
                     </Badge>
@@ -255,8 +255,8 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
                 )}
                 {participant.fechaRegistro && (
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Fecha de registro:</span>
-                    <span className="text-sm font-medium text-gray-900">
+                    <span className="text-sm text-panel-texto">Fecha de registro:</span>
+                    <span className="text-sm font-medium text-white">
                       {participant.fechaRegistro}
                     </span>
                   </div>
@@ -267,21 +267,21 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
 
           {/* Información Adicional */}
           {participant.id && (
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-5">
-              <h3 className="font-semibold text-gray-900 mb-3">Información del Sistema</h3>
+            <div className="bg-white/5 border border-panel-linea rounded-lg p-5">
+              <h3 className="font-semibold text-white mb-3">Información del Sistema</h3>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
                 <div>
-                  <span className="text-gray-600">ID del participante:</span>
-                  <p className="font-medium text-gray-900">#{participant.id}</p>
+                  <span className="text-panel-texto">ID del participante:</span>
+                  <p className="font-medium text-white">#{participant.id}</p>
                 </div>
                 <div>
-                  <span className="text-gray-600">Estado:</span>
-                  <p className="font-medium text-gray-900">{participant.estado || "Activo"}</p>
+                  <span className="text-panel-texto">Estado:</span>
+                  <p className="font-medium text-white">{participant.estado || "Activo"}</p>
                 </div>
                 {participant.fechaRegistro && (
                   <div>
-                    <span className="text-gray-600">Registrado:</span>
-                    <p className="font-medium text-gray-900">{participant.fechaRegistro}</p>
+                    <span className="text-panel-texto">Registrado:</span>
+                    <p className="font-medium text-white">{participant.fechaRegistro}</p>
                   </div>
                 )}
               </div>
@@ -290,11 +290,11 @@ export function ParticipantPreviewDialog({ participant, open, onOpenChange }: Pa
         </div>
 
         {/* Footer Actions */}
-        <div className="flex justify-end gap-3 px-6 py-4 border-t bg-gray-50">
+        <div className="flex justify-end gap-3 px-6 py-4 border-t bg-white/5">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cerrar
           </Button>
-          <Button className="bg-orange-700 hover:bg-orange-800">
+          <Button className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110">
             Editar Participante
           </Button>
         </div>

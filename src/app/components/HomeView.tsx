@@ -336,7 +336,7 @@ export function HomeView({ user, cursos, misInscripciones, onNavigate, onViewAll
         </div>
       </div>
 
-      <div className="bg-gray-50 px-4 sm:px-8">
+      <div className="px-4 sm:px-8">
         <div className="max-w-7xl mx-auto pt-1">
           <LocationSection />
           <NewsSection onViewAll={onViewAllNews} />

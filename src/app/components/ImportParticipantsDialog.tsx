@@ -144,18 +144,18 @@ export function ImportParticipantsDialog({
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FileSpreadsheet className="w-6 h-6 text-orange-600" />
+            <FileSpreadsheet className="w-6 h-6 text-panel-menta" />
             Importar Participantes desde Excel
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6 py-4">
           {/* Instrucciones */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <h4 className="font-semibold text-blue-900 mb-2">
+          <div className="bg-blue-400/10 border border-blue-400/40 rounded-lg p-4">
+            <h4 className="font-semibold text-blue-200 mb-2">
               Instrucciones de importación:
             </h4>
-            <ul className="text-sm text-blue-800 space-y-1 list-disc list-inside">
+            <ul className="text-sm text-blue-200 space-y-1 list-disc list-inside">
               <li>El archivo debe ser formato Excel (.xlsx, .xls) o CSV (.csv)</li>
               <li>Debe contener las siguientes columnas: Nombre, Documento, Empresa, Cargo, Teléfono, Email, Curso</li>
               <li>La primera fila debe contener los encabezados</li>
@@ -168,7 +168,7 @@ export function ImportParticipantsDialog({
             <Button
               variant="outline"
               onClick={downloadTemplate}
-              className="border-green-300 text-green-700 hover:bg-green-50"
+              className="border-green-400/40 text-green-300 hover:bg-green-400/10"
             >
               <Download className="w-4 h-4 mr-2" />
               Descargar Plantilla de Excel
@@ -176,7 +176,7 @@ export function ImportParticipantsDialog({
           </div>
 
           {/* Área de carga de archivo */}
-          <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-orange-400 transition-colors">
+          <div className="border-2 border-dashed border-panel-linea rounded-lg p-8 text-center hover:border-panel-menta/50 transition-colors">
             <input
               type="file"
               id="file-upload"
@@ -189,14 +189,14 @@ export function ImportParticipantsDialog({
               htmlFor="file-upload"
               className="cursor-pointer flex flex-col items-center gap-3"
             >
-              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center">
-                <Upload className="w-8 h-8 text-orange-600" />
+              <div className="w-16 h-16 bg-panel-menta/15 rounded-full flex items-center justify-center">
+                <Upload className="w-8 h-8 text-panel-menta" />
               </div>
               
               {file ? (
                 <div className="space-y-2">
-                  <p className="font-semibold text-gray-900">{file.name}</p>
-                  <p className="text-sm text-gray-500">
+                  <p className="font-semibold text-white">{file.name}</p>
+                  <p className="text-sm text-panel-texto">
                     {(file.size / 1024).toFixed(2)} KB
                   </p>
                   <Button
@@ -213,13 +213,13 @@ export function ImportParticipantsDialog({
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <p className="font-semibold text-gray-900">
+                  <p className="font-semibold text-white">
                     Haz clic para seleccionar un archivo
                   </p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-panel-texto">
                     o arrastra y suelta aquí
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-panel-texto">
                     Formatos soportados: .xlsx, .xls, .csv
                   </p>
                 </div>
@@ -229,25 +229,25 @@ export function ImportParticipantsDialog({
 
           {/* Resultados de importación */}
           {importResults && (
-            <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+            <div className="bg-green-400/10 border border-green-400/40 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-6 h-6 text-green-300 flex-shrink-0 mt-0.5" />
                 <div className="flex-1">
-                  <h4 className="font-semibold text-green-900 mb-2">
+                  <h4 className="font-semibold text-green-200 mb-2">
                     Importación completada
                   </h4>
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <p className="text-green-700 font-semibold">Total</p>
-                      <p className="text-2xl font-bold text-green-900">{importResults.total}</p>
+                      <p className="text-green-300 font-semibold">Total</p>
+                      <p className="text-2xl font-bold text-green-200">{importResults.total}</p>
                     </div>
                     <div>
-                      <p className="text-green-700 font-semibold">Exitosos</p>
-                      <p className="text-2xl font-bold text-green-600">{importResults.success}</p>
+                      <p className="text-green-300 font-semibold">Exitosos</p>
+                      <p className="text-2xl font-bold text-green-300">{importResults.success}</p>
                     </div>
                     <div>
-                      <p className="text-green-700 font-semibold">Fallidos</p>
-                      <p className="text-2xl font-bold text-red-600">{importResults.failed}</p>
+                      <p className="text-green-300 font-semibold">Fallidos</p>
+                      <p className="text-2xl font-bold text-red-300">{importResults.failed}</p>
                     </div>
                   </div>
                 </div>
@@ -257,8 +257,8 @@ export function ImportParticipantsDialog({
 
           {/* Estado de procesamiento */}
           {isProcessing && (
-            <div className="flex items-center justify-center gap-3 text-orange-600">
-              <div className="animate-spin w-5 h-5 border-2 border-orange-600 border-t-transparent rounded-full" />
+            <div className="flex items-center justify-center gap-3 text-panel-menta">
+              <div className="animate-spin w-5 h-5 border-2 border-panel-menta/50 border-t-transparent rounded-full" />
               <span className="font-semibold">Procesando archivo...</span>
             </div>
           )}
@@ -276,7 +276,7 @@ export function ImportParticipantsDialog({
             <Button
               onClick={handleImport}
               disabled={!file || isProcessing}
-              className="bg-orange-700 hover:bg-orange-800"
+              className="bg-gradient-to-r from-panel-menta to-panel-cian text-panel-tinta hover:brightness-110"
             >
               <Upload className="w-4 h-4 mr-2" />
               Importar Participantes

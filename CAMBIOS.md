@@ -34,7 +34,7 @@ Cambios que salen de los requisitos, el script de base de datos y el plan de pru
 - **Pruebas** con Vitest (21 pruebas) e **integración continua** con GitHub Actions.
 - Documentación: README, flujo de ramas (CONTRIBUTING.md), `.env.example` y cambios sugeridos al backend
   (`docs/backend`).
-- Usuarios de demostración iguales a los del backend: Maria Perez, Carlos Ortega y Laura Mendoza.
+- Usuarios de demostración iguales a los del backend: Maria Perez, Carlos Ortega y Elkin Caicedo Martelo.
 
 ## v1.1.0 · Revisión del prototipo en Figma
 

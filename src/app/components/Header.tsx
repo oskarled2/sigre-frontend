@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { ChevronDown, User, LogOut, Settings } from "lucide-react";
-import { Button } from "./ui/button";
+import { useState, type FormEvent } from "react";
+import { ChevronDown, LogOut, Menu, Search, Settings, User } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,22 +9,25 @@ import {
 } from "./ui/dropdown-menu";
 import { UserProfileDialog } from "./UserProfileDialog";
 import { SettingsDialog } from "./SettingsDialog";
-import { Badge } from "./ui/badge";
 import logoECM from "figma:asset/7c493e705c8937b276f08841602854180eaa99e0.png";
-import { ROLE_LABEL, type SessionUser } from "../lib/roles";
+import type { SessionUser } from "../lib/roles";
 
 interface HeaderProps {
   onLogout?: () => void;
   user: SessionUser;
+  menuAbierto: boolean;
+  onAlternarMenu: () => void;
+  onBuscar: (texto: string) => void;
 }
 
-const ROLE_BADGE: Record<SessionUser["role"], string> = {
-  participante: "border-orange-700 text-orange-700",
-  instructor: "border-blue-700 text-blue-700",
-  administrador: "border-gray-800 text-gray-800",
+const TITULO_PANEL: Record<SessionUser["role"], string> = {
+  participante: "Panel del participante",
+  instructor: "Panel del instructor",
+  administrador: "Panel de administración",
 };
 
-export function Header({ onLogout, user }: HeaderProps) {
+export function Header({ onLogout, user, menuAbierto, onAlternarMenu, onBuscar }: HeaderProps) {
+  const [busqueda, setBusqueda] = useState("");
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
@@ -35,40 +37,57 @@ export function Header({ onLogout, user }: HeaderProps) {
     }
   };
 
+  const handleBuscar = (e: FormEvent) => {
+    e.preventDefault();
+    onBuscar(busqueda.trim());
+    setBusqueda("");
+  };
+
   return (
-    <header className="bg-white/95 backdrop-blur-sm border-b border-gray-200 px-4 sm:px-6 py-3 shadow-sm">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-3">
-            <img 
-              src={logoECM} 
-              alt="ECM Training Center" 
-              className="w-12 h-12 object-contain"
-            />
-            <div className="flex flex-col">
-              <span className="font-semibold text-gray-800">
-                SIGRE <span className="font-normal text-gray-600 hidden sm:inline">· ECM Training Center</span>
-              </span>
-              <span className="text-xs text-gray-600 hidden sm:block">Sistema de Registro para Eventos de Capacitación</span>
-            </div>
-          </div>
-        </div>
-        
-        <div className="flex items-center">
+    <header className="bg-panel-tarjeta text-white px-4 sm:px-6 py-4">
+      <div className="flex items-center gap-x-4 gap-y-3 flex-wrap">
+        <button
+          type="button"
+          onClick={onAlternarMenu}
+          aria-label={menuAbierto ? "Contraer menú" : "Abrir menú"}
+          aria-expanded={menuAbierto}
+          className="p-2 rounded hover:bg-white/10"
+        >
+          <Menu className="w-6 h-6" />
+        </button>
+        <img src={logoECM} alt="ECM Training Center" className="w-12 h-12 object-contain" />
+        <span className="text-3xl sm:text-4xl font-extralight tracking-wider">SIGRE</span>
+
+        <form
+          role="search"
+          onSubmit={handleBuscar}
+          className="relative order-last w-full md:order-none md:w-72 md:ml-8"
+        >
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" />
+          <input
+            type="search"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            aria-label="Buscar cursos"
+            placeholder="Buscar cursos…"
+            className="w-full rounded-full border-2 border-panel-linea bg-transparent py-2 pl-11 pr-4 text-sm placeholder:text-panel-texto focus:outline-none focus:border-panel-menta"
+          />
+        </form>
+
+        <div className="flex items-center gap-4 ml-auto">
+          <span className="hidden lg:inline text-xl font-light uppercase tracking-wide">{TITULO_PANEL[user.role]}</span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center space-x-2 hover:bg-gray-100/80">
-                <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-600 rounded-full flex items-center justify-center">
-                  <User className="w-4 h-4 text-white" />
-                </div>
-                <div className="hidden sm:flex flex-col items-start">
-                  <span className="font-medium max-w-[180px] truncate">{user.nombre}</span>
-                  <Badge variant="outline" className={`text-xs ${ROLE_BADGE[user.role]}`}>
-                    {ROLE_LABEL[user.role]}
-                  </Badge>
-                </div>
+              <button
+                type="button"
+                aria-label={`Cuenta de ${user.nombre}`}
+                className="flex items-center gap-1 rounded-full p-1 hover:bg-white/10"
+              >
+                <span className="w-9 h-9 bg-gradient-to-br from-panel-cian to-panel-menta rounded-full flex items-center justify-center">
+                  <User className="w-5 h-5 text-panel-tinta" />
+                </span>
                 <ChevronDown className="w-4 h-4" />
-              </Button>
+              </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuItem onClick={() => setIsProfileOpen(true)}>

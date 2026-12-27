@@ -79,6 +79,14 @@
 }
 
 @theme inline {
+  /* Panel de SIGRE */
+  --color-panel-fondo: #385a64;
+  --color-panel-tarjeta: #2c434d;
+  --color-panel-linea: #47707e;
+  --color-panel-tinta: #1d3039;
+  --color-panel-texto: #c3d5dc;
+  --color-panel-cian: #00b4c5;
+  --color-panel-menta: #00f5ae;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

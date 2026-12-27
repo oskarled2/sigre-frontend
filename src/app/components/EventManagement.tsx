@@ -15,6 +15,8 @@ interface EventManagementProps {
   user: SessionUser;
   cursos: CursoEvento[];
   misInscripciones: Inscripcion[];
+  /** Texto que llega desde el buscador del encabezado. */
+  busquedaInicial?: string;
   onCrearCurso: (datos: CursoEventoRequest) => Promise<boolean>;
   onInscribirse: (idCurso: number) => Promise<void>;
   onCancelarInscripcion: (idInscripcion: number) => Promise<void>;
@@ -24,11 +26,12 @@ export function EventManagement({
   user,
   cursos,
   misInscripciones,
+  busquedaInicial = "",
   onCrearCurso,
   onInscribirse,
   onCancelarInscripcion,
 }: EventManagementProps) {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(busquedaInicial);
   const [currentPage, setCurrentPage] = useState(1);
   const [isNewEventOpen, setIsNewEventOpen] = useState(false);
 

@@ -21,6 +21,9 @@ export default function App() {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [activeNavItem, setActiveNavItem] = useState<NavId>("inicio");
   const [showAllNews, setShowAllNews] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState(() => window.innerWidth >= 1024);
+  // "vez" cambia en cada búsqueda para que la pantalla de cursos la aplique aunque ya esté abierta.
+  const [busqueda, setBusqueda] = useState({ texto: "", vez: 0 });
 
   // Estado compartido: así un curso creado o una inscripción se ven en todas las pantallas.
   const [cursos, setCursos] = useState<CursoEvento[]>([]);
@@ -65,6 +68,13 @@ export default function App() {
   const handleNavigate = (id: NavId) => {
     setShowAllNews(false);
     setActiveNavItem(id);
+    setBusqueda((b) => ({ texto: "", vez: b.vez }));
+    if (window.innerWidth < 1024) setMenuAbierto(false);
+  };
+
+  const handleBuscar = (texto: string) => {
+    handleNavigate("eventos");
+    setBusqueda((b) => ({ texto, vez: b.vez + 1 }));
   };
 
   const handleCrearCurso = async (datos: CursoEventoRequest): Promise<boolean> => {
@@ -115,6 +125,8 @@ export default function App() {
   // Si por algún motivo la pestaña activa no corresponde al rol, se vuelve a Inicio.
   const current: NavId = canAccess(user.role, activeNavItem) ? activeNavItem : "inicio";
 
+  const enPanel = current === "inicio" && !showAllNews;
+
   const renderContent = () => {
     if (showAllNews) {
       return <AllNewsView onBack={() => setShowAllNews(false)} />;
@@ -124,6 +136,8 @@ export default function App() {
       case "eventos":
         return (
           <EventManagement
+            key={busqueda.vez}
+            busquedaInicial={busqueda.texto}
             user={user}
             cursos={cursos}
             misInscripciones={misInscripciones}
@@ -155,16 +169,23 @@ export default function App() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-gray-50 bg-cover bg-center bg-no-repeat relative"
-      style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1745448797900-35d08e85e9db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwc2FmZXR5JTIwYmFja2dyb3VuZHxlbnwxfHx8fDE3NTk4NzQ5NDR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral')`,
-      }}
-    >
-      <div className="relative z-10">
-        <Header onLogout={handleLogout} user={user} />
-        <Navigation role={user.role} activeItem={current} onItemClick={handleNavigate} />
-        <main className="bg-white/95 backdrop-blur-sm min-h-[calc(100vh-120px)] shadow-lg">
+    <div className="min-h-screen flex flex-col bg-panel-tarjeta">
+      <Header
+        onLogout={handleLogout}
+        user={user}
+        menuAbierto={menuAbierto}
+        onAlternarMenu={() => setMenuAbierto((v) => !v)}
+        onBuscar={handleBuscar}
+      />
+      <div className="flex flex-1">
+        <Navigation
+          user={user}
+          activeItem={current}
+          abierto={menuAbierto}
+          onItemClick={handleNavigate}
+          onCerrar={() => setMenuAbierto(false)}
+        />
+        <main className={`flex-1 min-w-0 ${enPanel ? "bg-panel-fondo" : "bg-gray-50"}`}>
           {!usaBackend && (
             <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-900">
               Modo demostración: los datos son de prueba y se reinician al recargar la página.
@@ -179,7 +200,7 @@ export default function App() {
             </div>
           )}
           {cargando && cursos.length === 0 ? (
-            <p className="p-10 text-center text-gray-700">Cargando información…</p>
+            <p className={`p-10 text-center ${enPanel ? "text-white" : "text-gray-700"}`}>Cargando información…</p>
           ) : (
             renderContent()
           )}

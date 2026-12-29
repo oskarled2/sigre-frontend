@@ -37,3 +37,12 @@ funcionan en el modo demostración. Las tablas ya están en el script `script_db
 | `POST /api/asistencias` | `{ codigoQr: "SIGRE-INS-{idInscripcion}-{idUsuario}" }` | `Inscripcion` con `asistencia`; 409 si ya estaba o el curso no está en curso | RF-03 |
 | `POST /api/inscripciones/{id}/evaluacion` | `{ notaTeorica, notaPractica }` (0 a 10) | `Inscripcion` con notas y `certificado` si la definitiva es 7 o más; 422 sin asistencia | `evaluaciones_certificados` |
 | `GET /api/certificados/{numero}/verificacion` | | `{ certificado, integro, vigente }`; 404 si no existe | Hash SHA-256 de `contenidoFirmado` en `models/reglas.ts` |
+
+## 4. Endpoints de clases virtuales
+
+| Método y ruta | Cuerpo | Respuesta | Regla |
+|---|---|---|---|
+| `GET /api/cursos/{id}/clases` | | `ClaseVirtual[]` | 403 si no es inscrito activo, instructor del curso o administrador |
+| `POST /api/cursos/{id}/clases` | `ClaseVirtualRequest` | `ClaseVirtual` | 400 si no cumple `errorClase` de `models/clase.ts` |
+| `PUT /api/clases/{id}` | `ClaseVirtualRequest` | `ClaseVirtual` | Solo el instructor del curso o el administrador |
+| `DELETE /api/clases/{id}` | | 204 | Solo el instructor del curso o el administrador |

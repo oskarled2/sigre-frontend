@@ -96,6 +96,8 @@ a la API real sin tocar la interfaz.
 | GET | `/api/cursos/{id}/inscripciones` | Detalle del curso y Mis participantes (instructor) |
 | GET | `/api/usuarios/{id}/inscripciones` | Mis inscripciones (participante) |
 | PATCH | `/api/inscripciones/{id}/cancelar` | Cancelar inscripción (participante) |
+| GET, POST | `/api/cursos/{id}/clases` | Clases virtuales |
+| PUT, DELETE | `/api/clases/{id}` | Clases virtuales (instructor y administrador) |
 
 ### Qué está conectado y qué sigue siendo de ejemplo
 
@@ -107,6 +109,7 @@ a la API real sin tocar la interfaz.
 | Directorio de participantes e instructores | Datos de ejemplo: falta módulo de usuarios |
 | ARL, asistencia con QR, notas y certificados | Conectado (backend v1.1.0) |
 | Verificación pública de certificados | Conectado (backend v1.1.0) |
+| Clases virtuales | Solo en el modo demostración: faltan endpoints (ver `docs/backend/`) |
 | Diseñador de certificados y reportes del administrador | Datos de ejemplo: faltan endpoints |
 
 ## Flujo de trabajo con Git

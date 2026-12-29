@@ -3,6 +3,7 @@ import { Header } from "./components/Header";
 import { Navigation } from "./components/Navigation";
 import { EventManagement } from "./components/EventManagement";
 import { CertificateManagementNew } from "./components/CertificateManagementNew";
+import { ClasesVirtuales } from "./components/ClasesVirtuales";
 import { MisCertificados } from "./components/MisCertificados";
 import { ParticipantManagement } from "./components/ParticipantManagement";
 import { InstructorManagement } from "./components/InstructorManagement";
@@ -142,6 +143,15 @@ export default function App() {
             onCrearCurso={handleCrearCurso}
             onInscribirse={handleInscribirse}
             onCancelarInscripcion={handleCancelarInscripcion}
+          />
+        );
+      case "clases":
+        return (
+          <ClasesVirtuales
+            user={user}
+            cursos={cursos}
+            misInscripciones={misInscripciones}
+            onVerCursos={() => handleNavigate("eventos")}
           />
         );
       case "participantes":

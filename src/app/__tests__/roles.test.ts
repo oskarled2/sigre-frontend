@@ -4,7 +4,7 @@ import { can, canAccess, navItemsFor } from "../lib/roles";
 describe("permisos por rol", () => {
   it("el participante no ve participantes, instructores ni reportes", () => {
     const ids = navItemsFor("participante").map((i) => i.id);
-    expect(ids).toEqual(["inicio", "eventos", "certificados"]);
+    expect(ids).toEqual(["inicio", "eventos", "clases", "certificados"]);
     expect(canAccess("participante", "reportes")).toBe(false);
   });
 
@@ -18,5 +18,11 @@ describe("permisos por rol", () => {
   it("solo el participante se inscribe", () => {
     expect(can.inscribirse("participante")).toBe(true);
     expect(can.inscribirse("administrador")).toBe(false);
+  });
+
+  it("el participante no programa clases virtuales", () => {
+    expect(can.gestionarClases("participante")).toBe(false);
+    expect(can.gestionarClases("instructor")).toBe(true);
+    expect(can.gestionarClases("administrador")).toBe(true);
   });
 });

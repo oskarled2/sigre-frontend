@@ -37,6 +37,7 @@ export const ROLE_LABEL: Record<UserRole, string> = {
 export type NavId =
   | "inicio"
   | "eventos"
+  | "clases"
   | "participantes"
   | "instructores"
   | "certificados"
@@ -51,17 +52,20 @@ const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
   participante: [
     { id: "inicio", label: "INICIO" },
     { id: "eventos", label: "CURSOS" },
+    { id: "clases", label: "CLASES VIRTUALES" },
     { id: "certificados", label: "MIS CERTIFICADOS" },
   ],
   instructor: [
     { id: "inicio", label: "INICIO" },
     { id: "eventos", label: "MIS CURSOS" },
+    { id: "clases", label: "CLASES VIRTUALES" },
     { id: "participantes", label: "MIS PARTICIPANTES" },
     { id: "certificados", label: "CERTIFICADOS" },
   ],
   administrador: [
     { id: "inicio", label: "INICIO" },
     { id: "eventos", label: "CURSOS" },
+    { id: "clases", label: "CLASES VIRTUALES" },
     { id: "participantes", label: "PARTICIPANTES" },
     { id: "instructores", label: "INSTRUCTORES" },
     { id: "certificados", label: "CERTIFICADOS" },
@@ -83,6 +87,8 @@ export const can = {
   verBorradores: (role: UserRole) => role === "administrador",
   inscribirse: (role: UserRole) => role === "participante",
   gestionarParticipantes: (role: UserRole) => role === "administrador",
+  /** El instructor solo en sus cursos; el administrador en todos. */
+  gestionarClases: (role: UserRole) => role !== "participante",
   emitirCertificados: (role: UserRole) => role !== "participante",
 };
 

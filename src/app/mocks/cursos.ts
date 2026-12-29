@@ -27,7 +27,7 @@ export const cursosDemo: CursoBase[] = [
     fechaFin: dia(2, "17:00"),
     lugar: "Aula 301 - Sede Principal",
     ciudad: "Cartagena",
-    modalidad: "presencial",
+    modalidad: "hibrido",
     cupoMaximo: 15,
     estado: "EN_CURSO",
     idInstructor: 1,

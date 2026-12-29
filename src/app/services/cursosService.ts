@@ -21,6 +21,7 @@ import {
   type AfiliacionARL,
   type ResultadoVerificacion,
 } from "../models/reglas";
+import { errorClase, type ClaseVirtual, type ClaseVirtualRequest } from "../models/clase";
 import { todayISO } from "../lib/dates";
 import {
   afiliacionesDemo,
@@ -30,6 +31,7 @@ import {
   inscripcionesDemo,
   instructoresDemo,
 } from "../mocks/cursos";
+import { clasesDemo } from "../mocks/clases";
 
 export interface InstructorOpcion {
   id: number;
@@ -53,6 +55,11 @@ export interface CursosService {
   calificar(idInscripcion: number, notaTeorica: number, notaPractica: number): Promise<Inscripcion>;
   /** Consulta pública: cualquier empresa puede comprobar un certificado con su número. */
   verificarCertificado(numero: string): Promise<ResultadoVerificacion>;
+
+  clasesDeCurso(idCurso: number): Promise<ClaseVirtual[]>;
+  /** Crea la clase o, si se indica idClase, la actualiza. */
+  guardarClase(datos: ClaseVirtualRequest, idClase?: number): Promise<ClaseVirtual>;
+  eliminarClase(idClase: number): Promise<void>;
 }
 
 // ---------------------------------------------------------------- API real
@@ -106,6 +113,16 @@ export const httpCursosService: CursosService = {
 
   verificarCertificado: (numero) =>
     apiFetch<ResultadoVerificacion>(`/api/certificados/${encodeURIComponent(numero.trim())}/verificacion`),
+
+  clasesDeCurso: (idCurso) => apiFetch<ClaseVirtual[]>(`/api/cursos/${idCurso}/clases`),
+
+  guardarClase: (datos, idClase) =>
+    apiFetch<ClaseVirtual>(idClase ? `/api/clases/${idClase}` : `/api/cursos/${datos.idCurso}/clases`, {
+      method: idClase ? "PUT" : "POST",
+      body: JSON.stringify(datos),
+    }),
+
+  eliminarClase: (idClase) => apiFetch<void>(`/api/clases/${idClase}`, { method: "DELETE" }),
 };
 
 // ---------------------------------------------------------- Modo demostración
@@ -113,6 +130,8 @@ export const httpCursosService: CursosService = {
 export function crearServicioDemo(): CursosService {
   let cursos = cursosDemo.map((c) => ({ ...c }));
   let inscripciones = inscripcionesDemo();
+  let clases = clasesDemo();
+  let siguienteClase = clases.length + 1;
   let siguienteCurso = Math.max(...cursos.map((c) => c.id)) + 1;
   let siguienteInscripcion = inscripciones.length + 1;
   let siguienteCertificado = 891; // el script SQL de ejemplo llega hasta el 000892
@@ -297,6 +316,26 @@ export function crearServicioDemo(): CursosService {
         integro: await verificarIntegridad(certificado),
         vigente: certificado.fechaVencimiento >= todayISO(),
       };
+    },
+
+    async clasesDeCurso(idCurso) {
+      return copia(clases.filter((c) => c.idCurso === idCurso));
+    },
+
+    async guardarClase(datos, idClase) {
+      const curso = cursos.find((c) => c.id === datos.idCurso);
+      if (!curso) throw new ApiError("No existe el curso indicado", 404);
+      if (idClase && !clases.some((c) => c.id === idClase)) throw new ApiError("No existe la clase indicada", 404);
+      const error = errorClase(datos, conAforo(curso));
+      if (error) throw new ApiError(error, 400);
+      const clase = copia({ ...datos, id: idClase ?? siguienteClase++ });
+      clases = [...clases.filter((c) => c.id !== clase.id), clase];
+      return copia(clase);
+    },
+
+    async eliminarClase(idClase) {
+      if (!clases.some((c) => c.id === idClase)) throw new ApiError("No existe la clase indicada", 404);
+      clases = clases.filter((c) => c.id !== idClase);
     },
   };
 }

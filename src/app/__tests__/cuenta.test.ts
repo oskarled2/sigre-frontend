@@ -22,6 +22,7 @@ describe("formulario de cuentas", () => {
     expect(errorCuenta({ ...persona, arl: { ...arl, fin: "2025-01-01" } }, "ASISTENTE", false)).toContain("terminar");
     expect(errorCuenta(persona, "ASISTENTE", true)).toContain("no se puede borrar");
     expect(cuentaParaEnviar(persona, "ASISTENTE")).not.toHaveProperty("arl");
+    expect(cuentaParaEnviar({ ...persona, correo: " ana@x.co " }, "ASISTENTE").correo).toBe("ana@x.co");
     expect(cuentaParaEnviar({ ...persona, arl }, "ASISTENTE")).toMatchObject({ rol: "ASISTENTE", arl });
   });
 
@@ -61,7 +62,13 @@ describe("servicio de cuentas", () => {
     const instructor = (id: number, vencimiento: string): Partial<Cuenta> => ({
       idInstructor: id, nombre: "Ana", apellido: `${id}`, licencia: { especialidad: "ALTURAS", numero: "1", vencimiento },
     });
-    responder({ elementos: [instructor(7, "2999-01-01"), instructor(8, "2020-01-01")] });
-    expect(await httpCursosService.listarInstructores()).toEqual([{ id: 7, nombre: "Ana 7" }]);
+    const paginas = [[instructor(7, "2999-01-01"), instructor(8, "2020-01-01")], [instructor(9, "2999-01-01")]];
+    const fetch = vi.fn(async (url: string) => {
+      const pagina = Number(new URL(url, "http://x").searchParams.get("pagina"));
+      return new Response(JSON.stringify({ elementos: paginas[pagina], totalPaginas: 2 }));
+    });
+    vi.stubGlobal("fetch", fetch);
+    expect((await httpCursosService.listarInstructores()).map((i) => i.id)).toEqual([7, 9]);
+    expect(fetch.mock.calls.every(([url]) => url.includes("activo=true"))).toBe(true);
   });
 });

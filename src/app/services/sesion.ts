@@ -37,9 +37,14 @@ export async function iniciarSesion(correo: string, clave: string): Promise<Sess
 
 /** Cambia la contraseña propia. El servidor cierra las demás sesiones y entrega una nueva para esta. */
 export async function cambiarClave(actual: string, nueva: string): Promise<SessionUser> {
-  return abrir(
-    await apiFetch<SesionResponse>("/api/auth/clave", { method: "POST", body: JSON.stringify({ actual, nueva }) }),
-  );
+  const sesion = sessionStorage.getItem(CLAVE);
+  const respuesta = await apiFetch<SesionResponse>("/api/auth/clave", {
+    method: "POST",
+    body: JSON.stringify({ actual, nueva }),
+  });
+  // Si salió mientras se guardaba, la contraseña ya cambió pero no se le vuelve a abrir la sesión
+  if (sessionStorage.getItem(CLAVE) !== sesion) throw new ApiError("Ya habías salido de la sesión", 401);
+  return abrir(respuesta);
 }
 
 function abrir(r: SesionResponse): SessionUser {

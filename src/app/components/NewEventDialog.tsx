@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AFORO_MAXIMO_PISTA } from "../models/reglas";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
@@ -47,6 +47,7 @@ function Campo({ id, label, error, children }: { id: string; label: string; erro
 
 export function NewEventDialog({ open, onOpenChange, onCrear, fechaInicial = "" }: NewEventDialogProps) {
   const [instructores, setInstructores] = useState<InstructorOpcion[]>([]);
+  const [errorInstructores, setErrorInstructores] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
   const {
     register,
@@ -59,9 +60,23 @@ export function NewEventDialog({ open, onOpenChange, onCrear, fechaInicial = "" 
     defaultValues: { fechaInicio: fechaInicial, horaInicio: "08:00", fechaFin: fechaInicial, horaFin: "17:00" },
   });
 
+  const cargarInstructores = useCallback(() => {
+    setErrorInstructores(null);
+    cursosService.listarInstructores().then(
+      (lista) => {
+        setInstructores(lista);
+        if (lista.length === 0) setErrorInstructores("No hay instructores activos con licencia vigente.");
+      },
+      (e) => {
+        setInstructores([]);
+        setErrorInstructores(e instanceof Error ? e.message : "No se pudo cargar la lista de instructores.");
+      },
+    );
+  }, []);
+
   useEffect(() => {
-    if (open) cursosService.listarInstructores().then(setInstructores).catch(() => setInstructores([]));
-  }, [open]);
+    if (open) cargarInstructores();
+  }, [open, cargarInstructores]);
 
   const onSubmit = async (data: CursoFormData) => {
     setGuardando(true);
@@ -199,6 +214,14 @@ export function NewEventDialog({ open, onOpenChange, onCrear, fechaInicial = "" 
               </SelectContent>
             </Select>
             <input type="hidden" {...register("idInstructor", { required: requerido })} />
+            {errorInstructores && (
+              <p role="alert" className="text-xs text-red-300">
+                {errorInstructores}{" "}
+                <button type="button" className="font-semibold underline" onClick={cargarInstructores}>
+                  Volver a intentar
+                </button>
+              </p>
+            )}
           </Campo>
 
           <div className="flex justify-end gap-3 pt-4 border-t">

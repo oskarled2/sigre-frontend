@@ -72,7 +72,9 @@ export function GestionCuentas({ rol }: { rol: RolCuenta }) {
       setDatos(pagina);
       setError(null);
     } catch (e) {
-      if (carga === ultimaCarga.current) setError(mensaje(e));
+      if (carga !== ultimaCarga.current) return;
+      setDatos(null); // no dejar a la vista resultados de otra búsqueda
+      setError(mensaje(e));
     }
   }, [rol, filtro]);
 
@@ -314,9 +316,10 @@ export function GestionCuentas({ rol }: { rol: RolCuenta }) {
         )}
       </Dialog>
 
-      <Dialog open={!!entrega} onOpenChange={(abierto) => !abierto && setEntrega(null)}>
+      {/* Solo se cierra con su botón (sin la X ni Escape): la contraseña no se puede recuperar después */}
+      <Dialog open={!!entrega}>
         {entrega && (
-          <DialogContent className="sm:max-w-md" onInteractOutside={(e) => e.preventDefault()}>
+          <DialogContent className="sm:max-w-md [&>button]:hidden">
             <DialogHeader>
               <DialogTitle>Contraseña temporal</DialogTitle>
               <DialogDescription>

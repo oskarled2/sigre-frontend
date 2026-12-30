@@ -32,7 +32,7 @@ import {
   instructoresDemo,
 } from "../mocks/cursos";
 import { clasesDemo } from "../mocks/clases";
-import { nombreCompleto } from "../models/cuenta";
+import { nombreCompleto, type Cuenta } from "../models/cuenta";
 import { cuentasService } from "./cuentasService";
 
 export interface InstructorOpcion {
@@ -86,8 +86,14 @@ export const httpCursosService: CursosService = {
 
   // Solo los que el servidor acepta en un curso: cuenta activa y licencia vigente.
   listarInstructores: async () => {
-    const { elementos } = await cuentasService.buscar({ rol: "INSTRUCTOR", activo: true, tamano: 100 });
-    return elementos
+    const cuentas: Cuenta[] = [];
+    let totalPaginas = 1;
+    for (let pagina = 0; pagina < totalPaginas; pagina++) {
+      const r = await cuentasService.buscar({ rol: "INSTRUCTOR", activo: true, pagina, tamano: 100 });
+      cuentas.push(...r.elementos);
+      totalPaginas = r.totalPaginas;
+    }
+    return cuentas
       .filter((c) => c.idInstructor !== null && c.licencia !== null && c.licencia.vencimiento >= todayISO())
       .map((c) => ({ id: c.idInstructor!, nombre: nombreCompleto(c) }));
   },

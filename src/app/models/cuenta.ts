@@ -105,6 +105,7 @@ export function cuentaParaEnviar(f: FormularioCuenta, rol: RolCuenta): CuentaReq
   const { licencia, arl, ...persona } = f;
   return {
     ...persona,
+    correo: persona.correo.trim(),
     rol,
     ...(rol === "INSTRUCTOR" && { licencia }),
     ...(rol === "ASISTENTE" && !arlVacia(arl) && { arl }),

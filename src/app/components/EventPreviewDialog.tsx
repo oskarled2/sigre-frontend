@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { Calendar, MapPin, Users, Clock, GraduationCap, CheckCircle2, UserPlus, XCircle } from "lucide-react";
+import { Calendar, MapPin, Users, Clock, GraduationCap, CheckCircle2, ClipboardList, UserPlus, XCircle } from "lucide-react";
 import {
   ESTADO_CURSO_COLOR,
   ESTADO_CURSO_LABEL,
@@ -15,6 +15,7 @@ import {
   type Inscripcion,
 } from "../models/curso";
 import { cursosService } from "../services/cursosService";
+import { FichaDialog } from "./FichaDialog";
 import { formatDateLong, formatDateShort } from "../lib/dates";
 import { can, type UserRole } from "../lib/roles";
 
@@ -23,6 +24,8 @@ interface EventPreviewDialogProps {
   role: UserRole;
   /** Inscripción activa del participante en este curso, si existe. */
   inscripcion?: Inscripcion;
+  /** Inscripción cancelada, para consultar la ficha o retirar los datos de salud. */
+  cancelada?: Inscripcion;
   onInscribirse: (idCurso: number) => Promise<void>;
   onCancelarInscripcion: (idInscripcion: number) => Promise<void>;
   open: boolean;
@@ -56,6 +59,7 @@ export function EventPreviewDialog({
   curso,
   role,
   inscripcion,
+  cancelada,
   onInscribirse,
   onCancelarInscripcion,
   open,
@@ -65,6 +69,8 @@ export function EventPreviewDialog({
   const [asistentes, setAsistentes] = useState<Inscripcion[] | null>(null);
   const [errorAsistentes, setErrorAsistentes] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const [fichaDe, setFichaDe] = useState<Inscripcion | null>(null);
+  const conFicha = inscripcion ?? cancelada;
 
   // El instructor y el administrador ven quiénes están inscritos (GET /api/cursos/{id}/inscripciones).
   useEffect(() => {
@@ -173,7 +179,19 @@ export function EventPreviewDialog({
                         <span className="font-medium text-white">{a.nombreUsuario}</span>{" "}
                         <span className="text-panel-texto">· {a.correoUsuario}</span>
                       </span>
-                      <span className="text-white">{ESTADO_INSCRIPCION_LABEL[a.estado]}</span>
+                      <span className="flex items-center gap-3 text-white">
+                        {ESTADO_INSCRIPCION_LABEL[a.estado]}
+                        {can.verFichas(role) && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            aria-label={`Ver la ficha de ${a.nombreUsuario}`}
+                            onClick={() => setFichaDe(a)}
+                          >
+                            <ClipboardList className="w-4 h-4" /> Ficha
+                          </Button>
+                        )}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -186,6 +204,11 @@ export function EventPreviewDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cerrar
           </Button>
+          {can.inscribirse(role) && conFicha && (
+            <Button variant="outline" onClick={() => setFichaDe(conFicha)}>
+              <ClipboardList className="w-4 h-4" /> Mi ficha
+            </Button>
+          )}
           {can.inscribirse(role) &&
             (inscripcion ? (
               <>
@@ -212,6 +235,8 @@ export function EventPreviewDialog({
               </Button>
             ))}
         </div>
+
+        {fichaDe && <FichaDialog inscripcion={fichaDe} role={role} onCerrar={() => setFichaDe(null)} />}
       </DialogContent>
     </Dialog>
   );

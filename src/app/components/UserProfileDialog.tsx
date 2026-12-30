@@ -12,6 +12,7 @@ import {
   IdCard, Building, BookOpen
 } from "lucide-react";
 import type { SessionUser } from "../lib/roles";
+import { usaBackend } from "../services/http";
 
 interface UserProfileDialogProps {
   user: SessionUser;
@@ -120,6 +121,11 @@ export function UserProfileDialog({ user, open, onOpenChange }: UserProfileDialo
             Administra tu información personal y profesional
           </DialogDescription>
         </DialogHeader>
+        {usaBackend && (
+          <p className="text-sm text-amber-200">
+            Solo tu nombre y tu correo son reales. El resto del perfil es de ejemplo y no se guarda.
+          </p>
+        )}
 
         <Tabs value={activeTab} className="w-full">
 

@@ -163,6 +163,7 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
           curso={selected}
           role={role}
           inscripcion={inscripcionDe(selected.id)}
+          cancelada={misInscripciones.find((i) => i.idCurso === selected.id && !inscripcionActiva(i))}
           onInscribirse={inscribir}
           onCancelarInscripcion={onCancelarInscripcion}
           open={selectedId !== null}

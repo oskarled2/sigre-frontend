@@ -10,21 +10,28 @@ import logoECM from "figma:asset/7c493e705c8937b276f08841602854180eaa99e0.png";
 import { DEMO_USERS, ROLE_LABEL, type SessionUser, type UserRole } from "../lib/roles";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { VerificarCertificado } from "./VerificarCertificado";
+import { usaBackend } from "../services/http";
+import { iniciarSesion } from "../services/sesion";
 
 interface LoginScreenProps {
   onLogin: (user: SessionUser) => void;
+  /** El servidor cerró la sesión anterior: se explica por qué hay que entrar de nuevo. */
+  sesionVencida?: boolean;
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function LoginScreen({ onLogin }: LoginScreenProps) {
+export function LoginScreen({ onLogin, sesionVencida }: LoginScreenProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [verificarAbierto, setVerificarAbierto] = useState(false);
   const [role, setRole] = useState<UserRole>("participante");
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [entrando, setEntrando] = useState(false);
+  const [rechazo, setRechazo] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const nextErrors: typeof errors = {};
@@ -38,7 +45,19 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
       return;
     }
 
-    // Prototipo: no hay servidor de autenticación. Se entra con el usuario de demostración del rol elegido.
+    if (usaBackend) {
+      setRechazo(null);
+      setEntrando(true);
+      try {
+        onLogin(await iniciarSesion(form.email, form.password));
+      } catch (err) {
+        setRechazo(err instanceof Error ? err.message : "No se pudo iniciar sesión");
+        setEntrando(false);
+      }
+      return;
+    }
+
+    // Modo demostración: se entra con el usuario de prueba del rol elegido.
     toast.success("Inicio de sesión exitoso", { description: "Bienvenido al Sistema SIGRE" });
     setTimeout(() => onLogin({ ...DEMO_USERS[role], email: form.email }), 400);
   };
@@ -148,7 +167,8 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               </CardHeader>
 
               <CardContent>
-                <Tabs value={role} onValueChange={(value) => setRole(value as UserRole)}>
+                {/* Con backend, el rol lo dice la cuenta */}
+                {!usaBackend && <Tabs value={role} onValueChange={(value) => setRole(value as UserRole)}>
                   <TabsList className="grid w-full grid-cols-3 mb-6">
                     <TabsTrigger value="participante" className="flex items-center gap-1.5">
                       <User className="w-4 h-4 hidden sm:block" />
@@ -163,12 +183,17 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                       Admin
                     </TabsTrigger>
                   </TabsList>
-                </Tabs>
+                </Tabs>}
 
+                {sesionVencida && (
+                  <p role="status" className="mb-4 text-sm text-center text-amber-200">
+                    Tu sesión terminó. Vuelve a entrar para continuar.
+                  </p>
+                )}
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="login-email">
-                      {role === "participante" ? "Correo Electrónico" : "Correo Electrónico Institucional"}
+                      {usaBackend || role === "participante" ? "Correo Electrónico" : "Correo Electrónico Institucional"}
                     </Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-panel-texto" />
@@ -176,7 +201,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                         id="login-email"
                         type="email"
                         autoComplete="email"
-                        placeholder={role === "participante" ? "tu@email.com" : "nombre@ecmtc.com.co"}
+                        placeholder={usaBackend || role === "participante" ? "tu@email.com" : "nombre@ecmtc.com.co"}
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         aria-invalid={!!errors.email}
@@ -219,10 +244,12 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                   </div>
 
                   <div className="flex items-center justify-between text-sm">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" className="rounded border-panel-linea accent-panel-menta" />
-                      <span className="text-panel-texto">Recordarme</span>
-                    </label>
+                    {!usaBackend && (
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" className="rounded border-panel-linea accent-panel-menta" />
+                        <span className="text-panel-texto">Recordarme</span>
+                      </label>
+                    )}
                     <button
                       type="button"
                       onClick={() => toast.info("Recuperación de contraseña", { description: "Escribe a comercial@ecmtc.com.co para restablecer tu acceso" })}
@@ -232,14 +259,21 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                     </button>
                   </div>
 
+                  {rechazo && (
+                    <p role="alert" className="text-sm text-red-300">
+                      {rechazo}
+                    </p>
+                  )}
+
                   <Button
                     type="submit"
+                    disabled={entrando}
                     className={`w-full font-semibold py-6 shadow-lg ${buttonClass[role]}`}
                   >
-                    Ingresar como {ROLE_LABEL[role]}
+                    {usaBackend ? (entrando ? "Entrando…" : "Ingresar") : `Ingresar como ${ROLE_LABEL[role]}`}
                   </Button>
 
-                  {role === "participante" ? (
+                  {usaBackend || role === "participante" ? (
                     <div className="text-center text-sm text-panel-texto">
                       ¿No tienes cuenta?{" "}
                       <button
@@ -259,13 +293,13 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                 </form>
 
                 {/* Aviso de prototipo */}
-                <div className="mt-6 p-4 bg-amber-400/10 rounded-lg border border-amber-400/40">
+                {!usaBackend && <div className="mt-6 p-4 bg-amber-400/10 rounded-lg border border-amber-400/40">
                   <p className="text-xs font-semibold text-amber-200 mb-1">Modo demostración (prototipo)</p>
                   <p className="text-xs text-amber-200">
                     Esta versión no tiene servidor de autenticación: con cualquier correo válido y contraseña
                     entras con un usuario de prueba del rol elegido.
                   </p>
-                </div>
+                </div>}
               </CardContent>
             </Card>
 

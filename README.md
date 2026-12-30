@@ -48,8 +48,10 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 ### Usuarios para entrar
 
-Todavía no hay módulo de autenticación: se elige el rol en la pantalla de inicio y se escribe cualquier correo
-y contraseña. Los usuarios son los mismos que crea `CargaDatosDemostracion` en el backend:
+En el modo demostración se elige el rol en la pantalla de inicio y se escribe cualquier correo y contraseña.
+En el modo conectado se entra con una cuenta del backend, que indica el rol; el coordinador usa las pantallas del
+administrador. La sesión dura 8 horas y se borra al cerrar la pestaña. Los usuarios de demostración son los mismos
+que crea `CargaDatosDemostracion` en el backend:
 
 | Rol en pantalla | Rol en backend | Usuario | id_usuario | id_instructor |
 |-----------------|----------------|---------|-----------:|--------------:|
@@ -75,6 +77,8 @@ src/app/
   models/curso.ts            Tipos y reglas del dominio (iguales a los DTO del backend)
   services/http.ts           Cliente HTTP: URL base, JSON y errores ProblemDetail
   services/cursosService.ts  Contrato CursosService con dos implementaciones (API real y demostración)
+  services/sesion.ts         Inicio de sesión, recuperación al recargar y cierre
+  services/fichaService.ts   Ficha de inscripción (API real y demostración)
   mocks/cursos.ts            Datos del modo demostración
   lib/roles.ts               Roles, menú por rol y permisos
   lib/dates.ts               Fechas sin desfase de zona horaria
@@ -96,6 +100,11 @@ a la API real sin tocar la interfaz.
 | GET | `/api/cursos/{id}/inscripciones` | Detalle del curso y Mis participantes (instructor) |
 | GET | `/api/usuarios/{id}/inscripciones` | Mis inscripciones (participante) |
 | PATCH | `/api/inscripciones/{id}/cancelar` | Cancelar inscripción (participante) |
+| POST | `/api/auth/login` | Inicio de sesión |
+| GET | `/api/autorizacion-salud` | Texto de autorización en la ficha |
+| GET, PUT | `/api/inscripciones/{id}/ficha` | Ficha de inscripción (participante y administrador) |
+| PUT | `/api/inscripciones/{id}/ficha/requisitos` | Documentos recibidos (administrador) |
+| GET, PUT, DELETE | `/api/inscripciones/{id}/ficha/salud` | Datos de salud (participante y administrador) |
 | GET, POST | `/api/cursos/{id}/clases` | Clases virtuales |
 | PUT, DELETE | `/api/clases/{id}` | Clases virtuales (instructor y administrador) |
 
@@ -105,7 +114,8 @@ a la API real sin tocar la interfaz.
 |--------|--------|
 | Cursos e inscripciones | Conectado a la API |
 | Mis participantes (instructor) | Conectado (inscritos de sus cursos) |
-| Inicio de sesión | Simulado: falta el módulo de autenticación (JWT) |
+| Inicio de sesión | Conectado (JWT) |
+| Ficha de inscripción, datos de salud y documentos | Conectado |
 | Directorio de participantes e instructores | Datos de ejemplo: falta módulo de usuarios |
 | ARL, asistencia con QR, notas y certificados | Conectado (backend v1.1.0) |
 | Verificación pública de certificados | Conectado (backend v1.1.0) |

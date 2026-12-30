@@ -1,5 +1,15 @@
 # Historial de cambios
 
+## Sin publicar · Inicio de sesión real y ficha de inscripción
+
+- **Inicio de sesión** con las cuentas del backend. El rol lo indica la cuenta; si la sesión vence, la página
+  vuelve al inicio y lo explica.
+- **Ficha de inscripción** en el detalle del curso: datos generales, datos de salud y documentos. El participante
+  llena la suya, el administrador las ve todas y el instructor no tiene acceso.
+- **Datos de salud** solo con autorización expresa, que se puede retirar en cualquier momento, también con la
+  inscripción cancelada.
+- Con backend, las pantallas que todavía usan datos de ejemplo lo avisan.
+
 ## v1.3.0 · Reglas de trabajo seguro en alturas
 
 Cambios que salen de los requisitos, el script de base de datos y el plan de pruebas del proyecto.

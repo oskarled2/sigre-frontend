@@ -17,19 +17,53 @@ export class ApiError extends Error {
   }
 }
 
+let token: string | null = null;
+let avisarVencida = () => {};
+
+/** Token que acompaña cada petición; null al cerrar sesión. */
+export function usarToken(nuevo: string | null) {
+  token = nuevo;
+}
+
+/** Qué hacer cuando el servidor deja de aceptar la sesión. */
+export function alVencerSesion(fn: () => void) {
+  avisarVencida = fn;
+}
+
+/** Mensajes para respuestas que llegan sin explicación del backend. */
+const MENSAJE_ESTADO: Record<number, string> = {
+  403: "No tienes permiso para hacer esto",
+  500: "El servidor tuvo un problema. Inténtalo de nuevo",
+};
+
 export async function apiFetch<T>(ruta: string, init: RequestInit = {}): Promise<T> {
+  const enviado = token;
   let respuesta: Response;
   try {
     respuesta = await fetch(`${API_URL}${ruta}`, {
       ...init,
-      headers: { "Content-Type": "application/json", Accept: "application/json", ...init.headers },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...(enviado && { Authorization: `Bearer ${enviado}` }),
+        ...init.headers,
+      },
     });
   } catch {
     throw new ApiError("No se pudo conectar con el servidor de SIGRE. ¿Está encendido el backend?", 0);
   }
 
+  if (respuesta.status === 401 && enviado) {
+    // Varias peticiones pueden fallar a la vez, o ser de una sesión anterior: se avisa solo una vez
+    if (token === enviado) {
+      token = null;
+      avisarVencida();
+    }
+    throw new ApiError("Tu sesión terminó. Vuelve a entrar", 401);
+  }
+
   if (!respuesta.ok) {
-    let mensaje = `Error ${respuesta.status}`;
+    let mensaje = MENSAJE_ESTADO[respuesta.status] ?? `Error ${respuesta.status}`;
     try {
       const problema = await respuesta.json();
       // ProblemDetail: { title, detail, status, errores? }

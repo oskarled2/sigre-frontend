@@ -3,6 +3,7 @@ import { Award, ShieldCheck } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
+import { DiplomaDialog } from "./DiplomaDialog";
 import { VerificarCertificado } from "./VerificarCertificado";
 import { cursosService } from "../services/cursosService";
 import { formatDateLong, todayISO } from "../lib/dates";
@@ -13,6 +14,7 @@ import type { SessionUser } from "../lib/roles";
 export function MisCertificados({ user }: { user: SessionUser }) {
   const [certificados, setCertificados] = useState<Certificado[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [viendo, setViendo] = useState<number | null>(null);
   const [verificando, setVerificando] = useState<string | null>(null);
 
   useEffect(() => {
@@ -69,14 +71,21 @@ export function MisCertificados({ user }: { user: SessionUser }) {
                 <p className="font-mono text-xs text-panel-texto break-all" title="Hash SHA-256">
                   {c.hash}
                 </p>
-                <Button size="sm" variant="outline" onClick={() => setVerificando(c.numero)}>
-                  <ShieldCheck className="w-4 h-4" /> Verificar
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" variant="outline" onClick={() => setViendo(c.idInscripcion)}>
+                    <Award className="w-4 h-4" /> Ver diploma
+                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => setVerificando(c.numero)}>
+                    <ShieldCheck className="w-4 h-4" /> Verificar
+                  </Button>
+                </div>
               </li>
             );
           })}
         </ul>
       </div>
+
+      {viendo !== null && <DiplomaDialog diploma={viendo} onCerrar={() => setViendo(null)} />}
 
       <Dialog open={verificando !== null} onOpenChange={(o) => !o && setVerificando(null)}>
         <DialogContent className="sm:max-w-lg">

@@ -13,6 +13,7 @@ import {
 } from "../models/curso";
 import { GRADIENTE, cursosDelDia, diaAlCambiarMes, semanasDelMes } from "../lib/panel";
 import { formatDateLong, parseISODate, todayISO } from "../lib/dates";
+import type { DisenoDiploma } from "../models/diploma";
 import { can, type UserRole } from "../lib/roles";
 
 interface CalendarioProps {
@@ -23,6 +24,7 @@ interface CalendarioProps {
   onCrearCurso: (datos: CursoEventoRequest) => Promise<boolean>;
   onInscribirse: (idCurso: number) => Promise<void>;
   onCancelarInscripcion: (idInscripcion: number) => Promise<void>;
+  onCambiarDiseno: (idCurso: number, diseno: DisenoDiploma) => Promise<void>;
 }
 
 /** Calendario del inicio: muestra los eventos del día elegido y permite programar en ese día. */
@@ -33,6 +35,7 @@ export function Calendario({
   onCrearCurso,
   onInscribirse,
   onCancelarInscripcion,
+  onCambiarDiseno,
 }: CalendarioProps) {
   const hoy = todayISO();
   const [dia, setDia] = useState(hoy);
@@ -179,6 +182,7 @@ export function Calendario({
           inscripcion={inscripciones.find((i) => i.idCurso === abierto.id)}
           onInscribirse={onInscribirse}
           onCancelarInscripcion={onCancelarInscripcion}
+          onCambiarDiseno={onCambiarDiseno}
           onOpenChange={(open) => !open && setIdAbierto(null)}
         />
       )}

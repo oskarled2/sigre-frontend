@@ -17,8 +17,8 @@ import { StatCard } from "./StatCard";
 import { Award, Clock, TrendingUp } from "lucide-react";
 import { can, mismoInstructor, type SessionUser } from "../lib/roles";
 import { toast } from "sonner@2.0.3";
-import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas-pro";
+import { descargarDiploma } from "../lib/diplomaPdf";
+import { INSTITUCION_SIN_DATOS_LEGALES, programaDeCurso } from "../models/diploma";
 
 export interface Certificate {
   id: number;
@@ -114,158 +114,29 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
   };
 
   const handleDownloadCertificate = async (certificate: Certificate) => {
+    const [dia, mes, anio] = certificate.fechaEmision.split("/");
+    const fecha = `${anio}-${mes}-${dia}`;
+    const aviso = toast.loading("Generando PDF…");
     try {
-      const loadingToast = toast.loading("🔄 Generando certificado PDF...", {
-        description: "Preparando documento..."
-      });
-
-      // Crear un elemento temporal con el certificado
-      const tempDiv = document.createElement('div');
-      tempDiv.style.position = 'absolute';
-      tempDiv.style.left = '-9999px';
-      tempDiv.style.width = '1056px';
-      tempDiv.style.height = '816px';
-      
-      // Parsear fecha de emisión (formato DD/MM/YYYY a Date)
-      const [day, month, year] = certificate.fechaEmision.split('/');
-      const fechaEmisionDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-      
-      tempDiv.innerHTML = `
-        <div style="
-          width: 1056px;
-          height: 816px;
-          padding: 60px;
-          background: linear-gradient(to bottom right, #fff7ed, #ffffff);
-          border: 8px double #ea580c;
-          position: relative;
-          box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-          font-family: Arial, sans-serif;
-        ">
-          <!-- Decorative corners -->
-          <div style="position: absolute; top: 16px; left: 16px; width: 64px; height: 64px; border-left: 4px solid #fb923c; border-top: 4px solid #fb923c;"></div>
-          <div style="position: absolute; top: 16px; right: 16px; width: 64px; height: 64px; border-right: 4px solid #fb923c; border-top: 4px solid #fb923c;"></div>
-          <div style="position: absolute; bottom: 16px; left: 16px; width: 64px; height: 64px; border-left: 4px solid #fb923c; border-bottom: 4px solid #fb923c;"></div>
-          <div style="position: absolute; bottom: 16px; right: 16px; width: 64px; height: 64px; border-right: 4px solid #fb923c; border-bottom: 4px solid #fb923c;"></div>
-
-          <!-- Header -->
-          <div style="text-align: center; margin-bottom: 40px;">
-            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #f97316 0%, #dc2626 100%); border-radius: 50%; margin: 0 auto 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); position: relative;">
-              <span style="color: #ffffff; font-weight: bold; font-size: 32px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">ECM</span>
-            </div>
-            <h1 style="font-size: 32px; font-weight: bold; color: #111827; margin: 10px 0; font-family: Arial, sans-serif;">ECM TRAINING CENTER</h1>
-            <p style="font-size: 16px; color: #6b7280; margin: 5px 0; font-family: Arial, sans-serif;">Centro de Formación en Seguridad Industrial</p>
-            <div style="width: 128px; height: 4px; background: linear-gradient(90deg, #f97316 0%, #dc2626 100%); margin: 15px auto; border-radius: 2px;"></div>
-          </div>
-
-          <!-- Certificate Title -->
-          <div style="text-align: center; margin-bottom: 30px;">
-            <h2 style="font-size: 28px; font-weight: bold; color: #ea580c; margin-bottom: 10px; font-family: Arial, sans-serif;">CERTIFICADO DE PARTICIPACIÓN</h2>
-            <p style="font-size: 14px; color: #6b7280; font-family: Arial, sans-serif;">Se otorga el presente certificado a:</p>
-          </div>
-
-          <!-- Participant Name -->
-          <div style="text-align: center; margin-bottom: 30px;">
-            <div style="border-bottom: 2px solid #fdba74; padding-bottom: 10px; display: inline-block; min-width: 500px;">
-              <p style="font-size: 36px; font-weight: bold; color: #111827; margin: 0; font-family: Arial, sans-serif;">${certificate.participante}</p>
-            </div>
-            <p style="font-size: 12px; color: #6b7280; margin-top: 10px; font-family: Arial, sans-serif;">Documento de Identidad: N/A</p>
-          </div>
-
-          <!-- Certificate Body -->
-          <div style="text-align: center; margin-bottom: 30px;">
-            <p style="font-size: 16px; color: #374151; margin: 10px 0; font-family: Arial, sans-serif;">Por haber completado satisfactoriamente el curso de</p>
-            <p style="font-size: 24px; font-weight: bold; color: #ea580c; margin: 10px 0; font-family: Arial, sans-serif;">${certificate.curso}</p>
-            <p style="font-size: 14px; color: #374151; margin: 10px 0; font-family: Arial, sans-serif;">Con una duración de <strong style="font-weight: bold;">40 horas</strong></p>
-            <p style="font-size: 14px; color: #374151; margin: 10px 0; font-family: Arial, sans-serif;">realizado el ${fechaEmisionDate.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-            <p style="font-size: 14px; color: #374151; margin: 10px 0; font-family: Arial, sans-serif;">obteniendo una calificación de <strong style="color: #ea580c; font-weight: bold;">${certificate.calificacion}/100</strong></p>
-          </div>
-
-          <!-- Instructor Signature -->
-          <div style="display: flex; justify-content: space-around; align-items: flex-end; margin-top: 60px;">
-            <div style="text-align: center;">
-              <div style="border-top: 2px solid #9ca3af; padding-top: 10px; width: 220px; margin: 0 auto;">
-                <p style="font-size: 14px; font-weight: 600; color: #111827; margin: 5px 0; font-family: Arial, sans-serif;">${certificate.instructor}</p>
-                <p style="font-size: 12px; color: #6b7280; margin: 5px 0; font-family: Arial, sans-serif;">Instructor Certificado</p>
-              </div>
-            </div>
-            
-            <div style="text-align: center;">
-              <div style="border-top: 2px solid #9ca3af; padding-top: 10px; width: 220px; margin: 0 auto;">
-                <p style="font-size: 14px; font-weight: 600; color: #111827; margin: 5px 0; font-family: Arial, sans-serif;">Director ECM Training Center</p>
-                <p style="font-size: 12px; color: #6b7280; margin: 5px 0; font-family: Arial, sans-serif;">Representante Legal</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Footer -->
-          <div style="text-align: center; margin-top: 30px;">
-            <p style="font-size: 12px; color: #9ca3af; font-family: Arial, sans-serif;">
-              Certificado emitido el ${new Date().toLocaleDateString('es-CO')} | SIGRE - Sistema de Registro para Eventos
-            </p>
-          </div>
-        </div>
-      `;
-      
-      document.body.appendChild(tempDiv);
-
-      toast.loading("🔄 Generando certificado PDF...", {
-        id: loadingToast,
-        description: "Capturando imagen en alta calidad..."
-      });
-
-      // Capturar el elemento como imagen
-      const canvas = await html2canvas(tempDiv, {
-        scale: 3,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff'
-      });
-
-      // Remover el elemento temporal
-      document.body.removeChild(tempDiv);
-
-      toast.loading("🔄 Generando certificado PDF...", {
-        id: loadingToast,
-        description: "Creando documento PDF..."
-      });
-
-      const imgData = canvas.toDataURL("image/png");
-      
-      // Crear PDF en tamaño carta horizontal
-      const pdf = new jsPDF({
-        orientation: "landscape",
-        unit: "mm",
-        format: "letter"
-      });
-
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfHeight = pdf.internal.pageSize.getHeight();
-      
-      const imgWidth = pdfWidth - 20;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      
-      const yPosition = (pdfHeight - imgHeight) / 2;
-
-      pdf.addImage(imgData, "PNG", 10, yPosition > 0 ? yPosition : 10, imgWidth, imgHeight);
-
-      const fileName = `Certificado_${certificate.participante.replace(/\s+/g, '_')}_${certificate.curso.replace(/\s+/g, '_')}.pdf`;
-      
-      toast.loading("🔄 Generando certificado PDF...", {
-        id: loadingToast,
-        description: "Guardando archivo..."
-      });
-
-      pdf.save(fileName);
-
-      toast.success("✅ Certificado descargado exitosamente", {
-        id: loadingToast,
-        description: `${fileName} guardado en tu carpeta de Descargas`
-      });
-    } catch (error) {
-      console.error("Error al generar PDF:", error);
-      toast.error("❌ Error al generar el certificado", {
-        description: "Por favor intente nuevamente o contacte al administrador"
-      });
+      const archivo = await descargarDiploma(
+        {
+          diseno: "ECM",
+          numero: "",
+          nombreParticipante: certificate.participante,
+          nombreCurso: certificate.curso,
+          ...programaDeCurso(certificate.curso),
+          duracionHoras: 40,
+          fechaInicio: fecha,
+          fechaFin: fecha,
+          fechaExpedicion: fecha,
+          entrenador: certificate.instructor,
+          institucion: INSTITUCION_SIN_DATOS_LEGALES,
+        },
+        "EJEMPLO · SIN VALIDEZ",
+      );
+      toast.success("Diploma descargado", { id: aviso, description: archivo });
+    } catch {
+      toast.error("No se pudo generar el PDF. Inténtalo de nuevo", { id: aviso });
     }
   };
 
@@ -350,7 +221,7 @@ export function CertificateManagementNew({ user }: CertificateManagementProps) {
                 Descarga de certificados en PDF
               </h3>
               <p className="text-sm text-panel-texto mb-3">
-                Los certificados se descargan automáticamente en tu equipo local en formato PDF profesional tamaño carta horizontal.
+                Los certificados se descargan automáticamente en tu equipo local en formato PDF, en una hoja A4 horizontal.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
                 <div className="bg-panel-tarjeta rounded-lg p-3 border border-blue-400/40">

@@ -2,14 +2,18 @@ import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
-import { Textarea } from "./ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Download, Award, User, Calendar, GraduationCap } from "lucide-react";
 import { toast } from "sonner@2.0.3";
-import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas-pro";
 import { VentanaCertificado } from "./VentanaCertificado";
-import { parseISODate, todayISO } from "../lib/dates";
+import { VistaDiploma } from "./Diploma";
+import { SelectorDiseno } from "./SelectorDiseno";
+import { descargarDiploma } from "../lib/diplomaPdf";
+import { todayISO } from "../lib/dates";
+import { INSTITUCION_SIN_DATOS_LEGALES, programaDeCurso, type DatosDiploma, type DisenoDiploma } from "../models/diploma";
+
+/** Lo escrito a mano no queda registrado: solo es un diploma válido el que se emite al aprobar un curso. */
+const AVISO_BORRADOR = "BORRADOR · SIN VALIDEZ";
 
 interface CertificateDesignerProps {
   open: boolean;
@@ -18,18 +22,19 @@ interface CertificateDesignerProps {
 }
 
 export function CertificateDesigner({ open, onOpenChange, certificate }: CertificateDesignerProps) {
+  const [diseno, setDiseno] = useState<DisenoDiploma>("ECM");
   const [formData, setFormData] = useState({
     participante: "",
     documento: "",
     curso: "",
     fechaInicio: "",
     fechaFin: "",
-    calificacion: "",
     instructor: "",
     duracion: "",
     lugarEmision: "Cartagena de Indias",
     numeroRegistro: "",
-    observaciones: ""
+    empresa: "",
+    arl: "",
   });
   
 
@@ -41,12 +46,12 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
         curso: certificate.curso || "",
         fechaInicio: certificate.fechaInicio || "",
         fechaFin: certificate.fechaFin || "",
-        calificacion: certificate.calificacion || "",
         instructor: certificate.instructor || "",
         duracion: certificate.duracion || "40",
         lugarEmision: certificate.lugarEmision || "Cartagena de Indias",
         numeroRegistro: certificate.numeroRegistro || "",
-        observaciones: certificate.observaciones || ""
+        empresa: "",
+        arl: "",
       });
     } else {
       // Valores por defecto para nuevo certificado
@@ -56,12 +61,12 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
         curso: "",
         fechaInicio: todayISO(),
         fechaFin: todayISO(),
-        calificacion: "",
         instructor: "",
         duracion: "40",
         lugarEmision: "Cartagena de Indias",
         numeroRegistro: `CERT-${Date.now().toString().slice(-6)}`,
-        observaciones: ""
+        empresa: "",
+        arl: "",
       });
     }
   }, [certificate, open]);
@@ -70,84 +75,31 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const formatDate = (dateString: string) => {
-    if (!dateString) return "---";
-    const date = parseISODate(dateString) ?? new Date(dateString);
-    return date.toLocaleDateString('es-CO', { 
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric' 
-    });
+  const datos: DatosDiploma = {
+    diseno,
+    numero: formData.numeroRegistro,
+    nombreParticipante: formData.participante,
+    tipoDocumento: formData.documento && "C.C.",
+    numeroDocumento: formData.documento,
+    nombreCurso: formData.curso,
+    ...programaDeCurso(formData.curso),
+    duracionHoras: Number(formData.duracion),
+    fechaInicio: formData.fechaInicio,
+    fechaFin: formData.fechaFin,
+    fechaExpedicion: formData.fechaFin || todayISO(),
+    empresa: formData.empresa,
+    arl: formData.arl,
+    entrenador: formData.instructor,
+    institucion: { ...INSTITUCION_SIN_DATOS_LEGALES, ciudad: formData.lugarEmision || "Cartagena" },
   };
 
   const handleDownloadPDF = async () => {
-    if (!formData.participante || !formData.curso) {
-      toast.error("⚠️ Complete los campos obligatorios", {
-        description: "Nombre del participante y curso son requeridos"
-      });
-      return;
-    }
-
+    const aviso = toast.loading("Generando PDF…");
     try {
-      const certificateElement = document.getElementById("certificate-preview");
-      
-      if (!certificateElement) {
-        toast.error("Error al generar el certificado");
-        return;
-      }
-
-      const loadingToast = toast.loading("🔄 Generando certificado PDF...", {
-        description: "Capturando diseño en alta calidad..."
-      });
-
-      const canvas = await html2canvas(certificateElement, {
-        scale: 3,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff'
-      });
-
-      toast.loading("🔄 Generando certificado PDF...", {
-        id: loadingToast,
-        description: "Creando documento PDF..."
-      });
-
-      const imgData = canvas.toDataURL("image/png");
-      
-      const pdf = new jsPDF({
-        orientation: "landscape",
-        unit: "mm",
-        format: "letter"
-      });
-
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfHeight = pdf.internal.pageSize.getHeight();
-      
-      const imgWidth = pdfWidth - 20;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      
-      const yPosition = (pdfHeight - imgHeight) / 2;
-
-      pdf.addImage(imgData, "PNG", 10, yPosition > 0 ? yPosition : 10, imgWidth, imgHeight);
-
-      toast.loading("🔄 Generando certificado PDF...", {
-        id: loadingToast,
-        description: "Guardando archivo en tu equipo..."
-      });
-
-      const fileName = `Certificado_${formData.participante.replace(/\s+/g, '_')}_${formData.curso.replace(/\s+/g, '_')}.pdf`;
-      
-      pdf.save(fileName);
-
-      toast.success("✅ Certificado descargado exitosamente", {
-        id: loadingToast,
-        description: `${fileName} guardado en Descargas`
-      });
-    } catch (error) {
-      console.error("Error al generar PDF:", error);
-      toast.error("❌ Error al generar el certificado PDF", {
-        description: "Intente nuevamente o verifique los datos"
-      });
+      const archivo = await descargarDiploma(datos, AVISO_BORRADOR);
+      toast.success("Diploma descargado", { id: aviso, description: archivo });
+    } catch {
+      toast.error("No se pudo generar el PDF. Inténtalo de nuevo", { id: aviso });
     }
   };
 
@@ -265,18 +217,6 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
                 </div>
               </div>
 
-              <div>
-                <Label htmlFor="calificacion">Calificación Final (%)</Label>
-                <Input
-                  id="calificacion"
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={formData.calificacion}
-                  onChange={(e) => handleInputChange("calificacion", e.target.value)}
-                  placeholder="Ej: 95"
-                />
-              </div>
             </div>
 
             {/* Información Adicional */}
@@ -326,23 +266,24 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
               </div>
 
               <div>
-                <Label htmlFor="observaciones">Observaciones</Label>
-                <Textarea
-                  id="observaciones"
-                  value={formData.observaciones}
-                  onChange={(e) => handleInputChange("observaciones", e.target.value)}
-                  placeholder="Observaciones adicionales..."
-                  rows={3}
-                />
+                <Label htmlFor="empresa">Empresa</Label>
+                <Input id="empresa" value={formData.empresa} onChange={(e) => handleInputChange("empresa", e.target.value)} />
               </div>
+
+              <div>
+                <Label htmlFor="arl">ARL</Label>
+                <Input id="arl" value={formData.arl} onChange={(e) => handleInputChange("arl", e.target.value)} />
+              </div>
+
             </div>
           </div>
         </div>
 
         {/* Preview Section - Right Side */}
         <div className="md:flex-1 min-w-0 md:overflow-y-auto p-6 bg-white/10">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-semibold text-white">Vista Previa del Certificado</h3>
+            <SelectorDiseno valor={diseno} onCambiar={setDiseno} />
             <Button
               onClick={handleDownloadPDF}
               className="bg-panel-linea text-white hover:bg-panel-linea/80"
@@ -353,129 +294,8 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
             </Button>
           </div>
 
-          {/* Certificate Preview */}
-          <div className="bg-white shadow-2xl rounded-lg overflow-hidden mx-auto" style={{ maxWidth: '1000px' }}>
-            <div 
-              id="certificate-preview"
-              className="relative bg-white text-gray-900 p-12"
-              style={{
-                aspectRatio: '11/8.5',
-                backgroundImage: `
-                  linear-gradient(to bottom, rgba(249, 115, 22, 0.03), rgba(239, 68, 68, 0.03)),
-                  repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(249, 115, 22, 0.02) 10px, rgba(249, 115, 22, 0.02) 20px)
-                `
-              }}
-            >
-              {/* Border Decoration */}
-              <div className="absolute inset-3 border-4 border-orange-600 rounded-lg"></div>
-              <div className="absolute inset-5 border-2 border-orange-400 rounded-lg"></div>
-
-              {/* Content */}
-              <div className="relative z-10 h-full flex flex-col justify-between">
-                {/* Header */}
-                <div className="text-center">
-                  <div className="flex items-center justify-center mb-4">
-                    <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg">
-                      <span className="text-white font-bold text-2xl">ECM</span>
-                    </div>
-                  </div>
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                    ECM TRAINING CENTER
-                  </h1>
-                  <p className="text-base text-gray-700 mb-4">
-                    Centro de Formación en Seguridad Industrial
-                  </p>
-                  <div className="h-1 w-48 bg-gradient-to-r from-orange-500 to-red-600 mx-auto rounded-full mb-6"></div>
-                  <h2 className="text-2xl font-bold text-orange-600 mb-6">
-                    CERTIFICADO DE FORMACIÓN
-                  </h2>
-                </div>
-
-                {/* Body */}
-                <div className="flex-1 flex flex-col justify-center text-center px-8">
-                  <p className="text-base text-gray-700 mb-4">
-                    El Centro de Formación ECM Training Center certifica que
-                  </p>
-                  <h3 className="text-3xl font-bold text-gray-900 mb-6 border-b-2 border-orange-600 pb-2 inline-block mx-auto px-6">
-                    {formData.participante || "[Nombre del Participante]"}
-                  </h3>
-                  {formData.documento && (
-                    <p className="text-sm text-gray-600 mb-4">
-                      Identificado(a) con C.C. {formData.documento}
-                    </p>
-                  )}
-                  <p className="text-base text-gray-700 mb-3">
-                    Ha completado satisfactoriamente el curso de
-                  </p>
-                  <h4 className="text-2xl font-bold text-orange-600 mb-5">
-                    {formData.curso || "[Nombre del Curso]"}
-                  </h4>
-                  
-                  <div className="grid grid-cols-2 gap-6 text-left max-w-xl mx-auto mb-4">
-                    {formData.duracion && (
-                      <div>
-                        <span className="text-xs text-gray-600">Duración:</span>
-                        <p className="font-semibold text-gray-900">{formData.duracion} horas</p>
-                      </div>
-                    )}
-                    {formData.fechaInicio && formData.fechaFin && (
-                      <div>
-                        <span className="text-xs text-gray-600">Período:</span>
-                        <p className="font-semibold text-gray-900 text-sm">
-                          {formatDate(formData.fechaInicio)} - {formatDate(formData.fechaFin)}
-                        </p>
-                      </div>
-                    )}
-                    {formData.calificacion && (
-                      <div>
-                        <span className="text-xs text-gray-600">Calificación:</span>
-                        <p className="font-semibold text-green-600">{formData.calificacion}%</p>
-                      </div>
-                    )}
-                    {formData.instructor && (
-                      <div>
-                        <span className="text-xs text-gray-600">Instructor:</span>
-                        <p className="font-semibold text-gray-900">{formData.instructor}</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div className="text-center">
-                  <div className="flex justify-center items-center gap-12 mb-3">
-                    <div className="text-center">
-                      <div className="w-40 border-t-2 border-gray-800 mb-2"></div>
-                      <p className="text-xs font-semibold text-gray-900">Director General</p>
-                      <p className="text-xs text-gray-600">ECM Training Center</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="w-40 border-t-2 border-gray-800 mb-2"></div>
-                      <p className="text-xs font-semibold text-gray-900">
-                        {formData.instructor || "Instructor"}
-                      </p>
-                      <p className="text-xs text-gray-600">Instructor Certificado</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex justify-between items-center text-xs text-gray-600 mt-4">
-                    <div>
-                      {formData.lugarEmision && (
-                        <p>Expedido en: {formData.lugarEmision}</p>
-                      )}
-                    </div>
-                    <div>
-                      {formData.numeroRegistro && (
-                        <p>Registro No. {formData.numeroRegistro}</p>
-                      )}
-                    </div>
-                    <div>
-                      <p>Fecha: {formatDate(formData.fechaFin || todayISO())}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="mx-auto max-w-5xl">
+            <VistaDiploma datos={datos} aviso={AVISO_BORRADOR} />
           </div>
         </div>
       </div>

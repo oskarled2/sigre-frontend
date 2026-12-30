@@ -17,6 +17,7 @@ import { Toaster } from "./components/ui/sonner";
 import { toast } from "sonner@2.0.3";
 import { canAccess, type NavId, type SessionUser, type UserRole } from "./lib/roles";
 import type { CursoEvento, CursoEventoRequest, Inscripcion } from "./models/curso";
+import type { DisenoDiploma } from "./models/diploma";
 import { cursosService } from "./services/cursosService";
 import { alVencerSesion, usaBackend } from "./services/http";
 import { cerrarSesion, recuperarSesion } from "./services/sesion";
@@ -143,6 +144,16 @@ export default function App() {
     await cargarDatos(user);
   };
 
+  const handleCambiarDiseno = async (idCurso: number, diseno: DisenoDiploma) => {
+    try {
+      const actualizado = await cursosService.cambiarDisenoDiploma(idCurso, diseno);
+      setCursos((prev) => prev.map((c) => (c.id === idCurso ? actualizado : c)));
+      toast.success("Diseño del diploma actualizado");
+    } catch (e) {
+      toast.error("No se pudo cambiar el diseño", { description: e instanceof Error ? e.message : undefined });
+    }
+  };
+
   if (!user) {
     return (
       <>
@@ -198,6 +209,7 @@ export default function App() {
             onCrearCurso={handleCrearCurso}
             onInscribirse={handleInscribirse}
             onCancelarInscripcion={handleCancelarInscripcion}
+            onCambiarDiseno={handleCambiarDiseno}
           />
         );
       case "clases":
@@ -229,6 +241,7 @@ export default function App() {
             onCrearCurso={handleCrearCurso}
             onInscribirse={handleInscribirse}
             onCancelarInscripcion={handleCancelarInscripcion}
+            onCambiarDiseno={handleCambiarDiseno}
           />
         );
     }

@@ -14,6 +14,7 @@ import {
   type CursoEventoRequest,
   type Inscripcion,
 } from "../models/curso";
+import type { DisenoDiploma } from "../models/diploma";
 import { GRADIENTE, cuposPorMes, cursoAbierto, ocupacion } from "../lib/panel";
 import { formatDateShort } from "../lib/dates";
 import type { NavId, SessionUser } from "../lib/roles";
@@ -27,6 +28,7 @@ interface HomeViewProps {
   onCrearCurso: (datos: CursoEventoRequest) => Promise<boolean>;
   onInscribirse: (idCurso: number) => Promise<void>;
   onCancelarInscripcion: (idInscripcion: number) => Promise<void>;
+  onCambiarDiseno: (idCurso: number, diseno: DisenoDiploma) => Promise<void>;
 }
 
 function Tarjeta({ titulo, className, children }: { titulo: string; className?: string; children: ReactNode }) {
@@ -104,6 +106,7 @@ export function HomeView({
   onCrearCurso,
   onInscribirse,
   onCancelarInscripcion,
+  onCambiarDiseno,
 }: HomeViewProps) {
   const activas = misInscripciones.filter(inscripcionActiva);
   const esParticipante = user.role === "participante";
@@ -173,6 +176,7 @@ export function HomeView({
               onCrearCurso={onCrearCurso}
               onInscribirse={onInscribirse}
               onCancelarInscripcion={onCancelarInscripcion}
+              onCambiarDiseno={onCambiarDiseno}
             />
           </Tarjeta>
 

@@ -8,6 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { useForm } from "react-hook-form@7.55.0";
 import { Calendar } from "lucide-react";
 import type { CursoEventoRequest } from "../models/curso";
+import type { DisenoDiploma } from "../models/diploma";
+import { SelectorDiseno } from "./SelectorDiseno";
 import { cursosService, type InstructorOpcion } from "../services/cursosService";
 import { todayISO } from "../lib/dates";
 
@@ -48,6 +50,7 @@ function Campo({ id, label, error, children }: { id: string; label: string; erro
 export function NewEventDialog({ open, onOpenChange, onCrear, fechaInicial = "" }: NewEventDialogProps) {
   const [instructores, setInstructores] = useState<InstructorOpcion[]>([]);
   const [errorInstructores, setErrorInstructores] = useState<string | null>(null);
+  const [diseno, setDiseno] = useState<DisenoDiploma>("ECM");
   const [guardando, setGuardando] = useState(false);
   const {
     register,
@@ -88,10 +91,12 @@ export function NewEventDialog({ open, onOpenChange, onCrear, fechaInicial = "" 
       lugar: data.lugar.trim(),
       cupoMaximo: Number(data.cupoMaximo),
       idInstructor: Number(data.idInstructor),
+      disenoDiploma: diseno,
     });
     setGuardando(false);
     if (ok) {
       reset();
+      setDiseno("ECM");
       onOpenChange(false);
     }
   };
@@ -223,6 +228,11 @@ export function NewEventDialog({ open, onOpenChange, onCrear, fechaInicial = "" 
               </p>
             )}
           </Campo>
+
+          <div className="space-y-1.5">
+            <p className="text-sm font-medium">Diseño del diploma</p>
+            <SelectorDiseno valor={diseno} onCambiar={setDiseno} />
+          </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

@@ -79,12 +79,17 @@ export function EventPreviewDialog({
   // El instructor y el administrador ven quiénes están inscritos (GET /api/cursos/{id}/inscripciones).
   useEffect(() => {
     if (!open || !esPersonal) return;
+    // Si se abre otro curso antes de recibir la respuesta, se descarta para no mezclar inscritos
+    let vigente = true;
     setAsistentes(null);
     setErrorAsistentes(null);
     cursosService
       .inscripcionesDeCurso(curso.id)
-      .then(setAsistentes)
-      .catch((e) => setErrorAsistentes(e instanceof Error ? e.message : "Error al cargar inscritos"));
+      .then((l) => vigente && setAsistentes(l))
+      .catch((e) => vigente && setErrorAsistentes(e instanceof Error ? e.message : "Error al cargar inscritos"));
+    return () => {
+      vigente = false;
+    };
   }, [open, esPersonal, curso.id, curso.inscritos]);
 
   const accion = async (fn: () => Promise<void>) => {

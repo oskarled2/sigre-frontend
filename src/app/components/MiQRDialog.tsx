@@ -6,7 +6,7 @@ import { codigoQR } from "../models/reglas";
 import { qrSvg } from "../lib/qr";
 import { formatDateLong } from "../lib/dates";
 import { inscripcionActiva, type Inscripcion } from "../models/curso";
-import type { Salud } from "../models/ficha";
+import { muestraDeclaracion, type EstadoDeclaracion, type Salud } from "../models/ficha";
 import { fichaService } from "../services/fichaService";
 import { Problema, mensaje } from "./CamposFicha";
 import { DeclaracionConsumo } from "./DeclaracionConsumo";
@@ -21,6 +21,7 @@ interface MiQRDialogProps {
 export function MiQRDialog({ inscripcion, open, onOpenChange }: MiQRDialogProps) {
   const codigo = codigoQR(inscripcion);
   const svg = qrSvg(codigo);
+  const [estado, setEstado] = useState<EstadoDeclaracion>("PENDIENTE");
 
   const descargar = () => {
     const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
@@ -42,7 +43,9 @@ export function MiQRDialog({ inscripcion, open, onOpenChange }: MiQRDialogProps)
             {inscripcion.nombreCurso} · inicia el {formatDateLong(inscripcion.fechaInicioCurso)}
           </DialogDescription>
         </DialogHeader>
-        {!inscripcion.asistencia && inscripcionActiva(inscripcion) && <Declaracion inscripcion={inscripcion} />}
+        {inscripcionActiva(inscripcion) && inscripcion.notaDefinitiva == null && (
+          <Declaracion inscripcion={inscripcion} onEstado={setEstado} />
+        )}
         <div
           className="mx-auto w-56 h-56 bg-panel-tarjeta p-2 rounded-lg border"
           role="img"
@@ -50,7 +53,7 @@ export function MiQRDialog({ inscripcion, open, onOpenChange }: MiQRDialogProps)
           dangerouslySetInnerHTML={{ __html: svg }}
         />
         <p className="text-center font-mono text-sm text-white">{codigo}</p>
-        {inscripcion.asistencia ? (
+        {estado === "NO_ADMITIDO" ? null : inscripcion.asistencia ? (
           <p className="text-center text-sm font-medium text-green-200">Asistencia registrada</p>
         ) : (
           <p className="text-center text-sm text-panel-texto">El instructor lo lee al llegar a la pista.</p>
@@ -64,24 +67,30 @@ export function MiQRDialog({ inscripcion, open, onOpenChange }: MiQRDialogProps)
 }
 
 /** Declaración que el instructor necesita para registrar la asistencia. */
-function Declaracion({ inscripcion }: { inscripcion: Inscripcion }) {
+function Declaracion({ inscripcion, onEstado }: { inscripcion: Inscripcion; onEstado: (e: EstadoDeclaracion) => void }) {
   // undefined: cargando; null: no ha autorizado el uso de sus datos de salud
   const [salud, setSalud] = useState<Salud | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [vez, setVez] = useState(0);
+
+  const recibir = (s: Salud | null) => {
+    setSalud(s);
+    onEstado(s?.estadoDeclaracion ?? "PENDIENTE");
+  };
 
   useEffect(() => {
     let vigente = true;
     setError(null);
     fichaService
       .obtenerSalud(inscripcion)
-      .then((s) => vigente && setSalud(s))
+      .then((s) => vigente && recibir(s))
       .catch((e) => vigente && setError(mensaje(e)));
     return () => {
       vigente = false;
     };
   }, [inscripcion.id, vez]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (inscripcion.asistencia && !(salud && muestraDeclaracion(inscripcion, salud.estadoDeclaracion))) return null;
   if (error) {
     return (
       <div className="space-y-3">
@@ -101,5 +110,5 @@ function Declaracion({ inscripcion }: { inscripcion: Inscripcion }) {
       </p>
     );
   }
-  return <DeclaracionConsumo inscripcion={inscripcion} salud={salud} esPersonal={false} onSalud={setSalud} />;
+  return <DeclaracionConsumo inscripcion={inscripcion} salud={salud} esPersonal={false} onSalud={recibir} />;
 }

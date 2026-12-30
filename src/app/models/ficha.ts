@@ -54,6 +54,14 @@ export interface DatosSalud {
 /** PENDIENTE: hoy no ha respondido. NO_ADMITIDO: declaró consumo hace menos de 24 horas. */
 export type EstadoDeclaracion = "PENDIENTE" | "ADMITIDO" | "NO_ADMITIDO";
 
+/** Antes de ingresar siempre se pide. Después solo se puede corregir la de hoy, mientras no haya notas. */
+export function muestraDeclaracion(
+  ins: { asistencia?: string | null; notaDefinitiva?: number | null },
+  estado: EstadoDeclaracion,
+): boolean {
+  return !ins.asistencia || (ins.notaDefinitiva == null && estado !== "PENDIENTE");
+}
+
 /** Cuerpo de PUT /salud/consumo: consumo en las últimas 24 horas. */
 export interface Consumo {
   alcohol: boolean;

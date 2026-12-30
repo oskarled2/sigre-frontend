@@ -4,6 +4,7 @@ import {
   FICHA_VACIA,
   SALUD_VACIA,
   aFormulario,
+  muestraDeclaracion,
   errorFicha,
   errorSalud,
   saludParaEnviar,
@@ -106,12 +107,23 @@ describe("servicio de la ficha (modo demostración)", () => {
 
     await fichas.declararConsumo(inscrito, { alcohol: true, sustancias: false });
     expect((await fichas.guardarSalud(inscrito, { grupoSanguineo: "A" })).estadoDeclaracion).toBe("NO_ADMITIDO");
+    await fichas.guardar(inscrito, FICHA);
+    expect((await fichas.obtenerSalud(inscrito))!.estadoDeclaracion).toBe("NO_ADMITIDO");
+    await expect(fichas.eliminarSalud(inscrito)).rejects.toThrow("24 horas");
     const rechazo = await cursos.registrarAsistenciaQR(codigoQR(inscrito)).catch((e: Error) => e.message);
     expect(rechazo).toMatch(/administración/);
     expect(rechazo).not.toMatch(/consum|alcohol|sustancia|salud/i);
 
     await fichas.declararConsumo(inscrito, { alcohol: false, sustancias: false });
     expect((await cursos.registrarAsistenciaQR(codigoQR(inscrito))).asistencia).toBeTruthy();
+  });
+
+  it("después de ingresar solo se corrige la declaración de hoy, y no si ya hay notas", () => {
+    const asistencia = "2026-12-30T08:00:00";
+    expect(muestraDeclaracion({}, "PENDIENTE")).toBe(true);
+    expect(muestraDeclaracion({ asistencia }, "PENDIENTE")).toBe(false);
+    expect(muestraDeclaracion({ asistencia }, "ADMITIDO")).toBe(true);
+    expect(muestraDeclaracion({ asistencia, notaDefinitiva: 9 }, "ADMITIDO")).toBe(false);
   });
 
   it("los documentos dependen del curso y una inscripción cancelada no se cambia", async () => {

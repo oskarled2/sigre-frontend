@@ -124,6 +124,9 @@ export function crearFichaDemo(): FichaService {
       return structuredClone(nueva);
     },
     async eliminarSalud(ins) {
+      if (inscripcionActiva(ins) && saludes.get(ins.id)?.estadoDeclaracion === "NO_ADMITIDO") {
+        throw new ApiError("Los datos de salud se pueden borrar 24 horas después de declarar consumo", 409);
+      }
       saludes.delete(ins.id);
       fichas.set(ins.id, { ...exigirFicha(ins), saludRegistrada: false });
     },

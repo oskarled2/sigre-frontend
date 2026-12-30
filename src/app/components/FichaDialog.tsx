@@ -17,6 +17,7 @@ import {
   aFormulario,
   errorFicha,
   errorSalud,
+  muestraDeclaracion,
   saludParaEnviar,
   type DatosFicha,
   type Ficha,
@@ -281,7 +282,7 @@ function PanelSalud({ inscripcion, ficha, esPersonal, soloLectura, onFicha }: Pa
         </p>
       )}
 
-      {guardada && !soloLectura && !inscripcion.asistencia && (
+      {guardada && !soloLectura && muestraDeclaracion(inscripcion, guardada.estadoDeclaracion) && (
         <DeclaracionConsumo
           inscripcion={inscripcion}
           salud={guardada}

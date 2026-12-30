@@ -2,6 +2,7 @@
 // Los nombres y estados coinciden con la API de sigre-modulo-cursos (Spring Boot):
 // CursoEventoResponse, CursoEventoRequest, InscripcionResponse, EstadoCurso y EstadoInscripcion.
 
+import type { DisenoDiploma } from "./diploma";
 import type { Certificado } from "./reglas";
 
 export type EstadoCurso = "PROGRAMADO" | "EN_CURSO" | "FINALIZADO" | "CANCELADO";
@@ -24,6 +25,8 @@ export interface CursoEvento {
   estado: EstadoCurso;
   idInstructor: number;
   nombreInstructor: string;
+  /** Diseño con el que se imprimen los diplomas del curso; si falta, el de ECM. */
+  disenoDiploma?: DisenoDiploma;
 
   // Datos que el backend todavía no maneja. Solo existen en el modo demostración;
   // las pantallas los muestran únicamente si vienen.
@@ -43,6 +46,7 @@ export interface CursoEventoRequest {
   lugar: string;
   cupoMaximo: number;
   idInstructor: number;
+  disenoDiploma?: DisenoDiploma;
 }
 
 /** Respuesta de las rutas de inscripciones (InscripcionResponse). */

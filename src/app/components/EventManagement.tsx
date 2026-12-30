@@ -7,6 +7,7 @@ import { Pagination } from "./Pagination";
 import { NewEventDialog } from "./NewEventDialog";
 import type { CursoEvento, CursoEventoRequest, Inscripcion } from "../models/curso";
 import { inscripcionActiva } from "../models/curso";
+import type { DisenoDiploma } from "../models/diploma";
 import { can, type SessionUser } from "../lib/roles";
 
 const PAGE_SIZE = 5;
@@ -20,6 +21,7 @@ interface EventManagementProps {
   onCrearCurso: (datos: CursoEventoRequest) => Promise<boolean>;
   onInscribirse: (idCurso: number) => Promise<void>;
   onCancelarInscripcion: (idInscripcion: number) => Promise<void>;
+  onCambiarDiseno: (idCurso: number, diseno: DisenoDiploma) => Promise<void>;
 }
 
 export function EventManagement({
@@ -30,6 +32,7 @@ export function EventManagement({
   onCrearCurso,
   onInscribirse,
   onCancelarInscripcion,
+  onCambiarDiseno,
 }: EventManagementProps) {
   const [searchQuery, setSearchQuery] = useState(busquedaInicial);
   const [currentPage, setCurrentPage] = useState(1);
@@ -133,6 +136,7 @@ export function EventManagement({
               misInscripciones={misInscripciones}
               onInscribirse={onInscribirse}
               onCancelarInscripcion={onCancelarInscripcion}
+              onCambiarDiseno={onCambiarDiseno}
             />
           </div>
 

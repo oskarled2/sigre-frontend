@@ -14,6 +14,7 @@ import {
   type Inscripcion,
 } from "../models/curso";
 import { formatDateShort } from "../lib/dates";
+import type { DisenoDiploma } from "../models/diploma";
 import { can, type UserRole } from "../lib/roles";
 
 interface EventsTableProps {
@@ -22,9 +23,10 @@ interface EventsTableProps {
   misInscripciones: Inscripcion[];
   onInscribirse: (idCurso: number) => Promise<void>;
   onCancelarInscripcion: (idInscripcion: number) => Promise<void>;
+  onCambiarDiseno: (idCurso: number, diseno: DisenoDiploma) => Promise<void>;
 }
 
-export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onCancelarInscripcion }: EventsTableProps) {
+export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onCancelarInscripcion, onCambiarDiseno }: EventsTableProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [enviando, setEnviando] = useState<number | null>(null);
   const [qrDe, setQrDe] = useState<Inscripcion | null>(null);
@@ -166,6 +168,7 @@ export function EventsTable({ cursos, role, misInscripciones, onInscribirse, onC
           cancelada={misInscripciones.find((i) => i.idCurso === selected.id && !inscripcionActiva(i))}
           onInscribirse={inscribir}
           onCancelarInscripcion={onCancelarInscripcion}
+          onCambiarDiseno={onCambiarDiseno}
           open={selectedId !== null}
           onOpenChange={(open) => !open && setSelectedId(null)}
         />

@@ -126,6 +126,7 @@ a la API real sin tocar la interfaz.
 | Cuentas de participantes e instructores | Conectado |
 | ARL, asistencia con QR, notas y certificados | Conectado (backend v1.1.0) |
 | Verificación pública de certificados | Conectado (backend v1.1.0) |
+| Diplomas en PDF con dos diseños, uno por curso | Conectado |
 | Clases virtuales | Solo en el modo demostración: faltan endpoints (ver `docs/backend/`) |
 | Diseñador de certificados y reportes del administrador | Datos de ejemplo: faltan endpoints |
 

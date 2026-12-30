@@ -21,6 +21,12 @@ import {
   type AfiliacionARL,
   type ResultadoVerificacion,
 } from "../models/reglas";
+import {
+  INSTITUCION_SIN_DATOS_LEGALES,
+  programaDeCurso,
+  type DatosDiploma,
+  type DisenoDiploma,
+} from "../models/diploma";
 import { errorClase, type ClaseVirtual, type ClaseVirtualRequest } from "../models/clase";
 import { todayISO } from "../lib/dates";
 import {
@@ -58,6 +64,11 @@ export interface CursosService {
   calificar(idInscripcion: number, notaTeorica: number, notaPractica: number): Promise<Inscripcion>;
   /** Consulta pública: cualquier empresa puede comprobar un certificado con su número. */
   verificarCertificado(numero: string): Promise<ResultadoVerificacion>;
+
+  /** Datos para imprimir el diploma de una inscripción aprobada. */
+  diploma(idInscripcion: number): Promise<DatosDiploma>;
+  /** Elige el diseño de los diplomas del curso, también de los ya emitidos. */
+  cambiarDisenoDiploma(idCurso: number, diseno: DisenoDiploma): Promise<CursoEvento>;
 
   clasesDeCurso(idCurso: number): Promise<ClaseVirtual[]>;
   /** Crea la clase o, si se indica idClase, la actualiza. */
@@ -120,6 +131,11 @@ export const httpCursosService: CursosService = {
 
   verificarCertificado: (numero) =>
     apiFetch<ResultadoVerificacion>(`/api/certificados/${encodeURIComponent(numero.trim())}/verificacion`),
+
+  diploma: (idInscripcion) => apiFetch<DatosDiploma>(`/api/inscripciones/${idInscripcion}/diploma`),
+
+  cambiarDisenoDiploma: (idCurso, disenoDiploma) =>
+    apiFetch<CursoEvento>(`/api/cursos/${idCurso}/diploma`, { method: "PATCH", body: JSON.stringify({ disenoDiploma }) }),
 
   clasesDeCurso: (idCurso) => apiFetch<ClaseVirtual[]>(`/api/cursos/${idCurso}/clases`),
 
@@ -330,6 +346,35 @@ export function crearServicioDemo(fichas: Pick<FichaService, "obtenerSalud"> = f
         integro: await verificarIntegridad(certificado),
         vigente: certificado.fechaVencimiento >= todayISO(),
       };
+    },
+
+    async diploma(idInscripcion) {
+      await listo;
+      const ins = inscripciones.find((i) => i.id === idInscripcion);
+      if (!ins?.certificado) throw new ApiError("Esta inscripción no tiene certificado", 404);
+      const { certificado } = ins;
+      const curso = cursos.find((c) => c.id === ins.idCurso)!;
+      return {
+        diseno: curso.disenoDiploma ?? "ECM",
+        numero: certificado.numero,
+        nombreParticipante: certificado.nombreUsuario,
+        nombreCurso: certificado.nombreCurso,
+        ...programaDeCurso(certificado.nombreCurso),
+        duracionHoras: certificado.duracionHoras,
+        fechaInicio: curso.fechaInicio.slice(0, 10),
+        fechaFin: curso.fechaFin.slice(0, 10),
+        fechaExpedicion: certificado.fechaExpedicion,
+        arl: arlDe(ins.idUsuario)?.nombreArl,
+        entrenador: curso.nombreInstructor,
+        institucion: INSTITUCION_SIN_DATOS_LEGALES,
+      };
+    },
+
+    async cambiarDisenoDiploma(idCurso, disenoDiploma) {
+      const curso = cursos.find((c) => c.id === idCurso);
+      if (!curso) throw new ApiError("No existe el curso indicado", 404);
+      curso.disenoDiploma = disenoDiploma;
+      return conAforo(curso);
     },
 
     async clasesDeCurso(idCurso) {

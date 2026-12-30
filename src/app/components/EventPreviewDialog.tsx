@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { Calendar, MapPin, Users, Clock, GraduationCap, CheckCircle2, ClipboardList, UserPlus, XCircle } from "lucide-react";
+import { Award, Calendar, MapPin, Users, Clock, GraduationCap, CheckCircle2, ClipboardList, UserPlus, XCircle } from "lucide-react";
 import {
   ESTADO_CURSO_COLOR,
   ESTADO_CURSO_LABEL,
@@ -17,7 +17,10 @@ import {
 } from "../models/curso";
 import { cursosService } from "../services/cursosService";
 import { AsistenciaManual } from "./AsistenciaManual";
+import { DiplomaDialog } from "./DiplomaDialog";
 import { FichaDialog } from "./FichaDialog";
+import { SelectorDiseno } from "./SelectorDiseno";
+import { INSTITUCION_SIN_DATOS_LEGALES, programaDeCurso, type DatosDiploma, type DisenoDiploma } from "../models/diploma";
 import { formatDateLong, formatDateShort, todayISO } from "../lib/dates";
 import { can, type UserRole } from "../lib/roles";
 
@@ -30,6 +33,7 @@ interface EventPreviewDialogProps {
   cancelada?: Inscripcion;
   onInscribirse: (idCurso: number) => Promise<void>;
   onCancelarInscripcion: (idInscripcion: number) => Promise<void>;
+  onCambiarDiseno: (idCurso: number, diseno: DisenoDiploma) => Promise<void>;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
@@ -64,6 +68,7 @@ export function EventPreviewDialog({
   cancelada,
   onInscribirse,
   onCancelarInscripcion,
+  onCambiarDiseno,
   open,
   onOpenChange,
 }: EventPreviewDialogProps) {
@@ -72,6 +77,8 @@ export function EventPreviewDialog({
   const [errorAsistentes, setErrorAsistentes] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [fichaDe, setFichaDe] = useState<Inscripcion | null>(null);
+  const [diploma, setDiploma] = useState<number | DatosDiploma | null>(null);
+  const diseno = curso.disenoDiploma ?? "ECM";
   const conFicha = inscripcion ?? cancelada;
   const enCurso =
     curso.estado === "EN_CURSO" || (curso.estado === "PROGRAMADO" && curso.fechaInicio.slice(0, 10) <= todayISO());
@@ -103,6 +110,24 @@ export function EventPreviewDialog({
 
   const formatCurrency = (amount: number) =>
     new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", minimumFractionDigits: 0 }).format(amount);
+
+  const verMuestra = () =>
+    setDiploma({
+      diseno,
+      numero: "",
+      nombreParticipante: "Nombre del participante",
+      nombreCurso: curso.nombreCurso,
+      ...programaDeCurso(curso.nombreCurso),
+      duracionHoras: curso.duracionHoras,
+      fechaInicio: curso.fechaInicio.slice(0, 10),
+      fechaFin: curso.fechaFin.slice(0, 10),
+      fechaExpedicion: curso.fechaFin.slice(0, 10),
+      entrenador: curso.nombreInstructor,
+      institucion: INSTITUCION_SIN_DATOS_LEGALES,
+    });
+
+  // El diploma se abre en su propia ventana; al cerrarla se vuelve al detalle del curso
+  if (open && diploma !== null) return <DiplomaDialog diploma={diploma} onCerrar={() => setDiploma(null)} />;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -171,6 +196,23 @@ export function EventPreviewDialog({
             </div>
           )}
 
+          {can.gestionarEventos(role) && (
+            <div className="bg-panel-tarjeta border border-panel-linea rounded-lg p-5 mb-6 space-y-3">
+              <h3 className="font-semibold text-white">Diseño del diploma</h3>
+              <p className="text-sm text-panel-texto">Se usa en todos los diplomas de este curso, también en los ya emitidos.</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <SelectorDiseno
+                  valor={diseno}
+                  deshabilitado={enviando}
+                  onCambiar={(d) => accion(() => onCambiarDiseno(curso.id, d))}
+                />
+                <Button variant="outline" onClick={verMuestra}>
+                  <Award className="w-4 h-4" /> Ver muestra
+                </Button>
+              </div>
+            </div>
+          )}
+
           {/* Inscritos (solo personal de ECM) */}
           {esPersonal && (
             <div className="bg-panel-tarjeta border border-panel-linea rounded-lg p-5">
@@ -196,6 +238,16 @@ export function EventPreviewDialog({
                             inscripcion={a}
                             onRegistrada={(r) => setAsistentes((l) => l && l.map((x) => (x.id === r.id ? r : x)))}
                           />
+                        )}
+                        {a.certificado && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            aria-label={`Ver el diploma de ${a.nombreUsuario}`}
+                            onClick={() => setDiploma(a.id)}
+                          >
+                            <Award className="w-4 h-4" /> Diploma
+                          </Button>
                         )}
                         {can.verFichas(role) && (
                           <Button

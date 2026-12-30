@@ -10,6 +10,8 @@ import {
   type DatosFicha,
 } from "../models/ficha";
 import { crearFichaDemo } from "../services/fichaService";
+import { crearServicioDemo } from "../services/cursosService";
+import { codigoQR } from "../models/reglas";
 
 const HOY = "2026-12-30";
 const FICHA: DatosFicha = {
@@ -91,6 +93,25 @@ describe("servicio de la ficha (modo demostración)", () => {
       medioAutorizacion: "FORMATO_FIRMADO",
       fechaAutorizacion: "2026-01-15",
     });
+  });
+
+  it("quien declara consumo no se admite, y guardar la ficha no cambia su declaración", async () => {
+    const fichas = crearFichaDemo();
+    const cursos = crearServicioDemo(fichas);
+    const enCurso = (await cursos.listarCursos()).find((c) => c.estado === "EN_CURSO")!;
+    const inscrito = (await cursos.inscripcionesDeCurso(enCurso.id)).find((i) => !i.asistencia)!;
+    await expect(fichas.declararConsumo(inscrito, { alcohol: true, sustancias: false })).rejects.toThrow("salud");
+    await fichas.guardar(inscrito, FICHA);
+    expect((await fichas.guardarSalud(inscrito, { autoriza: true })).estadoDeclaracion).toBe("PENDIENTE");
+
+    await fichas.declararConsumo(inscrito, { alcohol: true, sustancias: false });
+    expect((await fichas.guardarSalud(inscrito, { grupoSanguineo: "A" })).estadoDeclaracion).toBe("NO_ADMITIDO");
+    const rechazo = await cursos.registrarAsistenciaQR(codigoQR(inscrito)).catch((e: Error) => e.message);
+    expect(rechazo).toMatch(/administración/);
+    expect(rechazo).not.toMatch(/consum|alcohol|sustancia|salud/i);
+
+    await fichas.declararConsumo(inscrito, { alcohol: false, sustancias: false });
+    expect((await cursos.registrarAsistenciaQR(codigoQR(inscrito))).asistencia).toBeTruthy();
   });
 
   it("los documentos dependen del curso y una inscripción cancelada no se cambia", async () => {

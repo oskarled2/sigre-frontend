@@ -111,6 +111,7 @@ a la API real sin tocar la interfaz.
 | GET, PUT | `/api/inscripciones/{id}/ficha` | Ficha de inscripción (participante y administrador) |
 | PUT | `/api/inscripciones/{id}/ficha/requisitos` | Documentos recibidos (administrador) |
 | GET, PUT, DELETE | `/api/inscripciones/{id}/ficha/salud` | Datos de salud (participante y administrador) |
+| PUT | `/api/inscripciones/{id}/ficha/salud/consumo` | Declaración del día: consumo en las últimas 24 horas |
 | GET, POST | `/api/cursos/{id}/clases` | Clases virtuales |
 | PUT, DELETE | `/api/clases/{id}` | Clases virtuales (instructor y administrador) |
 

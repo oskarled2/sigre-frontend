@@ -34,6 +34,7 @@ import {
 import { clasesDemo } from "../mocks/clases";
 import { nombreCompleto, type Cuenta } from "../models/cuenta";
 import { cuentasService } from "./cuentasService";
+import { fichaService, type FichaService } from "./fichaService";
 
 export interface InstructorOpcion {
   id: number;
@@ -133,7 +134,7 @@ export const httpCursosService: CursosService = {
 
 // ---------------------------------------------------------- Modo demostración
 
-export function crearServicioDemo(): CursosService {
+export function crearServicioDemo(fichas: Pick<FichaService, "obtenerSalud"> = fichaService): CursosService {
   let cursos = cursosDemo.map((c) => ({ ...c }));
   let inscripciones = inscripcionesDemo();
   let clases = clasesDemo();
@@ -288,6 +289,13 @@ export function crearServicioDemo(): CursosService {
       const curso = cursos.find((c) => c.id === ins.idCurso)!;
       if (curso.estado !== "EN_CURSO") throw new ApiError("Solo se registra asistencia mientras el curso está en curso", 409);
       if (ins.asistencia) throw new ApiError(`La asistencia de ${ins.nombreUsuario} ya estaba registrada`, 409);
+      // La demostración solo detiene a quien declaró consumo; el servidor también exige la declaración del día.
+      if ((await fichas.obtenerSalud(ins))?.estadoDeclaracion === "NO_ADMITIDO") {
+        throw new ApiError(
+          "Antes de ingresar, el participante debe completar su declaración de hoy en la aplicación o pasar por administración",
+          409,
+        );
+      }
       ins.asistencia = new Date().toISOString().slice(0, 19);
       return copia(ins);
     },

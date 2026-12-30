@@ -2,7 +2,7 @@
 
 import { apiFetch, ApiError, usaBackend } from "./http";
 import type { Inscripcion } from "../models/curso";
-import type { DatosFicha, Ficha, Salud, SaludRequest, TextoAutorizacion } from "../models/ficha";
+import type { Consumo, DatosFicha, Ficha, Salud, SaludRequest, TextoAutorizacion } from "../models/ficha";
 import { aFormulario, limpiar, SALUD_VACIA } from "../models/ficha";
 import { autorizacionDemo, requisitosDemo } from "../mocks/ficha";
 import { inscripcionActiva } from "../models/curso";
@@ -17,6 +17,8 @@ export interface FichaService {
   /** null si no hay datos de salud. */
   obtenerSalud(ins: Inscripcion): Promise<Salud | null>;
   guardarSalud(ins: Inscripcion, datos: SaludRequest): Promise<Salud>;
+  /** Declaración del día; decide si se admite en la capacitación. */
+  declararConsumo(ins: Inscripcion, consumo: Consumo): Promise<Salud>;
   /** Retira la autorización y borra los datos de salud. */
   eliminarSalud(ins: Inscripcion): Promise<void>;
 }
@@ -37,6 +39,7 @@ export const httpFichaService: FichaService = {
   marcarRequisitos: (ins, entregados) => apiFetch(ruta(ins, "/requisitos"), put({ entregados })),
   obtenerSalud: (ins) => nullSiNoExiste(apiFetch<Salud>(ruta(ins, "/salud"))),
   guardarSalud: (ins, datos) => apiFetch(ruta(ins, "/salud"), put(datos)),
+  declararConsumo: (ins, consumo) => apiFetch(ruta(ins, "/salud/consumo"), put(consumo)),
   eliminarSalud: (ins) => apiFetch(ruta(ins, "/salud"), { method: "DELETE" }),
 };
 
@@ -95,9 +98,29 @@ export function crearFichaDemo(): FichaService {
             fechaAutorizacion: fechaFirma ?? new Date().toISOString(),
           }
         : { medioAutorizacion: previa!.medioAutorizacion, fechaAutorizacion: previa!.fechaAutorizacion };
-      const nueva: Salud = { ...limpiar(aFormulario(SALUD_VACIA, datos)), ...constancia };
+      const declaracion = {
+        consumioAlcohol24h: previa?.consumioAlcohol24h ?? null,
+        consumioSustancias24h: previa?.consumioSustancias24h ?? null,
+        estadoDeclaracion: previa?.estadoDeclaracion ?? ("PENDIENTE" as const),
+        declaradoPorPersonal: previa?.declaradoPorPersonal ?? null,
+      };
+      const nueva: Salud = { ...limpiar(aFormulario(SALUD_VACIA, datos)), ...constancia, ...declaracion };
       saludes.set(ins.id, nueva);
       fichas.set(ins.id, { ...ficha, saludRegistrada: true });
+      return structuredClone(nueva);
+    },
+    // Los datos de la demostración se pierden al recargar, por eso no se controla cuánto vale la declaración.
+    async declararConsumo(ins, { alcohol, sustancias }) {
+      exigirActiva(ins);
+      const previa = saludes.get(ins.id);
+      if (!previa) throw new ApiError("Primero guarda los datos de salud", 404);
+      const nueva: Salud = {
+        ...previa,
+        consumioAlcohol24h: alcohol,
+        consumioSustancias24h: sustancias,
+        estadoDeclaracion: alcohol || sustancias ? "NO_ADMITIDO" : "ADMITIDO",
+      };
+      saludes.set(ins.id, nueva);
       return structuredClone(nueva);
     },
     async eliminarSalud(ins) {

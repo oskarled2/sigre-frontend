@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { Navigation } from "./components/Navigation";
 import { EventManagement } from "./components/EventManagement";
@@ -13,13 +13,24 @@ import { HomeView } from "./components/HomeView";
 import { LoginScreen } from "./components/LoginScreen";
 import { Toaster } from "./components/ui/sonner";
 import { toast } from "sonner@2.0.3";
-import { canAccess, type NavId, type SessionUser } from "./lib/roles";
+import { canAccess, type NavId, type SessionUser, type UserRole } from "./lib/roles";
 import type { CursoEvento, CursoEventoRequest, Inscripcion } from "./models/curso";
 import { cursosService } from "./services/cursosService";
-import { usaBackend } from "./services/http";
+import { alVencerSesion, usaBackend } from "./services/http";
+import { cerrarSesion, recuperarSesion } from "./services/sesion";
+
+/** Pantallas que todavía muestran datos de ejemplo aunque haya backend. */
+const SIN_CONECTAR: Record<UserRole, NavId[]> = {
+  participante: ["clases"],
+  instructor: ["clases", "certificados"],
+  administrador: ["clases", "participantes", "instructores", "certificados", "reportes"],
+};
 
 export default function App() {
-  const [user, setUser] = useState<SessionUser | null>(null);
+  const [user, setUser] = useState<SessionUser | null>(() => (usaBackend ? recuperarSesion() : null));
+  const [vencida, setVencida] = useState(false);
+  const sesionActual = useRef(user);
+  sesionActual.current = user;
   const [activeNavItem, setActiveNavItem] = useState<NavId>("inicio");
   const [showAllNews, setShowAllNews] = useState(false);
   const [menuAbierto, setMenuAbierto] = useState(() => window.innerWidth >= 1024);
@@ -40,10 +51,14 @@ export default function App() {
         cursosService.listarCursos(),
         sesion.role === "participante" ? cursosService.inscripcionesDeUsuario(sesion.idUsuario) : Promise.resolve([]),
       ]);
+      // Si mientras tanto salió o entró otra persona, estos datos ya no son suyos
+      if (sesionActual.current !== sesion) return;
       setCursos(listaCursos);
       setMisInscripciones(inscripciones);
     } catch (e) {
-      setErrorCarga(e instanceof Error ? e.message : "No se pudieron cargar los datos");
+      if (sesionActual.current === sesion) {
+        setErrorCarga(e instanceof Error ? e.message : "No se pudieron cargar los datos");
+      }
     } finally {
       setCargando(false);
     }
@@ -55,16 +70,28 @@ export default function App() {
 
   const handleLogin = (sessionUser: SessionUser) => {
     setUser(sessionUser);
+    setVencida(false);
     setActiveNavItem("inicio");
   };
 
-  const handleLogout = () => {
+  const handleLogout = useCallback(() => {
+    if (usaBackend) cerrarSesion();
     setUser(null);
     setActiveNavItem("inicio");
     setShowAllNews(false);
     setCursos([]);
     setMisInscripciones([]);
-  };
+    setErrorCarga(null);
+  }, []);
+
+  useEffect(
+    () =>
+      alVencerSesion(() => {
+        handleLogout();
+        setVencida(true);
+      }),
+    [handleLogout],
+  );
 
   const handleNavigate = (id: NavId) => {
     setShowAllNews(false);
@@ -117,7 +144,7 @@ export default function App() {
   if (!user) {
     return (
       <>
-        <LoginScreen onLogin={handleLogin} />
+        <LoginScreen onLogin={handleLogin} sesionVencida={vencida} />
         <Toaster />
       </>
     );
@@ -200,6 +227,11 @@ export default function App() {
           {!usaBackend && (
             <div className="bg-amber-400/10 border-b border-amber-400/40 px-4 py-2 text-center text-sm text-amber-200">
               Modo demostración: los datos son de prueba y se reinician al recargar la página.
+            </div>
+          )}
+          {usaBackend && !showAllNews && SIN_CONECTAR[user.role].includes(current) && (
+            <div className="bg-amber-400/10 border-b border-amber-400/40 px-4 py-2 text-center text-sm text-amber-200">
+              Esta pantalla todavía no está conectada al servidor: lo que muestra es de ejemplo y no se guarda.
             </div>
           )}
           {errorCarga && (

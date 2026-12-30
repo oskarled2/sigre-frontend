@@ -10,6 +10,12 @@ export const ROL_BACKEND: Record<UserRole, "ASISTENTE" | "INSTRUCTOR" | "ADMIN">
   administrador: "ADMIN",
 };
 
+/** Rol de la página para un rol del backend; el coordinador tiene los mismos permisos que el administrador. */
+export function rolDesdeBackend(rol: string): UserRole | null {
+  if (rol === "COORDINADOR") return "administrador";
+  return (Object.keys(ROL_BACKEND) as UserRole[]).find((r) => ROL_BACKEND[r] === rol) ?? null;
+}
+
 export interface SessionUser {
   role: UserRole;
   /** id_usuario en el backend */
@@ -21,7 +27,7 @@ export interface SessionUser {
 }
 
 // Usuarios de demostración. Son los mismos que crea CargaDatosDemostracion en el backend
-// (perfil dev). Cuando exista el módulo de autenticación (JWT), estos datos vendrán del token.
+// (perfil dev). Con backend no se usan: los datos vienen de POST /api/auth/login.
 export const DEMO_USERS: Record<UserRole, Omit<SessionUser, "email">> = {
   participante: { role: "participante", idUsuario: 3, nombre: "Maria Perez" },
   instructor: { role: "instructor", idUsuario: 2, idInstructor: 1, nombre: "Carlos Ortega" },
@@ -90,6 +96,8 @@ export const can = {
   /** El instructor solo en sus cursos; el administrador en todos. */
   gestionarClases: (role: UserRole) => role !== "participante",
   emitirCertificados: (role: UserRole) => role !== "participante",
+  /** El participante ve la suya; el instructor ninguna, porque incluye datos personales y de salud. */
+  verFichas: (role: UserRole) => role !== "instructor",
 };
 
 // Compara nombres de instructor tolerando apellidos extra

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { enlaceValido, estadoClase, plataforma } from "../models/clase";
+import { enlaceValido, estadoClase, normalizarEnlace, plataforma, superaMeetGratis } from "../models/clase";
 import { crearServicioDemo, type CursosService } from "../services/cursosService";
 
 describe("reglas de clases virtuales", () => {
@@ -23,6 +23,18 @@ describe("reglas de clases virtuales", () => {
     expect(plataforma("https://meet.google.com/abc")).toBe("Google Meet");
     expect(plataforma("https://us02web.zoom.us/j/1")).toBe("Zoom");
     expect(plataforma("https://falsozoom.us/j/1")).toBe("Enlace externo");
+  });
+
+  it("completa el enlace copiado de Meet sin aceptar enlaces inseguros", () => {
+    expect(normalizarEnlace(" meet.google.com/abc-defg-hij ")).toBe("https://meet.google.com/abc-defg-hij");
+    expect(normalizarEnlace("https://zoom.us/j/1")).toBe("https://zoom.us/j/1");
+    expect(enlaceValido(normalizarEnlace("http://zoom.us/j/1"))).toBe(false);
+    expect(enlaceValido(normalizarEnlace("javascript:alert(1)"))).toBe(false);
+  });
+
+  it("avisa cuando la clase pasa de los 60 minutos de Meet gratis", () => {
+    expect(superaMeetGratis("2026-06-15T18:00:00", "2026-06-15T19:00:00")).toBe(false);
+    expect(superaMeetGratis("2026-06-15T18:00:00", "2026-06-15T19:01:00")).toBe(true);
   });
 });
 
@@ -60,5 +72,6 @@ describe("servicio de clases virtuales (modo demostración)", () => {
       servicio.guardarClase({ ...d, inicio: "2099-01-01T08:00:00", fin: "2099-01-01T09:00:00" }),
     ).rejects.toThrow(/fechas del curso/);
     await expect(servicio.guardarClase({ ...d, enlace: "javascript:alert(1)" })).rejects.toThrow(/https/);
+    await expect(servicio.guardarClase({ ...d, enlace: "https://meet.google.com/new" })).rejects.toThrow(/que creaste/);
   });
 });

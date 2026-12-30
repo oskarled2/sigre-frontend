@@ -1,12 +1,22 @@
 import { useState, type FormEvent } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2, Video } from "lucide-react";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import type { CursoEvento } from "../models/curso";
-import { errorClase, type ClaseVirtual, type ClaseVirtualRequest, type MaterialClase } from "../models/clase";
+import {
+  MINUTOS_MEET_GRATIS,
+  NUEVA_REUNION_MEET,
+  errorClase,
+  normalizarEnlace,
+  plataforma,
+  superaMeetGratis,
+  type ClaseVirtual,
+  type ClaseVirtualRequest,
+  type MaterialClase,
+} from "../models/clase";
 import { GRADIENTE } from "../lib/panel";
 import { formatDateShort, todayISO } from "../lib/dates";
 import { cn } from "./ui/utils";
@@ -35,6 +45,10 @@ export function ClaseDialog({ clase, cursos, onGuardar, onCerrar }: ClaseDialogP
   const desde = curso?.fechaInicio.slice(0, 10) ?? "";
   const hasta = curso?.fechaFin.slice(0, 10);
 
+  const avisoMeet =
+    plataforma(normalizarEnlace(enlace)) === "Google Meet" &&
+    superaMeetGratis(`2000-01-01T${horaInicio}`, `2000-01-01T${horaFin}`);
+
   const cambiarMaterial = (i: number, cambio: Partial<MaterialClase>) =>
     setMateriales((prev) => prev.map((m, j) => (j === i ? { ...m, ...cambio } : m)));
 
@@ -49,8 +63,8 @@ export function ClaseDialog({ clase, cursos, onGuardar, onCerrar }: ClaseDialogP
       titulo: titulo.trim(),
       inicio: `${fecha}T${horaInicio}:00`,
       fin: conserva ? clase.fin : `${fecha}T${horaFin}:00`,
-      enlace: enlace.trim(),
-      materiales: materiales.map((m) => ({ nombre: m.nombre.trim(), url: m.url.trim() })),
+      enlace: normalizarEnlace(enlace),
+      materiales: materiales.map((m) => ({ nombre: m.nombre.trim(), url: normalizarEnlace(m.url) })),
     };
     const problema = errorClase(datos, curso);
     setError(problema);
@@ -68,7 +82,7 @@ export function ClaseDialog({ clase, cursos, onGuardar, onCerrar }: ClaseDialogP
           <DialogDescription>Los inscritos en el curso verán la clase, el enlace y los materiales.</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={enviar} noValidate className="space-y-5">
+        <form onSubmit={enviar} noValidate className="min-w-0 space-y-5">
           <div className="space-y-1.5">
             <Label htmlFor="clase-curso">Curso</Label>
             <Select value={idCurso} onValueChange={setIdCurso} disabled={!!clase}>
@@ -125,14 +139,30 @@ export function ClaseDialog({ clase, cursos, onGuardar, onCerrar }: ClaseDialogP
 
           <div className="space-y-1.5">
             <Label htmlFor="clase-enlace">Enlace de la clase</Label>
-            <Input
-              id="clase-enlace"
-              type="url"
-              placeholder="https://meet.google.com/…"
-              value={enlace}
-              onChange={(e) => setEnlace(e.target.value)}
-            />
-            <p className="text-xs text-panel-texto">Sirve con Google Meet, Zoom, Teams, Moodle u otra plataforma.</p>
+            <div className="flex flex-wrap sm:flex-nowrap gap-2">
+              <Input
+                id="clase-enlace"
+                type="url"
+                placeholder="https://meet.google.com/abc-defg-hij"
+                aria-describedby="clase-enlace-ayuda"
+                value={enlace}
+                onChange={(e) => setEnlace(e.target.value)}
+              />
+              <Button asChild variant="outline" className="shrink-0">
+                <a href={NUEVA_REUNION_MEET} target="_blank" rel="noopener noreferrer">
+                  <Video className="w-4 h-4" /> Crear en Google Meet
+                </a>
+              </Button>
+            </div>
+            <p id="clase-enlace-ayuda" className="text-xs text-panel-texto">
+              Crea la reunión con tu cuenta de Google, copia su enlace y pégalo aquí. También sirve Zoom, Teams o Moodle.
+            </p>
+            {avisoMeet && (
+              <p role="status" className="text-xs text-amber-200">
+                Google Meet gratis dura {MINUTOS_MEET_GRATIS} minutos con 3 o más personas. Si no tienes un plan de pago,
+                programa la clase en dos partes.
+              </p>
+            )}
           </div>
 
           <fieldset className="space-y-3">

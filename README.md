@@ -78,6 +78,7 @@ src/app/
   services/http.ts           Cliente HTTP: URL base, JSON y errores ProblemDetail
   services/cursosService.ts  Contrato CursosService con dos implementaciones (API real y demostración)
   services/sesion.ts         Inicio de sesión, recuperación al recargar y cierre
+  services/cuentasService.ts Cuentas de participantes e instructores (solo API real)
   services/fichaService.ts   Ficha de inscripción (API real y demostración)
   mocks/cursos.ts            Datos del modo demostración
   lib/roles.ts               Roles, menú por rol y permisos
@@ -101,6 +102,11 @@ a la API real sin tocar la interfaz.
 | GET | `/api/usuarios/{id}/inscripciones` | Mis inscripciones (participante) |
 | PATCH | `/api/inscripciones/{id}/cancelar` | Cancelar inscripción (participante) |
 | POST | `/api/auth/login` | Inicio de sesión |
+| POST | `/api/auth/clave` | Cambio de contraseña (primer ingreso y Configuración) |
+| GET, POST | `/api/usuarios` | Participantes, Instructores y lista de instructores de un curso nuevo |
+| PUT | `/api/usuarios/{id}` | Editar una cuenta |
+| PATCH | `/api/usuarios/{id}/estado` | Activar o desactivar una cuenta |
+| POST | `/api/usuarios/{id}/clave-temporal` | Dar una contraseña temporal nueva |
 | GET | `/api/autorizacion-salud` | Texto de autorización en la ficha |
 | GET, PUT | `/api/inscripciones/{id}/ficha` | Ficha de inscripción (participante y administrador) |
 | PUT | `/api/inscripciones/{id}/ficha/requisitos` | Documentos recibidos (administrador) |
@@ -116,7 +122,7 @@ a la API real sin tocar la interfaz.
 | Mis participantes (instructor) | Conectado (inscritos de sus cursos) |
 | Inicio de sesión | Conectado (JWT) |
 | Ficha de inscripción, datos de salud y documentos | Conectado |
-| Directorio de participantes e instructores | Datos de ejemplo: falta módulo de usuarios |
+| Cuentas de participantes e instructores | Conectado |
 | ARL, asistencia con QR, notas y certificados | Conectado (backend v1.1.0) |
 | Verificación pública de certificados | Conectado (backend v1.1.0) |
 | Clases virtuales | Solo en el modo demostración: faltan endpoints (ver `docs/backend/`) |

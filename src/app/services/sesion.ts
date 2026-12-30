@@ -17,6 +17,7 @@ interface SesionResponse {
   correo: string;
   rol: string;
   idInstructor?: number | null;
+  debeCambiarClave?: boolean;
 }
 
 interface SesionGuardada {
@@ -26,10 +27,22 @@ interface SesionGuardada {
 }
 
 export async function iniciarSesion(correo: string, clave: string): Promise<SessionUser> {
-  const r = await apiFetch<SesionResponse>("/api/auth/login", {
-    method: "POST",
-    body: JSON.stringify({ correo: correo.trim(), clave }),
-  });
+  return abrir(
+    await apiFetch<SesionResponse>("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ correo: correo.trim(), clave }),
+    }),
+  );
+}
+
+/** Cambia la contraseña propia. El servidor cierra las demás sesiones y entrega una nueva para esta. */
+export async function cambiarClave(actual: string, nueva: string): Promise<SessionUser> {
+  return abrir(
+    await apiFetch<SesionResponse>("/api/auth/clave", { method: "POST", body: JSON.stringify({ actual, nueva }) }),
+  );
+}
+
+function abrir(r: SesionResponse): SessionUser {
   const role = rolDesdeBackend(r.rol);
   if (!role) throw new ApiError("Tu cuenta tiene un rol que esta página no reconoce", 403);
   const usuario: SessionUser = {
@@ -38,6 +51,7 @@ export async function iniciarSesion(correo: string, clave: string): Promise<Sess
     idInstructor: r.idInstructor ?? undefined,
     nombre: r.nombre,
     email: r.correo,
+    debeCambiarClave: r.debeCambiarClave ?? false,
   };
   const guardada: SesionGuardada = { token: r.token, vence: r.vence, usuario };
   sessionStorage.setItem(CLAVE, JSON.stringify(guardada));

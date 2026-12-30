@@ -13,6 +13,8 @@ import {
   Database, Info, Check, Eye, EyeOff
 } from "lucide-react";
 import { toast } from "sonner@2.0.3";
+import { CambiarClave } from "./CambiarClave";
+import { usaBackend } from "../services/http";
 
 interface SettingsDialogProps {
   open: boolean;
@@ -91,6 +93,26 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
       description: "Tus preferencias han sido actualizadas"
     });
   };
+
+  // El servidor solo permite cambiar la contraseña; las demás opciones son del modo demostración.
+  if (usaBackend) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Cambiar contraseña</DialogTitle>
+            <DialogDescription>Se cerrará tu sesión en los demás equipos.</DialogDescription>
+          </DialogHeader>
+          <CambiarClave
+            onCambiada={() => {
+              toast.success("Contraseña cambiada");
+              onOpenChange(false);
+            }}
+          />
+        </DialogContent>
+      </Dialog>
+    );
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

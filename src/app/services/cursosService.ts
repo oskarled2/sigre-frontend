@@ -32,6 +32,8 @@ import {
   instructoresDemo,
 } from "../mocks/cursos";
 import { clasesDemo } from "../mocks/clases";
+import { nombreCompleto, type Cuenta } from "../models/cuenta";
+import { cuentasService } from "./cuentasService";
 
 export interface InstructorOpcion {
   id: number;
@@ -82,14 +84,18 @@ export const httpCursosService: CursosService = {
 
   inscripcionesDeCurso: (idCurso) => apiFetch<Inscripcion[]>(`/api/cursos/${idCurso}/inscripciones`),
 
-  // El backend todavía no expone GET /api/instructores. Mientras tanto se usan los
-  // instructores que ya tienen cursos y, si no hay ninguno, el instructor de demostración (id 1).
+  // Solo los que el servidor acepta en un curso: cuenta activa y licencia vigente.
   listarInstructores: async () => {
-    const cursos = await apiFetch<CursoEvento[]>("/api/cursos");
-    const mapa = new Map<number, string>();
-    cursos.forEach((c) => mapa.set(c.idInstructor, c.nombreInstructor));
-    if (mapa.size === 0) mapa.set(1, "Carlos Ortega");
-    return [...mapa].map(([id, nombre]) => ({ id, nombre }));
+    const cuentas: Cuenta[] = [];
+    let totalPaginas = 1;
+    for (let pagina = 0; pagina < totalPaginas; pagina++) {
+      const r = await cuentasService.buscar({ rol: "INSTRUCTOR", activo: true, pagina, tamano: 100 });
+      cuentas.push(...r.elementos);
+      totalPaginas = r.totalPaginas;
+    }
+    return cuentas
+      .filter((c) => c.idInstructor !== null && c.licencia !== null && c.licencia.vencimiento >= todayISO())
+      .map((c) => ({ id: c.idInstructor!, nombre: nombreCompleto(c) }));
   },
 
   // Rutas propuestas para el backend (ver docs/backend/README.md).

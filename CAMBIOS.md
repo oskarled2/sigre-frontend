@@ -1,5 +1,14 @@
 # Historial de cambios
 
+## Sin publicar · Cuentas de participantes e instructores
+
+- **Participantes e Instructores** muestran las cuentas del backend. El administrador las crea, edita, activa y
+  desactiva, y registra la ARL del participante o la licencia SST del instructor.
+- **Contraseña temporal**: se muestra una sola vez al crear la cuenta o al pedir una nueva.
+- **Primer ingreso**: quien entra con una contraseña temporal debe cambiarla antes de usar la página. En
+  Configuración cada persona puede cambiar la suya cuando quiera.
+- **Nuevo curso** solo ofrece instructores activos con licencia vigente.
+
 ## Sin publicar · Inicio de sesión real y ficha de inscripción
 
 - **Inicio de sesión** con las cuentas del backend. El rol lo indica la cuenta; si la sesión vence, la página

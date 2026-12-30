@@ -24,6 +24,8 @@ export interface SessionUser {
   idInstructor?: number;
   nombre: string;
   email: string;
+  /** Entró con una contraseña temporal: hasta cambiarla el servidor no le permite nada más. */
+  debeCambiarClave?: boolean;
 }
 
 // Usuarios de demostración. Son los mismos que crea CargaDatosDemostracion en el backend

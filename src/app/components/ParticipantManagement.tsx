@@ -10,6 +10,8 @@ import { StatCard } from "./StatCard";
 import type { CursoEvento } from "../models/curso";
 import { can, type SessionUser } from "../lib/roles";
 import { MisParticipantes } from "./MisParticipantes";
+import { GestionCuentas } from "./GestionCuentas";
+import { usaBackend } from "../services/http";
 
 const PAGE_SIZE = 5;
 
@@ -21,11 +23,10 @@ interface ParticipantManagementProps {
 export function ParticipantManagement({ user, cursos }: ParticipantManagementProps) {
   // El instructor ve los inscritos reales de sus cursos (vienen del backend).
   if (user.role === "instructor") return <MisParticipantes user={user} cursos={cursos} />;
-  return <DirectorioParticipantes user={user} />;
+  return usaBackend ? <GestionCuentas rol="ASISTENTE" /> : <DirectorioParticipantes user={user} />;
 }
 
-// Directorio general de participantes (administrador).
-// Pendiente en el backend: módulo de usuarios (GET/POST /api/usuarios). Mientras tanto usa datos de ejemplo.
+// Directorio del modo demostración, con datos de ejemplo.
 function DirectorioParticipantes({ user }: { user: SessionUser }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);

@@ -18,8 +18,6 @@ Sin esto el navegador bloquea las peticiones del frontend (error de CORS en la c
 
 | Prioridad | Endpoint | Para qué |
 |-----------|----------|----------|
-| Alta | `GET /api/instructores` | Lista del selector "Instructor a cargo" al crear un curso |
-| Media | `GET/POST /api/usuarios` | Directorio de participantes del administrador |
 | Media | `GET /api/certificados` y `GET /api/usuarios/{id}/certificados` | Módulo de certificados |
 | Baja | Campos `tipo`, `modalidad`, `costo`, `descripcion` en `CursoEvento` | Hoy solo existen en el modo demostración del frontend |
 

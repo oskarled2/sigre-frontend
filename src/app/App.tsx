@@ -7,6 +7,8 @@ import { ClasesVirtuales } from "./components/ClasesVirtuales";
 import { MisCertificados } from "./components/MisCertificados";
 import { ParticipantManagement } from "./components/ParticipantManagement";
 import { InstructorManagement } from "./components/InstructorManagement";
+import { GestionCuentas } from "./components/GestionCuentas";
+import { CambiarClave } from "./components/CambiarClave";
 import { ReportsManagement } from "./components/ReportsManagement";
 import { AllNewsView } from "./components/AllNewsView";
 import { HomeView } from "./components/HomeView";
@@ -23,7 +25,7 @@ import { cerrarSesion, recuperarSesion } from "./services/sesion";
 const SIN_CONECTAR: Record<UserRole, NavId[]> = {
   participante: ["clases"],
   instructor: ["clases", "certificados"],
-  administrador: ["clases", "participantes", "instructores", "certificados", "reportes"],
+  administrador: ["clases", "certificados", "reportes"],
 };
 
 export default function App() {
@@ -65,7 +67,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (user) cargarDatos(user);
+    if (user && !user.debeCambiarClave) cargarDatos(user);
   }, [user, cargarDatos]);
 
   const handleLogin = (sessionUser: SessionUser) => {
@@ -150,6 +152,32 @@ export default function App() {
     );
   }
 
+  if (user.debeCambiarClave) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-panel-fondo p-4">
+        <div className="w-full max-w-md bg-panel-tarjeta border border-panel-linea rounded-xl p-6 sm:p-8 space-y-6">
+          <div>
+            <h1 className="text-2xl font-bold text-white">Crea tu contraseña</h1>
+            <p className="mt-2 text-panel-texto">
+              Hola, {user.nombre}. Entraste con una contraseña temporal; cámbiala por una que solo tú conozcas.
+            </p>
+          </div>
+          <CambiarClave
+            esTemporal
+            onCambiada={(actualizado) => {
+              handleLogin(actualizado);
+              toast.success("Contraseña cambiada");
+            }}
+          />
+          <button className="text-sm text-panel-menta hover:text-white" onClick={handleLogout}>
+            Salir
+          </button>
+        </div>
+        <Toaster />
+      </main>
+    );
+  }
+
   // Si por algún motivo la pestaña activa no corresponde al rol, se vuelve a Inicio.
   const current: NavId = canAccess(user.role, activeNavItem) ? activeNavItem : "inicio";
 
@@ -184,7 +212,7 @@ export default function App() {
       case "participantes":
         return <ParticipantManagement user={user} cursos={cursos} />;
       case "instructores":
-        return <InstructorManagement />;
+        return usaBackend ? <GestionCuentas key="instructores" rol="INSTRUCTOR" /> : <InstructorManagement />;
       case "certificados":
         return user.role === "participante" ? <MisCertificados user={user} /> : <CertificateManagementNew user={user} />;
       case "reportes":

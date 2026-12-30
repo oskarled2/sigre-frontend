@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { alVencerSesion, apiFetch } from "../services/http";
-import { cerrarSesion, iniciarSesion, recuperarSesion } from "../services/sesion";
+import { cambiarClave, cerrarSesion, iniciarSesion, recuperarSesion } from "../services/sesion";
 
 const en = (horas: number) => new Date(Date.now() + horas * 3_600_000).toISOString();
 const respuesta = (cambio = {}) => ({
@@ -73,6 +73,18 @@ describe("sesión con el backend", () => {
     servidor(401, { detail: "Correo o clave incorrectos" });
     await expect(iniciarSesion("a@ecm.com", "x")).rejects.toThrow("Correo o clave incorrectos");
     expect(vencida).not.toHaveBeenCalled();
+  });
+
+  it("cambiar la contraseña renueva la sesión, salvo que la persona ya haya salido", async () => {
+    servidor(200, respuesta({ debeCambiarClave: true }));
+    expect(await iniciarSesion("instructor@ecm.com", "x")).toMatchObject({ debeCambiarClave: true });
+    servidor(200, respuesta({ token: "nuevo" }));
+    expect(await cambiarClave("x", "y")).toMatchObject({ debeCambiarClave: false });
+
+    const pendiente = cambiarClave("y", "z");
+    cerrarSesion();
+    await expect(pendiente).rejects.toThrow("salido");
+    expect(recuperarSesion()).toBeNull();
   });
 
   it("avisa una sola vez cuando el servidor deja de aceptar la sesión", async () => {

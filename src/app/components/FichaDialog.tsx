@@ -1,13 +1,14 @@
-import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner@2.0.3";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Input } from "./ui/input";
-import { Label } from "./ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Textarea } from "./ui/textarea";
 import { cn } from "./ui/utils";
+import { BotonGuardar, Campo, Problema, SiNo, mensaje } from "./CamposFicha";
+import { DeclaracionConsumo } from "./DeclaracionConsumo";
 import { inscripcionActiva, type Inscripcion } from "../models/curso";
 import {
   FICHA_VACIA,
@@ -16,6 +17,7 @@ import {
   aFormulario,
   errorFicha,
   errorSalud,
+  muestraDeclaracion,
   saludParaEnviar,
   type DatosFicha,
   type Ficha,
@@ -26,65 +28,7 @@ import {
 } from "../models/ficha";
 import { fichaService } from "../services/fichaService";
 import { formatDateLong, todayISO } from "../lib/dates";
-import { GRADIENTE } from "../lib/panel";
 import type { UserRole } from "../lib/roles";
-
-const mensaje = (e: unknown) => (e instanceof Error ? e.message : "Ocurrió un error. Inténtalo de nuevo");
-
-function Campo({ label, opcional, children }: { label: string; opcional?: boolean; children: (id: string) => ReactNode }) {
-  const id = useId();
-  return (
-    <div className="space-y-1.5 min-w-0">
-      <Label htmlFor={id}>
-        {label}
-        {opcional && <span className="font-normal text-panel-texto"> (opcional)</span>}
-      </Label>
-      {children(id)}
-    </div>
-  );
-}
-
-function SiNo({ pregunta, valor, onCambio }: { pregunta: string; valor: boolean | null; onCambio: (v: boolean) => void }) {
-  const nombre = useId();
-  return (
-    <fieldset className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-      <legend className="sr-only">{pregunta}</legend>
-      <span aria-hidden="true" className="text-sm text-white">
-        {pregunta}
-      </span>
-      <span className="flex gap-5">
-        {[true, false].map((opcion) => (
-          <label key={String(opcion)} className="flex items-center gap-2 py-1 text-sm cursor-pointer">
-            <input
-              type="radio"
-              name={nombre}
-              className="w-4 h-4 accent-panel-menta"
-              checked={valor === opcion}
-              onChange={() => onCambio(opcion)}
-            />
-            {opcion ? "Sí" : "No"}
-          </label>
-        ))}
-      </span>
-    </fieldset>
-  );
-}
-
-function BotonGuardar({ guardando, children }: { guardando: boolean; children: ReactNode }) {
-  return (
-    <Button type="submit" disabled={guardando} className={cn(GRADIENTE, "text-panel-tinta hover:brightness-110")}>
-      {guardando ? "Guardando…" : children}
-    </Button>
-  );
-}
-
-function Problema({ children }: { children: string | null }) {
-  return children ? (
-    <p role="alert" className="text-sm text-red-300">
-      {children}
-    </p>
-  ) : null;
-}
 
 interface PanelProps {
   inscripcion: Inscripcion;
@@ -338,6 +282,15 @@ function PanelSalud({ inscripcion, ficha, esPersonal, soloLectura, onFicha }: Pa
         </p>
       )}
 
+      {guardada && !soloLectura && muestraDeclaracion(inscripcion, guardada.estadoDeclaracion) && (
+        <DeclaracionConsumo
+          inscripcion={inscripcion}
+          salud={guardada}
+          esPersonal={esPersonal}
+          onSalud={setGuardada}
+        />
+      )}
+
       <form onSubmit={enviar} noValidate className="min-w-0">
         <fieldset disabled={soloLectura || ocupado} className="min-w-0 space-y-6">
           {pideAutorizacion && !soloLectura && (
@@ -391,16 +344,6 @@ function PanelSalud({ inscripcion, ficha, esPersonal, soloLectura, onFicha }: Pa
                   pregunta="¿El examen médico ocupacional lo declara apto?"
                   valor={form.examenMedicoApto}
                   onCambio={(v) => cambiar({ examenMedicoApto: v })}
-                />
-                <SiNo
-                  pregunta="¿Consumió alcohol en las últimas 24 horas?"
-                  valor={form.consumioAlcohol24h}
-                  onCambio={(v) => cambiar({ consumioAlcohol24h: v })}
-                />
-                <SiNo
-                  pregunta="¿Consumió sustancias psicoactivas en las últimas 24 horas?"
-                  valor={form.consumioSustancias24h}
-                  onCambio={(v) => cambiar({ consumioSustancias24h: v })}
                 />
               </div>
 

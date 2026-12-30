@@ -11,12 +11,14 @@ import {
   MODALIDAD_LABEL,
   admiteInscripcion,
   horario,
+  inscripcionActiva,
   type CursoEvento,
   type Inscripcion,
 } from "../models/curso";
 import { cursosService } from "../services/cursosService";
+import { AsistenciaManual } from "./AsistenciaManual";
 import { FichaDialog } from "./FichaDialog";
-import { formatDateLong, formatDateShort } from "../lib/dates";
+import { formatDateLong, formatDateShort, todayISO } from "../lib/dates";
 import { can, type UserRole } from "../lib/roles";
 
 interface EventPreviewDialogProps {
@@ -71,16 +73,23 @@ export function EventPreviewDialog({
   const [enviando, setEnviando] = useState(false);
   const [fichaDe, setFichaDe] = useState<Inscripcion | null>(null);
   const conFicha = inscripcion ?? cancelada;
+  const enCurso =
+    curso.estado === "EN_CURSO" || (curso.estado === "PROGRAMADO" && curso.fechaInicio.slice(0, 10) <= todayISO());
 
   // El instructor y el administrador ven quiénes están inscritos (GET /api/cursos/{id}/inscripciones).
   useEffect(() => {
     if (!open || !esPersonal) return;
+    // Si se abre otro curso antes de recibir la respuesta, se descarta para no mezclar inscritos
+    let vigente = true;
     setAsistentes(null);
     setErrorAsistentes(null);
     cursosService
       .inscripcionesDeCurso(curso.id)
-      .then(setAsistentes)
-      .catch((e) => setErrorAsistentes(e instanceof Error ? e.message : "Error al cargar inscritos"));
+      .then((l) => vigente && setAsistentes(l))
+      .catch((e) => vigente && setErrorAsistentes(e instanceof Error ? e.message : "Error al cargar inscritos"));
+    return () => {
+      vigente = false;
+    };
   }, [open, esPersonal, curso.id, curso.inscritos]);
 
   const accion = async (fn: () => Promise<void>) => {
@@ -179,8 +188,15 @@ export function EventPreviewDialog({
                         <span className="font-medium text-white">{a.nombreUsuario}</span>{" "}
                         <span className="text-panel-texto">· {a.correoUsuario}</span>
                       </span>
-                      <span className="flex items-center gap-3 text-white">
+                      <span className="flex flex-wrap items-center justify-end gap-3 text-white">
                         {ESTADO_INSCRIPCION_LABEL[a.estado]}
+                        {a.asistencia && <span className="text-green-200">Asistió</span>}
+                        {can.registrarAsistenciaManual(role) && enCurso && inscripcionActiva(a) && !a.asistencia && (
+                          <AsistenciaManual
+                            inscripcion={a}
+                            onRegistrada={(r) => setAsistentes((l) => l && l.map((x) => (x.id === r.id ? r : x)))}
+                          />
+                        )}
                         {can.verFichas(role) && (
                           <Button
                             size="sm"

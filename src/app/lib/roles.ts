@@ -100,6 +100,8 @@ export const can = {
   emitirCertificados: (role: UserRole) => role !== "participante",
   /** El participante ve la suya; el instructor ninguna, porque incluye datos personales y de salud. */
   verFichas: (role: UserRole) => role !== "instructor",
+  /** El instructor la registra leyendo el QR. */
+  registrarAsistenciaManual: (role: UserRole) => role === "administrador",
 };
 
 // Compara nombres de instructor tolerando apellidos extra

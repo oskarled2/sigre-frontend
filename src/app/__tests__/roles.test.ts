@@ -15,6 +15,12 @@ describe("permisos por rol", () => {
     expect(canAccess("instructor", "reportes")).toBe(false);
   });
 
+  it("solo el administrador revisa preinscripciones", () => {
+    expect(canAccess("administrador", "preinscripciones")).toBe(true);
+    expect(canAccess("instructor", "preinscripciones")).toBe(false);
+    expect(canAccess("participante", "preinscripciones")).toBe(false);
+  });
+
   it("solo el participante se inscribe", () => {
     expect(can.inscribirse("participante")).toBe(true);
     expect(can.inscribirse("administrador")).toBe(false);

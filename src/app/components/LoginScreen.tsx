@@ -15,13 +15,15 @@ import { iniciarSesion } from "../services/sesion";
 
 interface LoginScreenProps {
   onLogin: (user: SessionUser) => void;
+  /** Abre el formulario público de inscripción. */
+  onInscribirse: () => void;
   /** El servidor cerró la sesión anterior: se explica por qué hay que entrar de nuevo. */
   sesionVencida?: boolean;
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function LoginScreen({ onLogin, sesionVencida }: LoginScreenProps) {
+export function LoginScreen({ onLogin, onInscribirse, sesionVencida }: LoginScreenProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [verificarAbierto, setVerificarAbierto] = useState(false);
   const [role, setRole] = useState<UserRole>("participante");
@@ -278,10 +280,10 @@ export function LoginScreen({ onLogin, sesionVencida }: LoginScreenProps) {
                       ¿No tienes cuenta?{" "}
                       <button
                         type="button"
-                        onClick={() => toast.info("Registro de participantes", { description: "La inscripción la realiza ECM Training Center. Contáctanos por WhatsApp al (+57) 314-8656932" })}
+                        onClick={onInscribirse}
                         className="text-sm text-panel-menta hover:text-white font-semibold"
                       >
-                        Regístrate aquí
+                        Inscríbete en un curso
                       </button>
                     </div>
                   ) : (

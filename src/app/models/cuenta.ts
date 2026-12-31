@@ -78,27 +78,38 @@ export function aFormularioCuenta(c: Cuenta | null): FormularioCuenta {
     apellido: c?.apellido ?? "",
     correo: c?.correo ?? "",
     licencia: { ...(c?.licencia ?? { especialidad: "", numero: "", vencimiento: "" }) },
-    arl: { ...(c?.arl ?? { nombre: "", nivelRiesgo: "", inicio: "", fin: "" }) },
+    arl: { ...(c?.arl ?? ARL_VACIA) },
   };
 }
 
-const arlVacia = (a: Arl) => !a.nombre.trim() && !a.nivelRiesgo && !a.inicio && !a.fin;
+export const ARL_VACIA: Arl = { nombre: "", nivelRiesgo: "", inicio: "", fin: "" };
 
-/** Primer problema del formulario, o null si se puede enviar. */
-export function errorCuenta(f: FormularioCuenta, rol: RolCuenta, teniaArl: boolean): string | null {
+export const arlVacia = (a: Arl) => !a.nombre.trim() && !a.nivelRiesgo && !a.inicio && !a.fin;
+
+/** Primer problema de los datos de la persona, o null si están bien. */
+export function errorPersona(f: DatosPersona): string | null {
   if (!f.nombre.trim()) return "Escribe el nombre";
   if (!f.apellido.trim()) return "Escribe el apellido";
   if (!/[a-z0-9]/i.test(f.numeroDocumento)) return "Escribe el número de documento";
-  if (!/^\S+@\S+\.\S+$/.test(f.correo.trim())) return "Escribe un correo válido";
+  return /^\S+@\S+\.\S+$/.test(f.correo.trim()) ? null : "Escribe un correo válido";
+}
+
+/** Primer problema de una ARL que se empezó a llenar, o null si está completa. */
+export function errorArl(a: Arl): string | null {
+  if (!a.nombre.trim() || !a.nivelRiesgo || !a.inicio || !a.fin) return "Completa todos los datos de la ARL";
+  return a.fin < a.inicio ? "La cobertura de la ARL no puede terminar antes de empezar" : null;
+}
+
+/** Primer problema del formulario, o null si se puede enviar. */
+export function errorCuenta(f: FormularioCuenta, rol: RolCuenta, teniaArl: boolean): string | null {
+  const problema = errorPersona(f);
+  if (problema) return problema;
   if (rol === "INSTRUCTOR") {
     const l = f.licencia;
     return l.especialidad.trim() && l.numero.trim() && l.vencimiento ? null : "Completa los datos de la licencia SST";
   }
   if (arlVacia(f.arl)) return teniaArl ? "La ARL guardada no se puede borrar; corrige sus datos" : null;
-  if (!f.arl.nombre.trim() || !f.arl.nivelRiesgo || !f.arl.inicio || !f.arl.fin) {
-    return "Completa todos los datos de la ARL o déjalos vacíos";
-  }
-  return f.arl.fin < f.arl.inicio ? "La cobertura de la ARL no puede terminar antes de empezar" : null;
+  return errorArl(f.arl);
 }
 
 export function cuentaParaEnviar(f: FormularioCuenta, rol: RolCuenta): CuentaRequest {

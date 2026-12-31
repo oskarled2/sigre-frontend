@@ -14,6 +14,7 @@ import { AllNewsView } from "./components/AllNewsView";
 import { HomeView } from "./components/HomeView";
 import { LoginScreen } from "./components/LoginScreen";
 import { Preinscripcion } from "./components/Preinscripcion";
+import { GestionDocumentos } from "./components/GestionDocumentos";
 import { GestionPreinscripciones } from "./components/GestionPreinscripciones";
 import { Toaster } from "./components/ui/sonner";
 import { toast } from "sonner@2.0.3";
@@ -251,6 +252,8 @@ export default function App() {
         return <ParticipantManagement user={user} cursos={cursos} />;
       case "preinscripciones":
         return <GestionPreinscripciones cursos={cursos} onAprobada={() => cargarDatos(user)} />;
+      case "documentos":
+        return <GestionDocumentos role={user.role} />;
       case "instructores":
         return usaBackend ? <GestionCuentas key="instructores" rol="INSTRUCTOR" /> : <InstructorManagement />;
       case "certificados":

@@ -1,6 +1,8 @@
 // Ficha de inscripción. Los nombres y las reglas coinciden con la API de sigre-modulo-cursos:
 // FichaRequest, FichaResponse, SaludRequest y SaludResponse.
 
+import type { Requisito } from "./documento";
+
 export type Regimen = "CONTRIBUTIVO" | "SUBSIDIADO" | "EXCEPTUADO" | "ESPECIAL";
 
 export const REGIMEN_LABEL: Record<Regimen, string> = {
@@ -25,12 +27,6 @@ export interface DatosFicha {
   afp: string;
   contactoEmergencia: string;
   telefonoEmergencia: string;
-}
-
-export interface Requisito {
-  codigo: string;
-  descripcion: string;
-  entregado: boolean;
 }
 
 /** Respuesta de GET y PUT /api/inscripciones/{id}/ficha. */

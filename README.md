@@ -112,6 +112,9 @@ a la API real sin tocar la interfaz.
 | PUT | `/api/usuarios/{id}` | Editar una cuenta |
 | PATCH | `/api/usuarios/{id}/estado` | Activar o desactivar una cuenta |
 | POST | `/api/usuarios/{id}/clave-temporal` | Dar una contraseña temporal nueva |
+| POST, GET, DELETE | `/api/inscripciones/{id}/ficha/documentos/{requisito}` | Archivo de un requisito (participante y administrador) |
+| PUT | `/api/inscripciones/{id}/ficha/documentos/{requisito}/revision` | Aprobar un documento o pedir corregirlo (administrador) |
+| GET | `/api/documentos/pendientes` | Inscripciones con documentos por revisar (administrador) |
 | GET | `/api/autorizacion-salud` | Texto de autorización en la ficha |
 | GET, PUT | `/api/inscripciones/{id}/ficha` | Ficha de inscripción (participante y administrador) |
 | PUT | `/api/inscripciones/{id}/ficha/requisitos` | Documentos recibidos (administrador) |
@@ -127,7 +130,7 @@ a la API real sin tocar la interfaz.
 | Cursos e inscripciones | Conectado a la API |
 | Mis participantes (instructor) | Conectado (inscritos de sus cursos) |
 | Inicio de sesión | Conectado (JWT) |
-| Ficha de inscripción, datos de salud y documentos | Conectado |
+| Ficha de inscripción, datos de salud, y carga y revisión de documentos | Conectado |
 | Preinscripción por enlace o QR (`/?inscripcion` o `/?inscripcion=<id del curso>`) y su revisión | Conectado |
 | Cuentas de participantes e instructores | Conectado |
 | ARL, asistencia con QR, notas y certificados | Conectado (backend v1.1.0) |

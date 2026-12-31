@@ -1,6 +1,7 @@
 // Datos de la ficha para el modo demostración. Con backend, el texto y los requisitos vienen de la API.
 
-import type { Requisito, TextoAutorizacion } from "../models/ficha";
+import type { Requisito } from "../models/documento";
+import type { TextoAutorizacion } from "../models/ficha";
 
 export const autorizacionDemo: TextoAutorizacion = {
   version: "demo",
@@ -35,5 +36,11 @@ const CONFINADOS: [string, string][] = [
 export function requisitosDemo(nombreCurso: string): Requisito[] {
   const nombre = nombreCurso.toLowerCase();
   const lista = nombre.includes("confinado") ? CONFINADOS : nombre.includes("altura") ? ALTURAS : [];
-  return lista.map(([codigo, descripcion]) => ({ codigo, descripcion, entregado: false }));
+  return lista.map(([codigo, descripcion]) => ({
+    codigo,
+    descripcion,
+    entregado: false,
+    salud: codigo.startsWith("APTITUD_MEDICA"),
+    documento: null,
+  }));
 }

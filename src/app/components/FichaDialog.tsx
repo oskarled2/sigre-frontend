@@ -6,10 +6,10 @@ import { Input } from "./ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Textarea } from "./ui/textarea";
-import { cn } from "./ui/utils";
 import { CamposDatosFicha } from "./CamposDatosFicha";
 import { BotonGuardar, Campo, Problema, SiNo, mensaje } from "./CamposFicha";
 import { DeclaracionConsumo } from "./DeclaracionConsumo";
+import { PanelDocumentos } from "./PanelDocumentos";
 import { inscripcionActiva, type Inscripcion } from "../models/curso";
 import {
   FICHA_VACIA,
@@ -161,7 +161,12 @@ function PanelSalud({ inscripcion, ficha, esPersonal, soloLectura, onFicha }: Pa
       setGuardada(null);
       setForm(SALUD_VACIA);
       setFechaFirma("");
-      onFicha({ ...ficha, saludRegistrada: false });
+      // El servidor también borra los certificados médicos
+      onFicha({
+        ...ficha,
+        saludRegistrada: false,
+        requisitos: ficha.requisitos.map((r) => (r.salud ? { ...r, documento: null } : r)),
+      });
       toast.success("Datos de salud eliminados");
     } catch (err) {
       setError(mensaje(err));
@@ -293,7 +298,7 @@ function PanelSalud({ inscripcion, ficha, esPersonal, soloLectura, onFicha }: Pa
         <div className="border-t border-panel-linea pt-4 flex flex-wrap items-center justify-between gap-3">
           {confirmando ? (
             <>
-              <p className="text-sm text-white">Se borrarán los datos de salud y no se podrán recuperar.</p>
+              <p className="text-sm text-white">Se borrarán los datos de salud y los certificados médicos cargados, y no se podrán recuperar.</p>
               <div className="flex gap-2">
                 <Button type="button" size="sm" variant="outline" disabled={ocupado} onClick={() => setConfirmando(false)}>
                   Conservarlos
@@ -327,70 +332,15 @@ function PanelSalud({ inscripcion, ficha, esPersonal, soloLectura, onFicha }: Pa
   );
 }
 
-function PanelDocumentos({ inscripcion, ficha, esPersonal, soloLectura, onFicha }: PanelProps & { ficha: Ficha }) {
-  const [error, setError] = useState<string | null>(null);
-  const [guardando, setGuardando] = useState(false);
-  const { requisitos } = ficha;
-  const recibidos = requisitos.filter((r) => r.entregado);
-
-  if (requisitos.length === 0) return <p className="text-sm text-panel-texto">Este curso no pide documentos.</p>;
-
-  const marcar = async (codigo: string, entregado: boolean) => {
-    const codigos = recibidos.map((r) => r.codigo).filter((c) => c !== codigo);
-    setError(null);
-    setGuardando(true);
-    try {
-      onFicha(await fichaService.marcarRequisitos(inscripcion, entregado ? [...codigos, codigo] : codigos));
-    } catch (e) {
-      setError(mensaje(e));
-    } finally {
-      setGuardando(false);
-    }
-  };
-
-  return (
-    <div className="space-y-4">
-      <p className="text-sm text-panel-texto">
-        {recibidos.length} de {requisitos.length} documentos recibidos.
-        {!esPersonal && " ECM los marca cuando los recibe."}
-      </p>
-      <ul className="divide-y divide-panel-linea">
-        {requisitos.map((r) => (
-          <li key={r.codigo} className="py-3 text-sm">
-            {esPersonal ? (
-              <label className="flex items-start gap-3 cursor-pointer text-white">
-                <input
-                  type="checkbox"
-                  className="mt-0.5 w-4 h-4 shrink-0 accent-panel-menta"
-                  checked={r.entregado}
-                  disabled={guardando || soloLectura}
-                  onChange={(e) => marcar(r.codigo, e.target.checked)}
-                />
-                {r.descripcion}
-              </label>
-            ) : (
-              <div className="flex items-start justify-between gap-4">
-                <span className="text-white">{r.descripcion}</span>
-                <span className={cn("shrink-0", r.entregado ? "text-green-200" : "text-panel-texto")}>
-                  {r.entregado ? "Recibido" : "Pendiente"}
-                </span>
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-      <Problema>{error}</Problema>
-    </div>
-  );
-}
-
 interface FichaDialogProps {
   inscripcion: Inscripcion;
   role: UserRole;
+  /** Pestaña con la que se abre. */
+  inicial?: "datos" | "documentos";
   onCerrar: () => void;
 }
 
-export function FichaDialog({ inscripcion, role, onCerrar }: FichaDialogProps) {
+export function FichaDialog({ inscripcion, role, inicial = "datos", onCerrar }: FichaDialogProps) {
   // undefined: cargando; null: todavía no se ha llenado
   const [ficha, setFicha] = useState<Ficha | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
@@ -431,7 +381,7 @@ export function FichaDialog({ inscripcion, role, onCerrar }: FichaDialogProps) {
 
         {soloLectura && (
           <p className="text-sm text-amber-200">
-            La inscripción está cancelada: la ficha no se puede cambiar, pero sí se pueden borrar los datos de salud.
+            La inscripción está cancelada: la ficha no se puede cambiar, pero sí se pueden borrar los datos de salud y los documentos.
           </p>
         )}
 
@@ -447,7 +397,7 @@ export function FichaDialog({ inscripcion, role, onCerrar }: FichaDialogProps) {
             <p className="text-sm text-panel-texto">Cargando…</p>
           )
         ) : (
-          <Tabs defaultValue="datos" onValueChange={(v) => v === "salud" && setVerSalud(true)} className="min-w-0 gap-5">
+          <Tabs defaultValue={inicial} onValueChange={(v) => v === "salud" && setVerSalud(true)} className="min-w-0 gap-5">
             <TabsList className="w-full">
               <TabsTrigger value="datos">Datos generales</TabsTrigger>
               <TabsTrigger value="salud">Salud</TabsTrigger>

@@ -1,4 +1,4 @@
-import { Award, BarChart3, CalendarDays, ClipboardList, GraduationCap, Home, User, Users, Video, type LucideIcon } from "lucide-react";
+import { Award, BarChart3, CalendarDays, ClipboardList, FileCheck, GraduationCap, Home, User, Users, Video, type LucideIcon } from "lucide-react";
 import { cn } from "./ui/utils";
 import { navItemsFor, ROLE_LABEL, type NavId, type SessionUser } from "../lib/roles";
 
@@ -16,6 +16,7 @@ const ICONOS: Record<NavId, LucideIcon> = {
   eventos: CalendarDays,
   clases: Video,
   preinscripciones: ClipboardList,
+  documentos: FileCheck,
   participantes: Users,
   instructores: GraduationCap,
   certificados: Award,

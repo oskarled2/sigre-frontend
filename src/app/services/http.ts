@@ -36,14 +36,15 @@ const MENSAJE_ESTADO: Record<number, string> = {
   500: "El servidor tuvo un problema. Inténtalo de nuevo",
 };
 
-export async function apiFetch<T>(ruta: string, init: RequestInit = {}): Promise<T> {
+async function pedir(ruta: string, init: RequestInit): Promise<Response> {
   const enviado = token;
   let respuesta: Response;
   try {
     respuesta = await fetch(`${API_URL}${ruta}`, {
       ...init,
       headers: {
-        "Content-Type": "application/json",
+        // Con un archivo, el navegador pone el tipo y el separador de las partes
+        ...(!(init.body instanceof FormData) && { "Content-Type": "application/json" }),
         Accept: "application/json",
         ...(enviado && { Authorization: `Bearer ${enviado}` }),
         ...init.headers,
@@ -77,6 +78,16 @@ export async function apiFetch<T>(ruta: string, init: RequestInit = {}): Promise
     throw new ApiError(mensaje, respuesta.status);
   }
 
+  return respuesta;
+}
+
+export async function apiFetch<T>(ruta: string, init: RequestInit = {}): Promise<T> {
+  const respuesta = await pedir(ruta, init);
   if (respuesta.status === 204) return undefined as T;
   return (await respuesta.json()) as T;
+}
+
+/** Descarga un archivo protegido por la sesión. */
+export async function apiArchivo(ruta: string): Promise<Blob> {
+  return (await pedir(ruta, { headers: { Accept: "*/*" } })).blob();
 }

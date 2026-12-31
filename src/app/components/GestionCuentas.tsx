@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Copy, KeyRound, Pencil, Plus, Search, UserCheck, UserX } from "lucide-react";
+import { KeyRound, Pencil, Plus, Search, UserCheck, UserX } from "lucide-react";
 import { toast } from "sonner@2.0.3";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Input } from "./ui/input";
 import { cn } from "./ui/utils";
+import { ClaveTemporalDialog } from "./ClaveTemporalDialog";
 import { CuentaDialog } from "./CuentaDialog";
 import { formatDateShort, todayISO } from "../lib/dates";
 import { GRADIENTE } from "../lib/panel";
@@ -127,15 +128,6 @@ export function GestionCuentas({ rol }: { rol: RolCuenta }) {
       if (accion === "desactivar") await cambiarEstado(cuenta, false);
       else setEntrega(await cuentasService.asignarClaveTemporal(cuenta.id));
     });
-
-  const copiar = async (clave: string) => {
-    try {
-      await navigator.clipboard.writeText(clave);
-      toast.success("Contraseña copiada");
-    } catch {
-      toast.error("No se pudo copiar", { description: "Selecciónala y cópiala a mano" });
-    }
-  };
 
   return (
     <div className="p-4 sm:p-8">
@@ -316,37 +308,7 @@ export function GestionCuentas({ rol }: { rol: RolCuenta }) {
         )}
       </Dialog>
 
-      {/* Solo se cierra con su botón (sin la X ni Escape): la contraseña no se puede recuperar después */}
-      <Dialog open={!!entrega}>
-        {entrega && (
-          <DialogContent className="sm:max-w-md [&>button]:hidden">
-            <DialogHeader>
-              <DialogTitle>Contraseña temporal</DialogTitle>
-              <DialogDescription>
-                Entrégasela a {nombreCompleto(entrega.cuenta)}. No se vuelve a mostrar; al entrar tendrá que cambiarla.
-              </DialogDescription>
-            </DialogHeader>
-            <dl className="space-y-3">
-              <div>
-                <dt className="text-sm text-panel-texto">Correo</dt>
-                <dd className="text-white break-words">{entrega.cuenta.correo}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-panel-texto">Contraseña temporal</dt>
-                <dd className="font-mono text-xl text-white select-all">{entrega.claveTemporal}</dd>
-              </div>
-            </dl>
-            <div className="flex justify-end gap-3">
-              <Button variant="outline" onClick={() => copiar(entrega.claveTemporal)}>
-                <Copy className="w-4 h-4" /> Copiar
-              </Button>
-              <Button className={cn(GRADIENTE, "text-panel-tinta hover:brightness-110")} onClick={() => setEntrega(null)}>
-                Ya la entregué
-              </Button>
-            </div>
-          </DialogContent>
-        )}
-      </Dialog>
+      {entrega && <ClaveTemporalDialog entrega={entrega} onCerrar={() => setEntrega(null)} />}
     </div>
   );
 }

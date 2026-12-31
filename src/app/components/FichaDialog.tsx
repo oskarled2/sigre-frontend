@@ -7,12 +7,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Textarea } from "./ui/textarea";
 import { cn } from "./ui/utils";
+import { CamposDatosFicha } from "./CamposDatosFicha";
 import { BotonGuardar, Campo, Problema, SiNo, mensaje } from "./CamposFicha";
 import { DeclaracionConsumo } from "./DeclaracionConsumo";
 import { inscripcionActiva, type Inscripcion } from "../models/curso";
 import {
   FICHA_VACIA,
-  REGIMEN_LABEL,
   SALUD_VACIA,
   aFormulario,
   errorFicha,
@@ -21,7 +21,6 @@ import {
   saludParaEnviar,
   type DatosFicha,
   type Ficha,
-  type Regimen,
   type Salud,
   type SaludRequest,
   type TextoAutorizacion,
@@ -46,20 +45,6 @@ function PanelDatos({ inscripcion, ficha, soloLectura, onFicha }: PanelProps) {
   const [guardando, setGuardando] = useState(false);
 
   const cambiar = (cambio: Partial<DatosFicha>) => setForm((f) => ({ ...f, ...cambio }));
-  const texto = (campo: keyof DatosFicha, label: string, maxLength: number, extra?: { opcional?: boolean; type?: string }) => (
-    <Campo label={label} opcional={extra?.opcional}>
-      {(id) => (
-        <Input
-          id={id}
-          type={extra?.type ?? "text"}
-          maxLength={maxLength}
-          value={form[campo] as string}
-          onChange={(e) => cambiar({ [campo]: e.target.value })}
-        />
-      )}
-    </Campo>
-  );
-
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
     const problema = errorFicha(form, todayISO());
@@ -79,64 +64,7 @@ function PanelDatos({ inscripcion, ficha, soloLectura, onFicha }: PanelProps) {
   return (
     <form onSubmit={enviar} noValidate className="min-w-0">
       <fieldset disabled={soloLectura || guardando} className="min-w-0 space-y-6">
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Campo label="Fecha de nacimiento">
-            {(id) => (
-              <Input
-                id={id}
-                type="date"
-                max={todayISO()}
-                value={form.fechaNacimiento}
-                onChange={(e) => cambiar({ fechaNacimiento: e.target.value })}
-              />
-            )}
-          </Campo>
-          {texto("telefono", "Teléfono", 20, { type: "tel" })}
-          {texto("nivelEducativo", "Nivel educativo", 60)}
-          {texto("cargo", "Cargo", 100)}
-          {texto("empresa", "Empresa", 200, { opcional: true })}
-          {texto("areaTrabajo", "Área de trabajo", 60, { opcional: true })}
-          {texto("sector", "Sector económico", 60, { opcional: true })}
-        </div>
-
-        <SiNo
-          pregunta="¿Sabe leer y escribir?"
-          valor={form.leeYEscribe}
-          onCambio={(leeYEscribe) => cambiar({ leeYEscribe })}
-        />
-
-        <div className="space-y-4">
-          <h3 className="font-semibold text-white">Seguridad social</h3>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {texto("eps", "EPS", 80)}
-            <Campo label="Régimen de salud">
-              {(id) => (
-                <Select value={form.regimen} onValueChange={(v) => cambiar({ regimen: v as Regimen })}>
-                  <SelectTrigger id={id}>
-                    <SelectValue placeholder="Selecciona el régimen" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.entries(REGIMEN_LABEL).map(([valor, label]) => (
-                      <SelectItem key={valor} value={valor}>
-                        {label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            </Campo>
-            {texto("arl", "ARL", 80)}
-            {texto("afp", "Fondo de pensiones", 80, { opcional: true })}
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <h3 className="font-semibold text-white">En caso de emergencia</h3>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {texto("contactoEmergencia", "Nombre del contacto", 150)}
-            {texto("telefonoEmergencia", "Teléfono del contacto", 20, { type: "tel" })}
-          </div>
-        </div>
+        <CamposDatosFicha form={form} onCambio={cambiar} />
 
         <Problema>{error}</Problema>
         {!soloLectura && (

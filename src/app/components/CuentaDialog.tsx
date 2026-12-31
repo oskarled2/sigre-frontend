@@ -1,14 +1,12 @@
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Input } from "./ui/input";
-import { Label } from "./ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { cn } from "./ui/utils";
+import { Campo } from "./CamposFicha";
+import { CamposArl, CamposPersona } from "./CamposPersona";
 import { GRADIENTE } from "../lib/panel";
 import {
-  NIVELES_ARL,
-  TIPO_DOCUMENTO_LABEL,
   aFormularioCuenta,
   cuentaParaEnviar,
   errorCuenta,
@@ -16,18 +14,7 @@ import {
   type CuentaRequest,
   type FormularioCuenta,
   type RolCuenta,
-  type TipoDocumento,
 } from "../models/cuenta";
-
-function Campo({ label, children }: { label: string; children: (id: string) => ReactNode }) {
-  const id = useId();
-  return (
-    <div className="space-y-1.5 min-w-0">
-      <Label htmlFor={id}>{label}</Label>
-      {children(id)}
-    </div>
-  );
-}
 
 interface CuentaDialogProps {
   rol: RolCuenta;
@@ -53,7 +40,6 @@ export function CuentaDialog({ rol, cuenta, onCerrar, onGuardar }: CuentaDialogP
   );
   const licencia = (cambio: Partial<FormularioCuenta["licencia"]>) =>
     setForm((f) => ({ ...f, licencia: { ...f.licencia, ...cambio } }));
-  const arl = (cambio: Partial<FormularioCuenta["arl"]>) => setForm((f) => ({ ...f, arl: { ...f.arl, ...cambio } }));
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
@@ -81,33 +67,7 @@ export function CuentaDialog({ rol, cuenta, onCerrar, onGuardar }: CuentaDialogP
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={enviar} noValidate className="space-y-6">
-          <div className="grid sm:grid-cols-2 gap-4">
-            {texto("Nombres", form.nombre, (nombre) => setForm({ ...form, nombre }), 100)}
-            {texto("Apellidos", form.apellido, (apellido) => setForm({ ...form, apellido }), 100)}
-            <Campo label="Tipo de documento">
-              {(id) => (
-                <Select
-                  value={form.tipoDocumento}
-                  onValueChange={(v) => setForm({ ...form, tipoDocumento: v as TipoDocumento })}
-                >
-                  <SelectTrigger id={id}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.entries(TIPO_DOCUMENTO_LABEL).map(([valor, label]) => (
-                      <SelectItem key={valor} value={valor}>
-                        {label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            </Campo>
-            {texto("Número de documento", form.numeroDocumento, (v) => setForm({ ...form, numeroDocumento: v }), 30)}
-            <div className="sm:col-span-2">
-              {texto("Correo electrónico", form.correo, (correo) => setForm({ ...form, correo }), 100, "email")}
-            </div>
-          </div>
+          <CamposPersona form={form} onCambio={(cambio) => setForm((f) => ({ ...f, ...cambio }))} />
 
           {rol === "INSTRUCTOR" ? (
             <fieldset className="space-y-4">
@@ -126,27 +86,7 @@ export function CuentaDialog({ rol, cuenta, onCerrar, onGuardar }: CuentaDialogP
               <p className="text-sm text-panel-texto">
                 Para inscribirse en cursos de alturas necesita nivel V y cobertura durante todo el curso.
               </p>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {texto("Nombre de la ARL", form.arl.nombre, (nombre) => arl({ nombre }), 100)}
-                <Campo label="Nivel de riesgo">
-                  {(id) => (
-                    <Select value={form.arl.nivelRiesgo} onValueChange={(nivelRiesgo) => arl({ nivelRiesgo })}>
-                      <SelectTrigger id={id}>
-                        <SelectValue placeholder="Selecciona el nivel" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {NIVELES_ARL.map((n) => (
-                          <SelectItem key={n} value={n}>
-                            Nivel {n}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  )}
-                </Campo>
-                {texto("Cobertura desde", form.arl.inicio, (inicio) => arl({ inicio }), 10, "date")}
-                {texto("Cobertura hasta", form.arl.fin, (fin) => arl({ fin }), 10, "date")}
-              </div>
+              <CamposArl arl={form.arl} onCambio={(cambio) => setForm((f) => ({ ...f, arl: { ...f.arl, ...cambio } }))} />
             </fieldset>
           )}
 

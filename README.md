@@ -79,6 +79,7 @@ src/app/
   services/cursosService.ts  Contrato CursosService con dos implementaciones (API real y demostración)
   services/sesion.ts         Inicio de sesión, recuperación al recargar y cierre
   services/cuentasService.ts Cuentas de participantes e instructores (solo API real)
+  services/preinscripcionService.ts  Preinscripción por enlace (API real y demostración)
   services/fichaService.ts   Ficha de inscripción (API real y demostración)
   mocks/cursos.ts            Datos del modo demostración
   lib/roles.ts               Roles, menú por rol y permisos
@@ -103,6 +104,10 @@ a la API real sin tocar la interfaz.
 | PATCH | `/api/inscripciones/{id}/cancelar` | Cancelar inscripción (participante) |
 | POST | `/api/auth/login` | Inicio de sesión |
 | POST | `/api/auth/clave` | Cambio de contraseña (primer ingreso y Configuración) |
+| GET | `/api/publico/cursos`, `/api/publico/autorizacion-datos` | Formulario público de inscripción |
+| POST | `/api/publico/preinscripciones` | Enviar la solicitud, sin cuenta |
+| GET | `/api/preinscripciones` | Preinscripciones (administrador) |
+| POST | `/api/preinscripciones/{id}/aprobar`, `/api/preinscripciones/{id}/rechazar` | Revisar una solicitud (administrador) |
 | GET, POST | `/api/usuarios` | Participantes, Instructores y lista de instructores de un curso nuevo |
 | PUT | `/api/usuarios/{id}` | Editar una cuenta |
 | PATCH | `/api/usuarios/{id}/estado` | Activar o desactivar una cuenta |
@@ -123,6 +128,7 @@ a la API real sin tocar la interfaz.
 | Mis participantes (instructor) | Conectado (inscritos de sus cursos) |
 | Inicio de sesión | Conectado (JWT) |
 | Ficha de inscripción, datos de salud y documentos | Conectado |
+| Preinscripción por enlace o QR (`/?inscripcion` o `/?inscripcion=<id del curso>`) y su revisión | Conectado |
 | Cuentas de participantes e instructores | Conectado |
 | ARL, asistencia con QR, notas y certificados | Conectado (backend v1.1.0) |
 | Verificación pública de certificados | Conectado (backend v1.1.0) |

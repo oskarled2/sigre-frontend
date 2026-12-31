@@ -13,11 +13,14 @@ import { ReportsManagement } from "./components/ReportsManagement";
 import { AllNewsView } from "./components/AllNewsView";
 import { HomeView } from "./components/HomeView";
 import { LoginScreen } from "./components/LoginScreen";
+import { Preinscripcion } from "./components/Preinscripcion";
+import { GestionPreinscripciones } from "./components/GestionPreinscripciones";
 import { Toaster } from "./components/ui/sonner";
 import { toast } from "sonner@2.0.3";
 import { canAccess, type NavId, type SessionUser, type UserRole } from "./lib/roles";
 import type { CursoEvento, CursoEventoRequest, Inscripcion } from "./models/curso";
 import type { DisenoDiploma } from "./models/diploma";
+import { cursoDelEnlace } from "./models/preinscripcion";
 import { cursosService } from "./services/cursosService";
 import { alVencerSesion, usaBackend } from "./services/http";
 import { cerrarSesion, recuperarSesion } from "./services/sesion";
@@ -34,6 +37,8 @@ export default function App() {
   const [vencida, setVencida] = useState(false);
   const sesionActual = useRef(user);
   sesionActual.current = user;
+  // Enlace público de inscripción (?inscripcion): se atiende sin iniciar sesión
+  const [enlace, setEnlace] = useState(() => cursoDelEnlace(window.location.search));
   const [activeNavItem, setActiveNavItem] = useState<NavId>("inicio");
   const [showAllNews, setShowAllNews] = useState(false);
   const [menuAbierto, setMenuAbierto] = useState(() => window.innerWidth >= 1024);
@@ -70,6 +75,18 @@ export default function App() {
   useEffect(() => {
     if (user && !user.debeCambiarClave) cargarDatos(user);
   }, [user, cargarDatos]);
+
+  useEffect(() => {
+    const alVolver = () => setEnlace(cursoDelEnlace(window.location.search));
+    window.addEventListener("popstate", alVolver);
+    return () => window.removeEventListener("popstate", alVolver);
+  }, []);
+
+  const irA = (consulta: string) => {
+    window.history.pushState(null, "", window.location.pathname + consulta);
+    setEnlace(cursoDelEnlace(consulta));
+    window.scrollTo(0, 0);
+  };
 
   const handleLogin = (sessionUser: SessionUser) => {
     setUser(sessionUser);
@@ -154,10 +171,19 @@ export default function App() {
     }
   };
 
+  if (enlace !== null) {
+    return (
+      <>
+        <Preinscripcion curso={enlace} onSalir={() => irA("")} />
+        <Toaster />
+      </>
+    );
+  }
+
   if (!user) {
     return (
       <>
-        <LoginScreen onLogin={handleLogin} sesionVencida={vencida} />
+        <LoginScreen onLogin={handleLogin} onInscribirse={() => irA("?inscripcion")} sesionVencida={vencida} />
         <Toaster />
       </>
     );
@@ -223,6 +249,8 @@ export default function App() {
         );
       case "participantes":
         return <ParticipantManagement user={user} cursos={cursos} />;
+      case "preinscripciones":
+        return <GestionPreinscripciones cursos={cursos} onAprobada={() => cargarDatos(user)} />;
       case "instructores":
         return usaBackend ? <GestionCuentas key="instructores" rol="INSTRUCTOR" /> : <InstructorManagement />;
       case "certificados":

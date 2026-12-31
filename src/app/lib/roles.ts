@@ -46,6 +46,7 @@ export type NavId =
   | "inicio"
   | "eventos"
   | "clases"
+  | "preinscripciones"
   | "participantes"
   | "instructores"
   | "certificados"
@@ -74,6 +75,7 @@ const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     { id: "inicio", label: "INICIO" },
     { id: "eventos", label: "CURSOS" },
     { id: "clases", label: "CLASES VIRTUALES" },
+    { id: "preinscripciones", label: "PREINSCRIPCIONES" },
     { id: "participantes", label: "PARTICIPANTES" },
     { id: "instructores", label: "INSTRUCTORES" },
     { id: "certificados", label: "CERTIFICADOS" },

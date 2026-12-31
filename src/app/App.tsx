@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { Navigation } from "./components/Navigation";
 import { EventManagement } from "./components/EventManagement";
-import { CertificateManagementNew } from "./components/CertificateManagementNew";
+import { GestionCertificados } from "./components/GestionCertificados";
 import { ClasesVirtuales } from "./components/ClasesVirtuales";
 import { MisCertificados } from "./components/MisCertificados";
 import { ParticipantManagement } from "./components/ParticipantManagement";
@@ -25,8 +25,8 @@ import { cerrarSesion, recuperarSesion } from "./services/sesion";
 /** Pantallas que todavía muestran datos de ejemplo aunque haya backend. */
 const SIN_CONECTAR: Record<UserRole, NavId[]> = {
   participante: ["clases"],
-  instructor: ["clases", "certificados"],
-  administrador: ["clases", "certificados", "reportes"],
+  instructor: ["clases"],
+  administrador: ["clases", "reportes"],
 };
 
 export default function App() {
@@ -226,7 +226,7 @@ export default function App() {
       case "instructores":
         return usaBackend ? <GestionCuentas key="instructores" rol="INSTRUCTOR" /> : <InstructorManagement />;
       case "certificados":
-        return user.role === "participante" ? <MisCertificados user={user} /> : <CertificateManagementNew user={user} />;
+        return user.role === "participante" ? <MisCertificados user={user} /> : <GestionCertificados user={user} />;
       case "reportes":
         return <ReportsManagement />;
       case "inicio":

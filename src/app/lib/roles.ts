@@ -97,17 +97,8 @@ export const can = {
   gestionarParticipantes: (role: UserRole) => role === "administrador",
   /** El instructor solo en sus cursos; el administrador en todos. */
   gestionarClases: (role: UserRole) => role !== "participante",
-  emitirCertificados: (role: UserRole) => role !== "participante",
   /** El participante ve la suya; el instructor ninguna, porque incluye datos personales y de salud. */
   verFichas: (role: UserRole) => role !== "instructor",
   /** El instructor la registra leyendo el QR. */
   registrarAsistenciaManual: (role: UserRole) => role === "administrador",
 };
-
-// Compara nombres de instructor tolerando apellidos extra
-// ("Ing. María González" vs "Ing. María González Pérez").
-export function mismoInstructor(a: string, b: string): boolean {
-  const x = a.trim().toLowerCase();
-  const y = b.trim().toLowerCase();
-  return x.startsWith(y) || y.startsWith(x);
-}

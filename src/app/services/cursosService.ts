@@ -27,6 +27,7 @@ import {
   type DatosDiploma,
   type DisenoDiploma,
 } from "../models/diploma";
+import type { CertificadoEmitido, FiltroCertificados } from "../models/certificado";
 import { errorClase, type ClaseVirtual, type ClaseVirtualRequest } from "../models/clase";
 import { todayISO } from "../lib/dates";
 import {
@@ -38,7 +39,7 @@ import {
   instructoresDemo,
 } from "../mocks/cursos";
 import { clasesDemo } from "../mocks/clases";
-import { nombreCompleto, type Cuenta } from "../models/cuenta";
+import { nombreCompleto, type Cuenta, type Pagina } from "../models/cuenta";
 import { cuentasService } from "./cuentasService";
 import { fichaService, type FichaService } from "./fichaService";
 
@@ -65,6 +66,11 @@ export interface CursosService {
   /** Consulta pública: cualquier empresa puede comprobar un certificado con su número. */
   verificarCertificado(numero: string): Promise<ResultadoVerificacion>;
 
+  /**
+   * Certificados emitidos, del más reciente al más antiguo. El servidor sabe por la sesión qué puede ver cada
+   * quien; `idInstructor` solo lo usa la demostración para mostrarle los de sus cursos.
+   */
+  certificados(filtro: FiltroCertificados, idInstructor?: number): Promise<Pagina<CertificadoEmitido>>;
   /** Datos para imprimir el diploma de una inscripción aprobada. */
   diploma(idInscripcion: number): Promise<DatosDiploma>;
   /** Elige el diseño de los diplomas del curso, también de los ya emitidos. */
@@ -131,6 +137,14 @@ export const httpCursosService: CursosService = {
 
   verificarCertificado: (numero) =>
     apiFetch<ResultadoVerificacion>(`/api/certificados/${encodeURIComponent(numero.trim())}/verificacion`),
+
+  certificados: (filtro) => {
+    const parametros = new URLSearchParams();
+    for (const [clave, valor] of Object.entries(filtro)) {
+      if (valor !== undefined && valor !== "") parametros.set(clave, String(valor));
+    }
+    return apiFetch<Pagina<CertificadoEmitido>>(`/api/certificados?${parametros}`);
+  },
 
   diploma: (idInscripcion) => apiFetch<DatosDiploma>(`/api/inscripciones/${idInscripcion}/diploma`),
 
@@ -345,6 +359,38 @@ export function crearServicioDemo(fichas: Pick<FichaService, "obtenerSalud"> = f
         certificado: copia(certificado),
         integro: await verificarIntegridad(certificado),
         vigente: certificado.fechaVencimiento >= todayISO(),
+      };
+    },
+
+    async certificados({ buscar = "", vigente, pagina = 0, tamano = 20 }, idInstructor) {
+      await listo;
+      const texto = buscar.trim().toLowerCase();
+      const lista: CertificadoEmitido[] = [];
+      for (const { idCurso, certificado: c } of inscripciones) {
+        const curso = cursos.find((x) => x.id === idCurso)!;
+        if (!c || (idInstructor !== undefined && curso.idInstructor !== idInstructor)) continue;
+        const estaVigente = c.fechaVencimiento >= todayISO();
+        if (vigente !== undefined && vigente !== estaVigente) continue;
+        if (![c.nombreUsuario, c.nombreCurso, c.numero].some((v) => v.toLowerCase().includes(texto))) continue;
+        lista.push({
+          numero: c.numero,
+          idInscripcion: c.idInscripcion,
+          nombreUsuario: c.nombreUsuario,
+          nombreCurso: c.nombreCurso,
+          nombreInstructor: curso.nombreInstructor,
+          notaDefinitiva: c.notaDefinitiva,
+          fechaExpedicion: c.fechaExpedicion,
+          fechaVencimiento: c.fechaVencimiento,
+          vigente: estaVigente,
+          integro: await verificarIntegridad(c),
+        });
+      }
+      lista.sort((a, b) => b.fechaExpedicion.localeCompare(a.fechaExpedicion));
+      return {
+        elementos: lista.slice(pagina * tamano, (pagina + 1) * tamano),
+        pagina,
+        totalPaginas: Math.ceil(lista.length / tamano),
+        total: lista.length,
       };
     },
 

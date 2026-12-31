@@ -128,7 +128,8 @@ a la API real sin tocar la interfaz.
 | Verificación pública de certificados | Conectado (backend v1.1.0) |
 | Diplomas en PDF con dos diseños, uno por curso | Conectado |
 | Clases virtuales | Solo en el modo demostración: faltan endpoints (ver `docs/backend/`) |
-| Diseñador de certificados y reportes del administrador | Datos de ejemplo: faltan endpoints |
+| Listado de certificados emitidos, con búsqueda y exportación a Excel (CSV) | Conectado |
+| Reportes del administrador | Datos de ejemplo: faltan endpoints |
 
 ## Flujo de trabajo con Git
 

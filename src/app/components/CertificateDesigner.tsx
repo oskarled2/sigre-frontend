@@ -18,10 +18,9 @@ const AVISO_BORRADOR = "BORRADOR · SIN VALIDEZ";
 interface CertificateDesignerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  certificate?: any;
 }
 
-export function CertificateDesigner({ open, onOpenChange, certificate }: CertificateDesignerProps) {
+export function CertificateDesigner({ open, onOpenChange }: CertificateDesignerProps) {
   const [diseno, setDiseno] = useState<DisenoDiploma>("ECM");
   const [formData, setFormData] = useState({
     participante: "",
@@ -39,37 +38,21 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
   
 
   useEffect(() => {
-    if (certificate) {
-      setFormData({
-        participante: certificate.participante || "",
-        documento: certificate.documento || "",
-        curso: certificate.curso || "",
-        fechaInicio: certificate.fechaInicio || "",
-        fechaFin: certificate.fechaFin || "",
-        instructor: certificate.instructor || "",
-        duracion: certificate.duracion || "40",
-        lugarEmision: certificate.lugarEmision || "Cartagena de Indias",
-        numeroRegistro: certificate.numeroRegistro || "",
-        empresa: "",
-        arl: "",
-      });
-    } else {
-      // Valores por defecto para nuevo certificado
-      setFormData({
-        participante: "",
-        documento: "",
-        curso: "",
-        fechaInicio: todayISO(),
-        fechaFin: todayISO(),
-        instructor: "",
-        duracion: "40",
-        lugarEmision: "Cartagena de Indias",
-        numeroRegistro: `CERT-${Date.now().toString().slice(-6)}`,
-        empresa: "",
-        arl: "",
-      });
-    }
-  }, [certificate, open]);
+    // Valores por defecto para nuevo certificado
+    setFormData({
+      participante: "",
+      documento: "",
+      curso: "",
+      fechaInicio: todayISO(),
+      fechaFin: todayISO(),
+      instructor: "",
+      duracion: "40",
+      lugarEmision: "Cartagena de Indias",
+      numeroRegistro: `CERT-${Date.now().toString().slice(-6)}`,
+      empresa: "",
+      arl: "",
+    });
+  }, [open]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -107,7 +90,7 @@ export function CertificateDesigner({ open, onOpenChange, certificate }: Certifi
 
   return (
     <VentanaCertificado
-      titulo={certificate ? "Editar Certificado" : "Diseñar Nuevo Certificado"}
+      titulo="Diseñar borrador"
       descripcion="Complete los datos y vea la vista previa en tiempo real"
       colorBarra="from-panel-tinta to-panel-linea"
       onClose={() => onOpenChange(false)}
